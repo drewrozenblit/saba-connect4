@@ -7,6 +7,20 @@ const PORT = process.env.PORT || 3000;
 
 const C4_ROWS = 6;
 const C4_COLS = 7;
+const DAB_DOTS = 5; // 5x5 dots = 4x4 boxes (16 boxes total)
+const BS_SIZE = 6;    // 6x6 ocean grid with 3 ships (sizes 3, 2, 2 = 7 ship cells)
+const SL_LAST = 36;   // Snakes & Ladders 1..36
+
+const SL_JUMPS = {
+  3: 15,   // Ladder
+  7: 19,   // Ladder
+  12: 24,  // Ladder
+  21: 33,  // Ladder
+  17: 5,   // Snake
+  26: 14,  // Snake
+  31: 18,  // Snake
+  35: 22   // Snake
+};
 
 const MEMORY_PAIRS = [
   { id: 'lion', icon: '🦁', label: 'Lion' },
@@ -17,6 +31,27 @@ const MEMORY_PAIRS = [
   { id: 'whale', icon: '🐳', label: 'Whale' },
   { id: 'train', icon: '🚂', label: 'Train' },
   { id: 'icecream', icon: '🍦', label: 'Ice Cream' }
+];
+
+const HANGMAN_WORDS = [
+  { word: 'ELEPHANT', emoji: '🐘', hint: 'A huge gray animal with a trunk' },
+  { word: 'DINOSAUR', emoji: '🦖', hint: 'A giant reptile from long ago' },
+  { word: 'ASTRONAUT', emoji: '🧑‍🚀', hint: 'Someone who flies to space' },
+  { word: 'PINEAPPLE', emoji: '🍍', hint: 'A spiky yellow tropical fruit' },
+  { word: 'RAINBOW', emoji: '🌈', hint: 'Colorful arc in the sky after rain' },
+  { word: 'SUBMARINE', emoji: '🚢', hint: 'A boat that travels underwater' },
+  { word: 'BUTTERFLY', emoji: '🦋', hint: 'Colorful insect that used to be a caterpillar' },
+  { word: 'CHOCOLATE', emoji: '🍫', hint: 'A sweet brown treat' },
+  { word: 'KANGAROO', emoji: '🦘', hint: 'An animal from Australia that hops' },
+  { word: 'VOLCANO', emoji: '🌋', hint: 'A mountain with hot lava' },
+  { word: 'PENGUIN', emoji: '🐧', hint: 'A black-and-white bird that loves ice' },
+  { word: 'TREASURE', emoji: '💎', hint: 'Gold and jewels hidden in a chest' },
+  { word: 'HELICOPTER', emoji: '🚁', hint: 'A flying machine with spinning blades on top' },
+  { word: 'WATERMELON', emoji: '🍉', hint: 'Big green fruit that is red and juicy inside' },
+  { word: 'DOLPHIN', emoji: '🐬', hint: 'A smart ocean animal that jumps in waves' },
+  { word: 'SPACESHIP', emoji: '🚀', hint: 'A rocket that blasts off to the moon' },
+  { word: 'PANCAKES', emoji: '🥞', hint: 'Yummy round breakfast cakes with syrup' },
+  { word: 'GIRAFFE', emoji: '🦒', hint: 'Tall animal with a super long neck' }
 ];
 
 const RPS_CHOICES = ['rock', 'paper', 'scissors'];
@@ -32,6 +67,7 @@ function generateCode() {
   return rooms.has(code) ? generateCode() : code;
 }
 
+// --- CONNECT 4 HELPERS ---
 function emptyC4Board() {
   return Array.from({ length: C4_ROWS }, () => Array(C4_COLS).fill(0));
 }
@@ -54,6 +90,7 @@ function checkC4Win(board, row, col, player) {
   return null;
 }
 
+// --- TIC-TAC-TOE HELPERS ---
 function checkTTTWin(board) {
   const lines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -69,6 +106,7 @@ function checkTTTWin(board) {
   return null;
 }
 
+// --- MEMORY MATCH HELPERS ---
 function createShuffledMemoryDeck() {
   const deck = [];
   MEMORY_PAIRS.forEach((item) => {
@@ -82,6 +120,129 @@ function createShuffledMemoryDeck() {
   return deck;
 }
 
+// --- HANGMAN HELPERS ---
+function pickRandomHangmanWord() {
+  return HANGMAN_WORDS[Math.floor(Math.random() * HANGMAN_WORDS.length)];
+}
+
+// --- CHECKERS HELPERS (8x8) ---
+// Piece codes: 0 = empty, 1 = P1 man, 3 = P1 king, 2 = P2 man, 4 = P2 king
+function initCheckersBoard() {
+  const b = Array.from({ length: 8 }, () => Array(8).fill(0));
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      if ((r + c) % 2 === 1) {
+        if (r < 3) b[r][c] = 2;      // P2 at top, moves down (+1)
+        else if (r > 4) b[r][c] = 1; // P1 at bottom, moves up (-1)
+      }
+    }
+  }
+  return b;
+}
+
+function ownerOfChecker(piece) {
+  if (piece === 1 || piece === 3) return 1;
+  if (piece === 2 || piece === 4) return 2;
+  return 0;
+}
+
+function isKingChecker(piece) {
+  return piece === 3 || piece === 4;
+}
+
+function getCheckerDirs(piece) {
+  if (isKingChecker(piece)) return [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+  if (piece === 1) return [[-1, -1], [-1, 1]];
+  if (piece === 2) return [[1, -1], [1, 1]];
+  return [];
+}
+
+function getPieceJumps(board, r, c) {
+  const piece = board[r][c];
+  const player = ownerOfChecker(piece);
+  if (!player) return [];
+  const opp = player === 1 ? 2 : 1;
+  const jumps = [];
+  for (const [dr, dc] of getCheckerDirs(piece)) {
+    const mr = r + dr;
+    const mc = c + dc;
+    const lr = r + dr * 2;
+    const lc = c + dc * 2;
+    if (lr >= 0 && lr < 8 && lc >= 0 && lc < 8) {
+      if (ownerOfChecker(board[mr][mc]) === opp && board[lr][lc] === 0) {
+        jumps.push({ fromR: r, fromC: c, toR: lr, toC: lc, capR: mr, capC: mc });
+      }
+    }
+  }
+  return jumps;
+}
+
+function getPieceSimpleMoves(board, r, c) {
+  const piece = board[r][c];
+  if (!ownerOfChecker(piece)) return [];
+  const moves = [];
+  for (const [dr, dc] of getCheckerDirs(piece)) {
+    const nr = r + dr;
+    const nc = c + dc;
+    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] === 0) {
+      moves.push({ fromR: r, fromC: c, toR: nr, toC: nc });
+    }
+  }
+  return moves;
+}
+
+function getAllLegalCheckerMoves(board, player, forcedFrom = null) {
+  let jumps = [];
+  let simples = [];
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      if (ownerOfChecker(board[r][c]) === player) {
+        if (forcedFrom && (forcedFrom.r !== r || forcedFrom.c !== c)) continue;
+        jumps = jumps.concat(getPieceJumps(board, r, c));
+        if (!forcedFrom) {
+          simples = simples.concat(getPieceSimpleMoves(board, r, c));
+        }
+      }
+    }
+  }
+  return jumps.length > 0 ? jumps : simples;
+}
+
+// --- BATTLESHIP HELPERS (6x6) ---
+function createRandomFleet() {
+  const grid = Array.from({ length: BS_SIZE }, () => Array(BS_SIZE).fill(0));
+  const shipSizes = [3, 2, 2];
+  for (const size of shipSizes) {
+    let placed = false;
+    let guard = 0;
+    while (!placed && guard < 200) {
+      guard++;
+      const horizontal = Math.random() < 0.5;
+      const r = Math.floor(Math.random() * (horizontal ? BS_SIZE : BS_SIZE - size + 1));
+      const c = Math.floor(Math.random() * (horizontal ? BS_SIZE - size + 1 : BS_SIZE));
+      let clear = true;
+      for (let i = 0; i < size; i++) {
+        const rr = r + (horizontal ? 0 : i);
+        const cc = c + (horizontal ? i : 0);
+        if (grid[rr][cc] !== 0) {
+          clear = false;
+          break;
+        }
+      }
+      if (clear) {
+        for (let i = 0; i < size; i++) {
+          const rr = r + (horizontal ? 0 : i);
+          const cc = c + (horizontal ? i : 0);
+          grid[rr][cc] = 1;
+        }
+        placed = true;
+      }
+    }
+  }
+  return grid;
+}
+
+// --- GAME STATE FACTORY ---
 function createFreshGameState(gameType, starter = 1) {
   if (gameType === 'tictactoe') {
     return {
@@ -115,6 +276,80 @@ function createFreshGameState(gameType, starter = 1) {
       winner: 0
     };
   }
+  if (gameType === 'dots') {
+    const boxesCount = DAB_DOTS - 1;
+    return {
+      dots: DAB_DOTS,
+      hEdges: Array.from({ length: DAB_DOTS }, () => Array(boxesCount).fill(0)),
+      vEdges: Array.from({ length: boxesCount }, () => Array(DAB_DOTS).fill(0)),
+      boxes: Array.from({ length: boxesCount }, () => Array(boxesCount).fill(0)),
+      boxCounts: { 1: 0, 2: 0 },
+      currentTurn: starter,
+      roundStarter: starter,
+      gameOver: false,
+      winner: 0
+    };
+  }
+  if (gameType === 'hangman') {
+    const item = pickRandomHangmanWord();
+    return {
+      secretWord: item.word,
+      emoji: item.emoji,
+      hint: item.hint,
+      guessed: [],
+      wrongCount: 0,
+      maxWrong: 6,
+      phase: 'playing',
+      setter: starter === 1 ? 2 : 1,
+      guesser: starter,
+      roundStarter: starter,
+      gameOver: false,
+      winner: 0
+    };
+  }
+  if (gameType === 'checkers') {
+    return {
+      board: initCheckersBoard(),
+      currentTurn: starter,
+      roundStarter: starter,
+      forcedFrom: null,
+      lastMove: null,
+      gameOver: false,
+      winner: 0
+    };
+  }
+  if (gameType === 'battleship') {
+    // 0 = unknown, 1 = miss (splash), 2 = hit (boom)
+    return {
+      size: BS_SIZE,
+      fleets: {
+        1: createRandomFleet(),
+        2: createRandomFleet()
+      },
+      shots: {
+        1: Array.from({ length: BS_SIZE }, () => Array(BS_SIZE).fill(0)),
+        2: Array.from({ length: BS_SIZE }, () => Array(BS_SIZE).fill(0))
+      },
+      hits: { 1: 0, 2: 0 },
+      totalShipCells: 7,
+      lastShotText: '',
+      currentTurn: starter,
+      roundStarter: starter,
+      gameOver: false,
+      winner: 0
+    };
+  }
+  if (gameType === 'snakes') {
+    return {
+      positions: { 1: 1, 2: 1 },
+      lastDice: null,
+      lastEventText: 'Tap Roll Dice to start racing to 36!',
+      currentTurn: starter,
+      roundStarter: starter,
+      gameOver: false,
+      winner: 0
+    };
+  }
   // Default: connect4
   return {
     board: emptyC4Board(),
@@ -127,7 +362,17 @@ function createFreshGameState(gameType, starter = 1) {
 }
 
 function sanitizeGameType(raw) {
-  const allowed = ['connect4', 'tictactoe', 'memory', 'rps'];
+  const allowed = [
+    'connect4',
+    'tictactoe',
+    'memory',
+    'rps',
+    'dots',
+    'hangman',
+    'checkers',
+    'battleship',
+    'snakes'
+  ];
   return allowed.includes(raw) ? raw : 'connect4';
 }
 
@@ -144,6 +389,47 @@ function clearMemoryTimer(room) {
   }
 }
 
+function sanitizeHangmanStateForPlayer(st, playerNum) {
+  const revealAll = st.gameOver || (st.phase === 'setup' && st.setter === playerNum);
+  const maskedChars = st.secretWord.split('').map((ch) => {
+    if (revealAll || st.guessed.includes(ch)) return ch;
+    return '_';
+  });
+  return {
+    maskedChars,
+    wordLength: st.secretWord.length,
+    emoji: st.emoji,
+    hint: st.hint,
+    guessed: st.guessed,
+    wrongCount: st.wrongCount,
+    maxWrong: st.maxWrong,
+    phase: st.phase,
+    setter: st.setter,
+    guesser: st.guesser,
+    roundStarter: st.roundStarter,
+    gameOver: st.gameOver,
+    winner: st.winner
+  };
+}
+
+function sanitizeBattleshipStateForPlayer(st, playerNum) {
+  const oppNum = playerNum === 1 ? 2 : 1;
+  return {
+    size: st.size,
+    myFleet: st.fleets[playerNum],
+    oppFleet: st.gameOver ? st.fleets[oppNum] : null,
+    myShots: st.shots[playerNum],
+    oppShots: st.shots[oppNum],
+    hits: st.hits,
+    totalShipCells: st.totalShipCells,
+    lastShotText: st.lastShotText,
+    currentTurn: st.currentTurn,
+    roundStarter: st.roundStarter,
+    gameOver: st.gameOver,
+    winner: st.winner
+  };
+}
+
 function broadcastState(room) {
   const basePayload = {
     type: 'STATE',
@@ -156,7 +442,6 @@ function broadcastState(room) {
   };
 
   if (room.gameType === 'rps' && !room.state.gameOver) {
-    // Hide unrevealed opponent pick until both have picked
     const bothPicked = Boolean(room.state.picks[1] && room.state.picks[2]);
     const stateForP1 = {
       ...room.state,
@@ -174,6 +459,18 @@ function broadcastState(room) {
     };
     sendJSON(room.p1, { ...basePayload, state: stateForP1 });
     sendJSON(room.p2, { ...basePayload, state: stateForP2 });
+    return;
+  }
+
+  if (room.gameType === 'hangman') {
+    sendJSON(room.p1, { ...basePayload, state: sanitizeHangmanStateForPlayer(room.state, 1) });
+    sendJSON(room.p2, { ...basePayload, state: sanitizeHangmanStateForPlayer(room.state, 2) });
+    return;
+  }
+
+  if (room.gameType === 'battleship') {
+    sendJSON(room.p1, { ...basePayload, state: sanitizeBattleshipStateForPlayer(room.state, 1) });
+    sendJSON(room.p2, { ...basePayload, state: sanitizeBattleshipStateForPlayer(room.state, 2) });
     return;
   }
 
@@ -245,7 +542,12 @@ wss.on('connection', (ws) => {
           connect4: { 1: 0, 2: 0 },
           tictactoe: { 1: 0, 2: 0 },
           memory: { 1: 0, 2: 0 },
-          rps: { 1: 0, 2: 0 }
+          rps: { 1: 0, 2: 0 },
+          dots: { 1: 0, 2: 0 },
+          hangman: { 1: 0, 2: 0 },
+          checkers: { 1: 0, 2: 0 },
+          battleship: { 1: 0, 2: 0 },
+          snakes: { 1: 0, 2: 0 }
         },
         state: createFreshGameState(gameType, 1),
         memoryTimer: null
@@ -304,11 +606,11 @@ wss.on('connection', (ws) => {
       return;
     }
 
-    // GAME MOVES
     if (msg.type === 'MOVE') {
       const p = ws.playerNum;
       const st = room.state;
 
+      // 1. CONNECT 4
       if (room.gameType === 'connect4') {
         if (st.gameOver || p !== st.currentTurn) return;
         const col = Number(msg.col);
@@ -340,6 +642,7 @@ wss.on('connection', (ws) => {
         return;
       }
 
+      // 2. TIC-TAC-TOE
       if (room.gameType === 'tictactoe') {
         if (st.gameOver || p !== st.currentTurn) return;
         const idx = Number(msg.index);
@@ -363,6 +666,7 @@ wss.on('connection', (ws) => {
         return;
       }
 
+      // 3. MEMORY MATCH
       if (room.gameType === 'memory') {
         if (st.gameOver || st.lockBoard || p !== st.currentTurn) return;
         const idx = Number(msg.index);
@@ -418,11 +722,12 @@ wss.on('connection', (ws) => {
         return;
       }
 
+      // 4. ROCK PAPER SCISSORS
       if (room.gameType === 'rps') {
         if (st.gameOver) return;
         const choice = String(msg.choice || '');
         if (!RPS_CHOICES.includes(choice)) return;
-        if (st.picks[p]) return; // Already picked this throw
+        if (st.picks[p]) return;
 
         st.picks[p] = choice;
 
@@ -458,7 +763,6 @@ wss.on('connection', (ws) => {
             broadcastState(room);
           } else {
             broadcastState(room);
-            // Reset picks for next throw after showing result
             setTimeout(() => {
               if (!rooms.has(room.code) || room.gameType !== 'rps' || st.gameOver) return;
               st.picks = { 1: null, 2: null };
@@ -469,6 +773,262 @@ wss.on('connection', (ws) => {
         } else {
           broadcastState(room);
         }
+        return;
+      }
+
+      // 5. DOTS AND BOXES
+      if (room.gameType === 'dots') {
+        if (st.gameOver || p !== st.currentTurn) return;
+        const orientation = msg.orientation;
+        const r = Number(msg.r);
+        const c = Number(msg.c);
+        const boxesCount = st.dots - 1;
+
+        if (orientation === 'h') {
+          if (!Number.isInteger(r) || !Number.isInteger(c) || r < 0 || r >= st.dots || c < 0 || c >= boxesCount) return;
+          if (st.hEdges[r][c] !== 0) return;
+          st.hEdges[r][c] = p;
+        } else if (orientation === 'v') {
+          if (!Number.isInteger(r) || !Number.isInteger(c) || r < 0 || r >= boxesCount || c < 0 || c >= st.dots) return;
+          if (st.vEdges[r][c] !== 0) return;
+          st.vEdges[r][c] = p;
+        } else {
+          return;
+        }
+
+        let completedAny = false;
+        for (let br = 0; br < boxesCount; br++) {
+          for (let bc = 0; bc < boxesCount; bc++) {
+            if (st.boxes[br][bc] === 0) {
+              const top = st.hEdges[br][bc] !== 0;
+              const bottom = st.hEdges[br + 1][bc] !== 0;
+              const left = st.vEdges[br][bc] !== 0;
+              const right = st.vEdges[br][bc + 1] !== 0;
+              if (top && bottom && left && right) {
+                st.boxes[br][bc] = p;
+                st.boxCounts[p]++;
+                completedAny = true;
+              }
+            }
+          }
+        }
+
+        const totalBoxes = boxesCount * boxesCount;
+        if (st.boxCounts[1] + st.boxCounts[2] === totalBoxes) {
+          st.gameOver = true;
+          if (st.boxCounts[1] > st.boxCounts[2]) {
+            st.winner = 1;
+            room.scores.dots[1]++;
+          } else if (st.boxCounts[2] > st.boxCounts[1]) {
+            st.winner = 2;
+            room.scores.dots[2]++;
+          } else {
+            st.winner = 0;
+          }
+        } else if (!completedAny) {
+          st.currentTurn = p === 1 ? 2 : 1;
+        }
+
+        broadcastState(room);
+        return;
+      }
+
+      // 6. HANGMAN / EMOJI WORD GUESS
+      if (room.gameType === 'hangman') {
+        if (msg.action === 'SET_CUSTOM' && !st.gameOver) {
+          const cleanWord = String(msg.word || '')
+            .toUpperCase()
+            .replace(/[^A-Z]/g, '')
+            .slice(0, 12);
+          if (cleanWord.length < 2) return;
+          const cleanEmoji = String(msg.emoji || '❓').slice(0, 6);
+          const cleanHint = String(msg.hint || 'Custom secret word!').trim().slice(0, 60);
+          st.secretWord = cleanWord;
+          st.emoji = cleanEmoji;
+          st.hint = cleanHint || 'Custom secret word!';
+          st.guessed = [];
+          st.wrongCount = 0;
+          st.phase = 'playing';
+          st.setter = p;
+          st.guesser = p === 1 ? 2 : 1;
+          st.gameOver = false;
+          st.winner = 0;
+          broadcastState(room);
+          return;
+        }
+
+        if (msg.action === 'NEW_RANDOM') {
+          const item = pickRandomHangmanWord();
+          const nextGuesser = st.guesser === 1 ? 2 : 1;
+          st.secretWord = item.word;
+          st.emoji = item.emoji;
+          st.hint = item.hint;
+          st.guessed = [];
+          st.wrongCount = 0;
+          st.phase = 'playing';
+          st.setter = nextGuesser === 1 ? 2 : 1;
+          st.guesser = nextGuesser;
+          st.roundStarter = nextGuesser;
+          st.gameOver = false;
+          st.winner = 0;
+          broadcastState(room);
+          return;
+        }
+
+        if (msg.action === 'GUESS') {
+          if (st.gameOver || st.phase !== 'playing') return;
+          if (p !== st.guesser) return;
+          const letter = String(msg.letter || '').toUpperCase();
+          if (!/^[A-Z]$/.test(letter)) return;
+          if (st.guessed.includes(letter)) return;
+
+          st.guessed.push(letter);
+          if (!st.secretWord.includes(letter)) {
+            st.wrongCount++;
+          }
+
+          const allRevealed = st.secretWord.split('').every((ch) => st.guessed.includes(ch));
+          if (allRevealed) {
+            st.gameOver = true;
+            st.winner = st.guesser;
+            room.scores.hangman[st.guesser]++;
+          } else if (st.wrongCount >= st.maxWrong) {
+            st.gameOver = true;
+            st.winner = st.setter;
+            room.scores.hangman[st.setter]++;
+          }
+          broadcastState(room);
+          return;
+        }
+      }
+
+      // 7. CHECKERS (DRAUGHTS)
+      if (room.gameType === 'checkers') {
+        if (st.gameOver || p !== st.currentTurn) return;
+        const fromR = Number(msg.fromR);
+        const fromC = Number(msg.fromC);
+        const toR = Number(msg.toR);
+        const toC = Number(msg.toC);
+
+        const legalMoves = getAllLegalCheckerMoves(st.board, p, st.forcedFrom);
+        const chosen = legalMoves.find(
+          (m) => m.fromR === fromR && m.fromC === fromC && m.toR === toR && m.toC === toC
+        );
+        if (!chosen) return;
+
+        let piece = st.board[fromR][fromC];
+        st.board[fromR][fromC] = 0;
+        let wasCapture = false;
+        if (chosen.capR !== undefined) {
+          st.board[chosen.capR][chosen.capC] = 0;
+          wasCapture = true;
+        }
+
+        let crowned = false;
+        if (piece === 1 && toR === 0) {
+          piece = 3;
+          crowned = true;
+        } else if (piece === 2 && toR === 7) {
+          piece = 4;
+          crowned = true;
+        }
+        st.board[toR][toC] = piece;
+        st.lastMove = { fromR, fromC, toR, toC };
+
+        // Check multi-jump continuation (stops if newly crowned)
+        if (wasCapture && !crowned) {
+          const nextJumps = getPieceJumps(st.board, toR, toC);
+          if (nextJumps.length > 0) {
+            st.forcedFrom = { r: toR, c: toC };
+            broadcastState(room);
+            return;
+          }
+        }
+
+        st.forcedFrom = null;
+        const nextPlayer = p === 1 ? 2 : 1;
+        const oppMoves = getAllLegalCheckerMoves(st.board, nextPlayer, null);
+        if (oppMoves.length === 0) {
+          st.gameOver = true;
+          st.winner = p;
+          room.scores.checkers[p]++;
+        } else {
+          st.currentTurn = nextPlayer;
+        }
+        broadcastState(room);
+        return;
+      }
+
+      // 8. BATTLESHIP (MINI SEA BATTLE)
+      if (room.gameType === 'battleship') {
+        if (st.gameOver || p !== st.currentTurn) return;
+        const r = Number(msg.r);
+        const c = Number(msg.c);
+        if (!Number.isInteger(r) || !Number.isInteger(c) || r < 0 || r >= BS_SIZE || c < 0 || c >= BS_SIZE) return;
+        if (st.shots[p][r][c] !== 0) return;
+
+        const opp = p === 1 ? 2 : 1;
+        const shooterName = p === 1 ? room.p1Name : room.p2Name;
+        const coordLabel = `${String.fromCharCode(65 + c)}${r + 1}`;
+
+        if (st.fleets[opp][r][c] === 1) {
+          st.shots[p][r][c] = 2; // Hit!
+          st.hits[p]++;
+          st.lastShotText = `💥 ${shooterName} fired at ${coordLabel} — HIT!`;
+          if (st.hits[p] >= st.totalShipCells) {
+            st.gameOver = true;
+            st.winner = p;
+            room.scores.battleship[p]++;
+          } else {
+            st.currentTurn = opp;
+          }
+        } else {
+          st.shots[p][r][c] = 1; // Miss!
+          st.lastShotText = `💦 ${shooterName} fired at ${coordLabel} — Splash!`;
+          st.currentTurn = opp;
+        }
+        broadcastState(room);
+        return;
+      }
+
+      // 9. SNAKES & LADDERS
+      if (room.gameType === 'snakes') {
+        if (st.gameOver || p !== st.currentTurn) return;
+        if (msg.action !== 'ROLL') return;
+
+        const roll = Math.floor(Math.random() * 6) + 1;
+        st.lastDice = roll;
+        const rollerName = p === 1 ? room.p1Name : room.p2Name;
+        let pos = st.positions[p] + roll;
+
+        if (pos > SL_LAST) {
+          const bounce = pos - SL_LAST;
+          pos = SL_LAST - bounce;
+        }
+
+        let note = `🎲 ${rollerName} rolled a ${roll} → moved to ${pos}!`;
+        if (SL_JUMPS[pos]) {
+          const dest = SL_JUMPS[pos];
+          if (dest > pos) {
+            note = `🎲 ${rollerName} rolled ${roll}, hit a 🪜 LADDER (${pos} → ${dest})!`;
+          } else {
+            note = `🎲 ${rollerName} rolled ${roll}, slid down a 🐍 SNAKE (${pos} → ${dest})!`;
+          }
+          pos = dest;
+        }
+
+        st.positions[p] = pos;
+        st.lastEventText = note;
+
+        if (pos === SL_LAST) {
+          st.gameOver = true;
+          st.winner = p;
+          room.scores.snakes[p]++;
+        } else {
+          st.currentTurn = p === 1 ? 2 : 1;
+        }
+        broadcastState(room);
+        return;
       }
     }
   });
@@ -497,5 +1057,5 @@ setInterval(() => {
 }, 25000);
 
 server.listen(PORT, () => {
-  console.log(`סבא & אני Game Arcade running on http://localhost:${PORT}`);
+  console.log(`סבא & אני 9-in-1 Game Arcade running on http://localhost:${PORT}`);
 });

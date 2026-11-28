@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>סבא &amp; אני — Game Arcade</title>
+  <title>סבא &amp; אני — 9-in-1 Game Arcade</title>
   <style>
     :root {
       --bg-top: #eef4fb;
@@ -20,7 +20,6 @@
       --blue-dark: #186faf;
       --teal: #17b897;
       --teal-dark: #0e9f82;
-      --purple: #6f42c1;
       --board-blue: #1d4ed8;
       --board-border: #1e3a8a;
     }
@@ -50,7 +49,7 @@
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -88,7 +87,7 @@
       width: 100%;
     }
 
-    /* Game Picker Cards */
+    /* Lobby Game Picker Grid (3 columns on desktop, 2 on small phones) */
     .picker-title {
       font-size: 1.05rem;
       font-weight: 800;
@@ -99,16 +98,16 @@
 
     .game-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
       margin-bottom: 14px;
     }
 
     .game-card {
       background: #f8fafc;
       border: 2px solid #d9e2ec;
-      border-radius: 16px;
-      padding: 12px 10px;
+      border-radius: 15px;
+      padding: 10px 7px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.12s, border-color 0.15s, background-color 0.15s;
@@ -127,21 +126,22 @@
     }
 
     .game-card-icon {
-      font-size: 2rem;
-      line-height: 1.1;
+      font-size: 1.7rem;
+      line-height: 1.15;
       margin-bottom: 4px;
     }
 
     .game-card-name {
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .game-card-desc {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       margin-top: 2px;
+      line-height: 1.2;
     }
 
     .section-box {
@@ -294,7 +294,7 @@
       border-radius: 10px;
     }
 
-    /* Game Screen & Switcher Bar */
+    /* Game Screen & 3x3 Switcher Bar */
     .game-screen {
       display: flex;
       flex-direction: column;
@@ -304,8 +304,8 @@
 
     .game-switcher {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       background: #fff;
       padding: 6px;
       border-radius: 14px;
@@ -316,15 +316,16 @@
       border: 2px solid transparent;
       background: #f1f5f9;
       border-radius: 10px;
-      padding: 7px 4px;
-      font-size: 0.78rem;
+      padding: 6px 4px;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .switch-btn.active {
@@ -333,7 +334,7 @@
       color: #1e3a8a;
     }
 
-    .switch-icon { font-size: 1.2rem; }
+    .switch-icon { font-size: 1rem; }
 
     .scoreboard {
       display: grid;
@@ -391,7 +392,7 @@
 
     .turn-banner {
       text-align: center;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       padding: 10px 14px;
       border-radius: 14px;
@@ -594,6 +595,345 @@
 
     .rps-emoji { font-size: 2.5rem; }
 
+    /* 5. DOTS AND BOXES */
+    .dab-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+    }
+
+    .dab-board {
+      display: grid;
+      grid-template-columns: 18px 1fr 18px 1fr 18px 1fr 18px 1fr 18px;
+      grid-template-rows: 18px 54px 18px 54px 18px 54px 18px 54px 18px;
+      align-items: center;
+      justify-items: center;
+      max-width: 340px;
+      margin: 0 auto;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid #cbd5e1;
+      user-select: none;
+    }
+
+    .dab-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #102a43;
+      z-index: 2;
+    }
+
+    .dab-hedge {
+      width: 100%;
+      height: 14px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .dab-hedge:hover:not(.taken) { background: #93c5fd; }
+
+    .dab-vedge {
+      width: 14px;
+      height: 100%;
+      border-radius: 8px;
+      background: #e2e8f0;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .dab-vedge:hover:not(.taken) { background: #93c5fd; }
+
+    .dab-hedge.p1, .dab-vedge.p1 { background: var(--red); cursor: default; }
+    .dab-hedge.p2, .dab-vedge.p2 { background: var(--yellow-dark); cursor: default; }
+
+    .dab-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #fff;
+      transition: background-color 0.2s;
+    }
+
+    .dab-box.p1 { background: rgba(225, 45, 57, 0.85); }
+    .dab-box.p2 { background: rgba(222, 145, 29, 0.88); }
+
+    /* 6. HANGMAN / EMOJI WORD GUESS */
+    .hm-container { text-align: center; }
+
+    .hm-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 10px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .hm-emoji-clue { font-size: 3.2rem; line-height: 1.1; }
+    .hm-balloons { font-size: 1.45rem; letter-spacing: 2px; margin-top: 4px; }
+    .hm-hint-text { font-size: 0.92rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
+
+    .hm-word-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .hm-slot {
+      width: 34px;
+      height: 44px;
+      border-bottom: 4px solid #1e3a8a;
+      background: #f0f9ff;
+      border-radius: 8px 8px 0 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .hm-slot.missed { color: var(--red); border-bottom-color: var(--red); }
+
+    .hm-keyboard {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .hm-key {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    }
+
+    .hm-key:active { transform: scale(0.94); }
+    .hm-key.good { background: #dcfce7; border-color: #16a34a; color: #166534; cursor: default; }
+    .hm-key.bad { background: #fee2e2; border-color: #ef4444; color: #991b1b; opacity: 0.55; cursor: default; }
+    .hm-key:disabled { cursor: not-allowed; }
+
+    .hm-actions-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .hm-custom-box {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    /* 7. CHECKERS (DRAUGHTS) */
+    .chk-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      border: 4px solid #334e68;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      max-width: 400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .chk-sq {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .chk-sq.light { background: #f0f4f8; }
+    .chk-sq.dark { background: #3b6998; }
+    .chk-sq.selected { background: #93c5fd !important; }
+    .chk-sq.valid-dest::after {
+      content: '';
+      width: 34%;
+      height: 34%;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+
+    .chk-piece {
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.35);
+      user-select: none;
+    }
+
+    .chk-piece.p1 {
+      background: radial-gradient(circle at 35% 35%, #ff7b7b, var(--red) 65%, var(--red-dark));
+      border: 2px solid #fff;
+    }
+
+    .chk-piece.p2 {
+      background: radial-gradient(circle at 35% 35%, #fff099, var(--yellow) 65%, var(--yellow-dark));
+      border: 2px solid #fff;
+    }
+
+    /* 8. BATTLESHIP (MINI SEA BATTLE) */
+    .bs-container { text-align: center; }
+
+    .bs-status {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+      min-height: 1.3em;
+    }
+
+    .bs-grids-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .bs-panel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .bs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      background: #0284c7;
+      padding: 5px;
+      border-radius: 12px;
+      border: 2px solid #0369a1;
+    }
+
+    .bs-cell {
+      aspect-ratio: 1 / 1;
+      background: #bae6fd;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bs-cell.own-ship { background: #475569; color: #fff; }
+    .bs-cell.hit { background: #fee2e2; }
+    .bs-cell.miss { background: #e0f2fe; }
+
+    /* 9. SNAKES & LADDERS */
+    .sl-container { text-align: center; }
+
+    .sl-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .sl-event-text {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-align: left;
+      flex: 1;
+    }
+
+    .sl-dice-box {
+      font-size: 2rem;
+      background: #fff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 4px 12px;
+      font-weight: 900;
+    }
+
+    .sl-board {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      background: #cbd5e1;
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .sl-sq {
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .sl-sq.ladder { background: #dcfce7; border: 1px solid #22c55e; }
+    .sl-sq.snake { background: #fee2e2; border: 1px solid #ef4444; }
+    .sl-sq.finish { background: #fef08a; border: 2px solid #eab308; }
+
+    .sl-jump-tag {
+      font-size: 0.62rem;
+      font-weight: 900;
+      color: #102a43;
+      line-height: 1;
+    }
+
+    .sl-tokens {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
     @keyframes pulseWin {
       from { transform: scale(0.96); }
       to { transform: scale(1.05); }
@@ -654,12 +994,19 @@
       100% { opacity: 0; transform: translateY(-240px) scale(1.3); }
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 460px) {
       body { padding: 10px; }
       .card { padding: 14px; }
       .title-row { font-size: 1.55rem; }
+      .game-grid { grid-template-columns: repeat(2, 1fr); }
       .c4-grid { gap: 5px; }
       .mem-card { font-size: 1.75rem; }
+      .hm-slot { width: 28px; height: 38px; font-size: 1.3rem; }
+      .bs-grids-wrap { grid-template-columns: 1fr; }
+      .dab-board {
+        grid-template-columns: 14px 1fr 14px 1fr 14px 1fr 14px 1fr 14px;
+        grid-template-rows: 14px 46px 14px 46px 14px 46px 14px 46px 14px;
+      }
     }
   </style>
 </head>
@@ -671,12 +1018,12 @@
       <div class="title-row">
         <span>🎮 סבא &amp; אני 🎮</span>
       </div>
-      <div class="subtitle">Online Game Arcade — Play Together Anywhere</div>
+      <div class="subtitle">9-in-1 Online Game Arcade — Play Together Anywhere</div>
     </div>
 
     <!-- LOBBY SCREEN -->
     <div id="lobbyScreen" class="card">
-      <div class="picker-title">1. Pick Which Game to Play Today:</div>
+      <div class="picker-title">1. Pick Which Game to Play Today (9 Games!):</div>
       <div class="game-grid" id="lobbyGameGrid">
         <div class="game-card selected" data-game="connect4">
           <div class="game-card-icon">🔴🟡</div>
@@ -686,7 +1033,7 @@
         <div class="game-card" data-game="tictactoe">
           <div class="game-card-icon">❌⭕</div>
           <div class="game-card-name">Tic-Tac-Toe</div>
-          <div class="game-card-desc">Fast &amp; fun 3 in a row</div>
+          <div class="game-card-desc">Fast 3 in a row</div>
         </div>
         <div class="game-card" data-game="memory">
           <div class="game-card-icon">🦁🚀</div>
@@ -696,13 +1043,38 @@
         <div class="game-card" data-game="rps">
           <div class="game-card-icon">🪨📄✂️</div>
           <div class="game-card-name">Rock Paper Scissors</div>
-          <div class="game-card-desc">First to 3 points wins</div>
+          <div class="game-card-desc">First to 3 wins</div>
+        </div>
+        <div class="game-card" data-game="dots">
+          <div class="game-card-icon">🟦🟨</div>
+          <div class="game-card-name">Dots &amp; Boxes</div>
+          <div class="game-card-desc">Close boxes for bonus turns</div>
+        </div>
+        <div class="game-card" data-game="hangman">
+          <div class="game-card-icon">🎈🔤</div>
+          <div class="game-card-name">Emoji Word Guess</div>
+          <div class="game-card-desc">Guess word before balloons pop</div>
+        </div>
+        <div class="game-card" data-game="checkers">
+          <div class="game-card-icon">👑🔴</div>
+          <div class="game-card-name">Checkers</div>
+          <div class="game-card-desc">Jump pieces &amp; crown Kings</div>
+        </div>
+        <div class="game-card" data-game="battleship">
+          <div class="game-card-icon">🚢💥</div>
+          <div class="game-card-name">Battleship</div>
+          <div class="game-card-desc">Find &amp; sink hidden ships</div>
+        </div>
+        <div class="game-card" data-game="snakes">
+          <div class="game-card-icon">🐍🪜</div>
+          <div class="game-card-name">Snakes &amp; Ladders</div>
+          <div class="game-card-desc">Roll dice &amp; race to 36</div>
         </div>
       </div>
 
       <div class="section-box">
         <h2>2. Start Online Room — סבא</h2>
-        <p>Create a room and send the link or 4-letter code. You can switch games anytime inside the room!</p>
+        <p>Create a room and send the link or 4-letter code. You can switch between all 9 games anytime inside the room!</p>
         <div class="input-row">
           <input id="p1NameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: סבא)" />
         </div>
@@ -748,23 +1120,34 @@
 
     <!-- GAME SCREEN -->
     <div id="gameScreen" class="game-screen hidden">
-      <!-- Switch games live at any time -->
+      <!-- Switch between all 9 games live at any time -->
       <div class="game-switcher" id="inGameSwitcher">
         <button class="switch-btn active" data-game="connect4">
-          <span class="switch-icon">🔴🟡</span>
-          <span>Connect 4</span>
+          <span class="switch-icon">🔴🟡</span><span>Connect 4</span>
         </button>
         <button class="switch-btn" data-game="tictactoe">
-          <span class="switch-icon">❌⭕</span>
-          <span>Tic-Tac-Toe</span>
+          <span class="switch-icon">❌⭕</span><span>Tic-Tac-Toe</span>
         </button>
         <button class="switch-btn" data-game="memory">
-          <span class="switch-icon">🦁🚀</span>
-          <span>Memory</span>
+          <span class="switch-icon">🦁🚀</span><span>Memory</span>
         </button>
         <button class="switch-btn" data-game="rps">
-          <span class="switch-icon">✂️🪨</span>
-          <span>RPS</span>
+          <span class="switch-icon">✂️🪨</span><span>RPS</span>
+        </button>
+        <button class="switch-btn" data-game="dots">
+          <span class="switch-icon">🟦🟨</span><span>Dots &amp; Boxes</span>
+        </button>
+        <button class="switch-btn" data-game="hangman">
+          <span class="switch-icon">🎈🔤</span><span>Word Guess</span>
+        </button>
+        <button class="switch-btn" data-game="checkers">
+          <span class="switch-icon">👑🔴</span><span>Checkers</span>
+        </button>
+        <button class="switch-btn" data-game="battleship">
+          <span class="switch-icon">🚢💥</span><span>Battleship</span>
+        </button>
+        <button class="switch-btn" data-game="snakes">
+          <span class="switch-icon">🐍🪜</span><span>Snakes</span>
         </button>
       </div>
 
@@ -804,7 +1187,23 @@
       connect4: 'Connect 4',
       tictactoe: 'Tic-Tac-Toe',
       memory: 'Memory Match',
-      rps: 'Rock Paper Scissors'
+      rps: 'Rock Paper Scissors',
+      dots: 'Dots & Boxes',
+      hangman: 'Emoji Word Guess',
+      checkers: 'Checkers',
+      battleship: 'Battleship',
+      snakes: 'Snakes & Ladders'
+    };
+
+    const SL_JUMPS = {
+      3: 15,
+      7: 19,
+      12: 24,
+      21: 33,
+      17: 5,
+      26: 14,
+      31: 18,
+      35: 22
     };
 
     const MEMORY_PAIRS = [
@@ -816,6 +1215,27 @@
       { id: 'whale', icon: '🐳', label: 'Whale' },
       { id: 'train', icon: '🚂', label: 'Train' },
       { id: 'icecream', icon: '🍦', label: 'Ice Cream' }
+    ];
+
+    const HANGMAN_WORDS = [
+      { word: 'ELEPHANT', emoji: '🐘', hint: 'A huge gray animal with a trunk' },
+      { word: 'DINOSAUR', emoji: '🦖', hint: 'A giant reptile from long ago' },
+      { word: 'ASTRONAUT', emoji: '🧑‍🚀', hint: 'Someone who flies to space' },
+      { word: 'PINEAPPLE', emoji: '🍍', hint: 'A spiky yellow tropical fruit' },
+      { word: 'RAINBOW', emoji: '🌈', hint: 'Colorful arc in the sky after rain' },
+      { word: 'SUBMARINE', emoji: '🚢', hint: 'A boat that travels underwater' },
+      { word: 'BUTTERFLY', emoji: '🦋', hint: 'Colorful insect that used to be a caterpillar' },
+      { word: 'CHOCOLATE', emoji: '🍫', hint: 'A sweet brown treat' },
+      { word: 'KANGAROO', emoji: '🦘', hint: 'An animal from Australia that hops' },
+      { word: 'VOLCANO', emoji: '🌋', hint: 'A mountain with hot lava' },
+      { word: 'PENGUIN', emoji: '🐧', hint: 'A black-and-white bird that loves ice' },
+      { word: 'TREASURE', emoji: '💎', hint: 'Gold and jewels hidden in a chest' },
+      { word: 'HELICOPTER', emoji: '🚁', hint: 'A flying machine with spinning blades on top' },
+      { word: 'WATERMELON', emoji: '🍉', hint: 'Big green fruit that is red and juicy inside' },
+      { word: 'DOLPHIN', emoji: '🐬', hint: 'A smart ocean animal that jumps in waves' },
+      { word: 'SPACESHIP', emoji: '🚀', hint: 'A rocket that blasts off to the moon' },
+      { word: 'PANCAKES', emoji: '🥞', hint: 'Yummy round breakfast cakes with syrup' },
+      { word: 'GIRAFFE', emoji: '🦒', hint: 'Tall animal with a super long neck' }
     ];
 
     let selectedLobbyGame = 'connect4';
@@ -831,11 +1251,18 @@
       connect4: { 1: 0, 2: 0 },
       tictactoe: { 1: 0, 2: 0 },
       memory: { 1: 0, 2: 0 },
-      rps: { 1: 0, 2: 0 }
+      rps: { 1: 0, 2: 0 },
+      dots: { 1: 0, 2: 0 },
+      hangman: { 1: 0, 2: 0 },
+      checkers: { 1: 0, 2: 0 },
+      battleship: { 1: 0, 2: 0 },
+      snakes: { 1: 0, 2: 0 }
     };
 
     let state = null;
     let localMemoryTimer = null;
+    let showCustomWordForm = false;
+    let selectedChecker = null; // { r, c }
 
     const lobbyScreen = document.getElementById('lobbyScreen');
     const waitingScreen = document.getElementById('waitingScreen');
@@ -929,6 +1356,8 @@
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.game;
         if (chosen === currentGame) return;
+        showCustomWordForm = false;
+        selectedChecker = null;
         if (mode === 'online') {
           if (socket && socket.readyState === WebSocket.OPEN) {
             socket.send(JSON.stringify({ type: 'SWITCH_GAME', gameType: chosen }));
@@ -941,6 +1370,31 @@
         }
       });
     });
+
+    function createRandomFleetLocal() {
+      const grid = Array.from({ length: 6 }, () => Array(6).fill(0));
+      for (const size of [3, 2, 2]) {
+        let placed = false;
+        let guard = 0;
+        while (!placed && guard < 200) {
+          guard++;
+          const horiz = Math.random() < 0.5;
+          const r = Math.floor(Math.random() * (horiz ? 6 : 6 - size + 1));
+          const c = Math.floor(Math.random() * (horiz ? 6 - size + 1 : 6));
+          let clear = true;
+          for (let i = 0; i < size; i++) {
+            if (grid[r + (horiz ? 0 : i)][c + (horiz ? i : 0)] !== 0) clear = false;
+          }
+          if (clear) {
+            for (let i = 0; i < size; i++) {
+              grid[r + (horiz ? 0 : i)][c + (horiz ? i : 0)] = 1;
+            }
+            placed = true;
+          }
+        }
+      }
+      return grid;
+    }
 
     function createLocalState(gameType, starter = 1) {
       if (gameType === 'tictactoe') {
@@ -960,6 +1414,78 @@
       }
       if (gameType === 'rps') {
         return { picks: { 1: null, 2: null }, roundNum: 1, roundPoints: { 1: 0, 2: 0 }, lastResult: null, gameOver: false, winner: 0, localStep: 1 };
+      }
+      if (gameType === 'dots') {
+        return {
+          dots: 5,
+          hEdges: Array.from({ length: 5 }, () => Array(4).fill(0)),
+          vEdges: Array.from({ length: 4 }, () => Array(5).fill(0)),
+          boxes: Array.from({ length: 4 }, () => Array(4).fill(0)),
+          boxCounts: { 1: 0, 2: 0 },
+          currentTurn: starter,
+          roundStarter: starter,
+          gameOver: false,
+          winner: 0
+        };
+      }
+      if (gameType === 'hangman') {
+        const item = HANGMAN_WORDS[Math.floor(Math.random() * HANGMAN_WORDS.length)];
+        return {
+          _secretWord: item.word,
+          maskedChars: Array(item.word.length).fill('_'),
+          wordLength: item.word.length,
+          emoji: item.emoji,
+          hint: item.hint,
+          guessed: [],
+          wrongCount: 0,
+          maxWrong: 6,
+          phase: 'playing',
+          setter: starter === 1 ? 2 : 1,
+          guesser: starter,
+          roundStarter: starter,
+          gameOver: false,
+          winner: 0
+        };
+      }
+      if (gameType === 'checkers') {
+        const b = Array.from({ length: 8 }, () => Array(8).fill(0));
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if ((r + c) % 2 === 1) {
+              if (r < 3) b[r][c] = 2;
+              else if (r > 4) b[r][c] = 1;
+            }
+          }
+        }
+        return { board: b, currentTurn: starter, roundStarter: starter, forcedFrom: null, lastMove: null, gameOver: false, winner: 0 };
+      }
+      if (gameType === 'battleship') {
+        return {
+          size: 6,
+          _fleets: { 1: createRandomFleetLocal(), 2: createRandomFleetLocal() },
+          shots: {
+            1: Array.from({ length: 6 }, () => Array(6).fill(0)),
+            2: Array.from({ length: 6 }, () => Array(6).fill(0))
+          },
+          hits: { 1: 0, 2: 0 },
+          totalShipCells: 7,
+          lastShotText: 'Tap enemy ocean squares to fire!',
+          currentTurn: starter,
+          roundStarter: starter,
+          gameOver: false,
+          winner: 0
+        };
+      }
+      if (gameType === 'snakes') {
+        return {
+          positions: { 1: 1, 2: 1 },
+          lastDice: null,
+          lastEventText: 'Tap Roll Dice to start racing to 36!',
+          currentTurn: starter,
+          roundStarter: starter,
+          gameOver: false,
+          winner: 0
+        };
       }
       return {
         board: Array.from({ length: 6 }, () => Array(7).fill(0)),
@@ -984,7 +1510,7 @@
 
       if (!state) return;
 
-      const activeTurn = state.currentTurn || 1;
+      const activeTurn = currentGame === 'hangman' ? state.guesser : (state.currentTurn || 1);
       badgeP1.classList.toggle('active', !state.gameOver && currentGame !== 'rps' && activeTurn === 1);
       badgeP2.classList.toggle('active', !state.gameOver && currentGame !== 'rps' && activeTurn === 2);
 
@@ -992,6 +1518,11 @@
       else if (currentGame === 'tictactoe') renderTicTacToe();
       else if (currentGame === 'memory') renderMemory();
       else if (currentGame === 'rps') renderRPS();
+      else if (currentGame === 'dots') renderDotsAndBoxes();
+      else if (currentGame === 'hangman') renderHangman();
+      else if (currentGame === 'checkers') renderCheckers();
+      else if (currentGame === 'battleship') renderBattleship();
+      else if (currentGame === 'snakes') renderSnakes();
     }
 
     function updateTurnBannerStandard() {
@@ -1025,9 +1556,7 @@
           const val = state.board[r][c];
           if (val === 1) cell.classList.add('red');
           if (val === 2) cell.classList.add('yellow');
-          if ((state.winningCells || []).some(([wr, wc]) => wr === r && wc === c)) {
-            cell.classList.add('win');
-          }
+          if ((state.winningCells || []).some(([wr, wc]) => wr === r && wc === c)) cell.classList.add('win');
           cell.addEventListener('click', () => handleC4Click(c));
           grid.appendChild(cell);
         }
@@ -1297,6 +1826,638 @@
       }
     }
 
+    // --- 5. DOTS AND BOXES ---
+    function renderDotsAndBoxes() {
+      updateTurnBannerStandard();
+      const dots = state.dots || 5;
+      const p1Init = (p1Name || 'S').trim()[0].toUpperCase();
+      const p2Init = (p2Name || 'G').trim()[0].toUpperCase();
+
+      gameBoardContainer.innerHTML = `
+        <div class="dab-stats">
+          <span>🔴 ${p1Name}: ${state.boxCounts[1]} boxes</span>
+          <span>🟡 ${p2Name}: ${state.boxCounts[2]} boxes</span>
+        </div>
+        <div class="dab-board" id="dabBoard"></div>
+        <div style="text-align:center; font-size:0.8rem; color:#486581; margin-top:8px; font-weight:700;">
+          Tip: Close the 4th side of a square to claim it and get a bonus turn!
+        </div>
+      `;
+
+      const boardEl = document.getElementById('dabBoard');
+      const gridSize = dots * 2 - 1;
+
+      for (let gr = 0; gr < gridSize; gr++) {
+        for (let gc = 0; gc < gridSize; gc++) {
+          const isDotRow = gr % 2 === 0;
+          const isDotCol = gc % 2 === 0;
+
+          if (isDotRow && isDotCol) {
+            const dot = document.createElement('div');
+            dot.className = 'dab-dot';
+            boardEl.appendChild(dot);
+          } else if (isDotRow && !isDotCol) {
+            const r = gr / 2;
+            const c = (gc - 1) / 2;
+            const owner = state.hEdges[r][c];
+            const edge = document.createElement('div');
+            edge.className = 'dab-hedge';
+            if (owner === 1) edge.classList.add('taken', 'p1');
+            if (owner === 2) edge.classList.add('taken', 'p2');
+            edge.addEventListener('click', () => handleDotsClick('h', r, c));
+            boardEl.appendChild(edge);
+          } else if (!isDotRow && isDotCol) {
+            const r = (gr - 1) / 2;
+            const c = gc / 2;
+            const owner = state.vEdges[r][c];
+            const edge = document.createElement('div');
+            edge.className = 'dab-vedge';
+            if (owner === 1) edge.classList.add('taken', 'p1');
+            if (owner === 2) edge.classList.add('taken', 'p2');
+            edge.addEventListener('click', () => handleDotsClick('v', r, c));
+            boardEl.appendChild(edge);
+          } else {
+            const br = (gr - 1) / 2;
+            const bc = (gc - 1) / 2;
+            const owner = state.boxes[br][bc];
+            const box = document.createElement('div');
+            box.className = 'dab-box';
+            if (owner === 1) { box.classList.add('p1'); box.textContent = p1Init; }
+            else if (owner === 2) { box.classList.add('p2'); box.textContent = p2Init; }
+            boardEl.appendChild(box);
+          }
+        }
+      }
+    }
+
+    function handleDotsClick(orientation, r, c) {
+      if (state.gameOver) return;
+      if (orientation === 'h' && state.hEdges[r][c] !== 0) return;
+      if (orientation === 'v' && state.vEdges[r][c] !== 0) return;
+
+      if (mode === 'online') {
+        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
+        if (socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', orientation, r, c }));
+        }
+        return;
+      }
+
+      const p = state.currentTurn;
+      if (orientation === 'h') state.hEdges[r][c] = p;
+      else state.vEdges[r][c] = p;
+
+      const boxesCount = 4;
+      let completedAny = false;
+      for (let br = 0; br < boxesCount; br++) {
+        for (let bc = 0; bc < boxesCount; bc++) {
+          if (state.boxes[br][bc] === 0) {
+            if (state.hEdges[br][bc] !== 0 && state.hEdges[br + 1][bc] !== 0 && state.vEdges[br][bc] !== 0 && state.vEdges[br][bc + 1] !== 0) {
+              state.boxes[br][bc] = p;
+              state.boxCounts[p]++;
+              completedAny = true;
+            }
+          }
+        }
+      }
+
+      if (state.boxCounts[1] + state.boxCounts[2] === 16) {
+        state.gameOver = true;
+        if (state.boxCounts[1] > state.boxCounts[2]) { state.winner = 1; scores.dots[1]++; launchCelebration(); }
+        else if (state.boxCounts[2] > state.boxCounts[1]) { state.winner = 2; scores.dots[2]++; launchCelebration(); }
+        else state.winner = 0;
+      } else if (!completedAny) {
+        state.currentTurn = p === 1 ? 2 : 1;
+      }
+      renderAll();
+    }
+
+    // --- 6. HANGMAN / EMOJI WORD GUESS ---
+    const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    function renderHangman() {
+      const guesserName = state.guesser === 1 ? p1Name : p2Name;
+      const setterName = state.setter === 1 ? p1Name : p2Name;
+      const balloonsLeft = Math.max(0, state.maxWrong - state.wrongCount);
+      const balloonIcons = '🎈'.repeat(balloonsLeft) + '💥'.repeat(state.wrongCount);
+
+      if (state.gameOver) {
+        if (state.winner === state.guesser) turnBanner.textContent = `🎉 ${guesserName} Guessed the Word!`;
+        else turnBanner.textContent = `💥 Out of balloons! ${setterName} gets the point!`;
+      } else if (mode === 'local') {
+        turnBanner.textContent = `🔤 ${guesserName} is guessing the secret word!`;
+      } else {
+        if (myPlayer === state.guesser) turnBanner.textContent = `🔤 Your Turn to Guess (${guesserName})!`;
+        else turnBanner.textContent = `👀 Watch ${guesserName} guess the word!`;
+      }
+
+      const slotsHtml = (state.maskedChars || []).map((ch) => {
+        const isMissed = state.gameOver && !state.guessed.includes(ch);
+        return `<div class="hm-slot ${isMissed ? 'missed' : ''}">${ch === '_' ? '' : ch}</div>`;
+      }).join('');
+
+      const canGuess = !state.gameOver && (mode === 'local' || myPlayer === state.guesser);
+      const keysHtml = ALPHABET.map((letter) => {
+        const used = state.guessed.includes(letter);
+        let cls = 'hm-key';
+        if (used) cls += state.maskedChars.includes(letter) ? ' good' : ' bad';
+        const disabledAttr = (used || !canGuess) ? 'disabled' : '';
+        return `<button class="${cls}" data-letter="${letter}" ${disabledAttr}>${letter}</button>`;
+      }).join('');
+
+      const customFormHtml = showCustomWordForm ? `
+        <div class="hm-custom-box">
+          <div style="font-weight:800; margin-bottom:6px; font-size:0.92rem;">✍️ Write Your Own Secret Word for ${myPlayer === 1 ? p2Name : p1Name}:</div>
+          <div class="input-row">
+            <input id="customWordInput" type="text" maxlength="12" placeholder="SECRET WORD (e.g. TIGER)" style="text-transform:uppercase;" />
+            <input id="customEmojiInput" type="text" maxlength="4" placeholder="Emoji (🐯)" style="max-width:110px;" />
+          </div>
+          <div class="input-row">
+            <input id="customHintInput" type="text" maxlength="50" placeholder="Clue (e.g. Big striped cat)" />
+          </div>
+          <div class="hm-actions-row">
+            <button id="submitCustomWordBtn" class="btn btn-teal btn-sm">✅ Send Secret Word</button>
+            <button id="cancelCustomWordBtn" class="btn btn-gray btn-sm">Cancel</button>
+          </div>
+        </div>
+      ` : '';
+
+      gameBoardContainer.innerHTML = `
+        <div class="hm-container">
+          <div class="hm-top-row">
+            <div>
+              <div style="font-size:0.75rem; font-weight:800; color:#486581;">EMOJI CLUE</div>
+              <div class="hm-emoji-clue">${state.emoji || '❓'}</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; font-weight:800; color:#486581;">BALLOONS LEFT (${balloonsLeft}/${state.maxWrong})</div>
+              <div class="hm-balloons">${balloonIcons}</div>
+            </div>
+          </div>
+          <div class="hm-hint-text">💡 Clue: ${state.hint}</div>
+          <div class="hm-word-slots">${slotsHtml}</div>
+          <div class="hm-keyboard">${keysHtml}</div>
+          <div class="hm-actions-row">
+            <button id="toggleCustomWordBtn" class="btn btn-gray btn-sm">✍️ Write My Own Word</button>
+            <button id="nextRandomWordBtn" class="btn btn-blue btn-sm">🎲 Random Word</button>
+          </div>
+          ${customFormHtml}
+        </div>
+      `;
+
+      gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
+        btn.addEventListener('click', () => handleHangmanGuess(btn.dataset.letter));
+      });
+
+      document.getElementById('toggleCustomWordBtn').addEventListener('click', () => {
+        showCustomWordForm = !showCustomWordForm;
+        renderHangman();
+      });
+
+      document.getElementById('nextRandomWordBtn').addEventListener('click', () => {
+        showCustomWordForm = false;
+        if (mode === 'online') {
+          if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: 'MOVE', action: 'NEW_RANDOM' }));
+          }
+        } else {
+          const nextStarter = (state.roundStarter === 1) ? 2 : 1;
+          state = createLocalState('hangman', nextStarter);
+          renderAll();
+        }
+      });
+
+      if (showCustomWordForm) {
+        document.getElementById('cancelCustomWordBtn').addEventListener('click', () => {
+          showCustomWordForm = false;
+          renderHangman();
+        });
+        document.getElementById('submitCustomWordBtn').addEventListener('click', () => {
+          const rawWord = document.getElementById('customWordInput').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 12);
+          if (rawWord.length < 2) { showToast('Please enter a word with at least 2 English letters.'); return; }
+          const emoji = document.getElementById('customEmojiInput').value.trim() || '🎁';
+          const hint = document.getElementById('customHintInput').value.trim() || 'Secret word!';
+          showCustomWordForm = false;
+
+          if (mode === 'online') {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+              socket.send(JSON.stringify({ type: 'MOVE', action: 'SET_CUSTOM', word: rawWord, emoji, hint }));
+            }
+          } else {
+            const nextGuesser = state.guesser === 1 ? 2 : 1;
+            state = {
+              _secretWord: rawWord,
+              maskedChars: Array(rawWord.length).fill('_'),
+              wordLength: rawWord.length,
+              emoji,
+              hint,
+              guessed: [],
+              wrongCount: 0,
+              maxWrong: 6,
+              phase: 'playing',
+              setter: nextGuesser === 1 ? 2 : 1,
+              guesser: nextGuesser,
+              roundStarter: nextGuesser,
+              gameOver: false,
+              winner: 0
+            };
+            renderAll();
+          }
+        });
+      }
+    }
+
+    function handleHangmanGuess(letter) {
+      if (state.gameOver || state.guessed.includes(letter)) return;
+      if (mode === 'online') {
+        if (myPlayer !== state.guesser) { showToast("Only the guesser can pick letters!"); return; }
+        if (socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', action: 'GUESS', letter }));
+        }
+        return;
+      }
+
+      state.guessed.push(letter);
+      const word = state._secretWord;
+      if (word.includes(letter)) {
+        state.maskedChars = word.split('').map(ch => state.guessed.includes(ch) ? ch : '_');
+      } else {
+        state.wrongCount++;
+      }
+
+      const allRevealed = word.split('').every(ch => state.guessed.includes(ch));
+      if (allRevealed) {
+        state.gameOver = true;
+        state.winner = state.guesser;
+        scores.hangman[state.guesser]++;
+        launchCelebration();
+      } else if (state.wrongCount >= state.maxWrong) {
+        state.gameOver = true;
+        state.winner = state.setter;
+        scores.hangman[state.setter]++;
+        state.maskedChars = word.split('');
+      }
+      renderAll();
+    }
+
+    // --- 7. CHECKERS (DRAUGHTS) ---
+    function ownerOfCheckerLocal(piece) {
+      if (piece === 1 || piece === 3) return 1;
+      if (piece === 2 || piece === 4) return 2;
+      return 0;
+    }
+
+    function getCheckerDirsLocal(piece) {
+      if (piece === 3 || piece === 4) return [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+      if (piece === 1) return [[-1, -1], [-1, 1]];
+      if (piece === 2) return [[1, -1], [1, 1]];
+      return [];
+    }
+
+    function getPieceJumpsLocal(board, r, c) {
+      const piece = board[r][c];
+      const player = ownerOfCheckerLocal(piece);
+      if (!player) return [];
+      const opp = player === 1 ? 2 : 1;
+      const jumps = [];
+      for (const [dr, dc] of getCheckerDirsLocal(piece)) {
+        const mr = r + dr, mc = c + dc, lr = r + dr * 2, lc = c + dc * 2;
+        if (lr >= 0 && lr < 8 && lc >= 0 && lc < 8) {
+          if (ownerOfCheckerLocal(board[mr][mc]) === opp && board[lr][lc] === 0) {
+            jumps.push({ fromR: r, fromC: c, toR: lr, toC: lc, capR: mr, capC: mc });
+          }
+        }
+      }
+      return jumps;
+    }
+
+    function getAllLegalCheckerMovesLocal(board, player, forcedFrom = null) {
+      let jumps = [], simples = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (ownerOfCheckerLocal(board[r][c]) === player) {
+            if (forcedFrom && (forcedFrom.r !== r || forcedFrom.c !== c)) continue;
+            jumps = jumps.concat(getPieceJumpsLocal(board, r, c));
+            if (!forcedFrom) {
+              for (const [dr, dc] of getCheckerDirsLocal(board[r][c])) {
+                const nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] === 0) {
+                  simples.push({ fromR: r, fromC: c, toR: nr, toC: nc });
+                }
+              }
+            }
+          }
+        }
+      }
+      return jumps.length > 0 ? jumps : simples;
+    }
+
+    function renderCheckers() {
+      updateTurnBannerStandard();
+      const activePlayer = state.currentTurn;
+      const canAct = !state.gameOver && (mode === 'local' || activePlayer === myPlayer);
+      const legalMoves = canAct ? getAllLegalCheckerMovesLocal(state.board, activePlayer, state.forcedFrom) : [];
+
+      if (state.forcedFrom && canAct) {
+        selectedChecker = { r: state.forcedFrom.r, c: state.forcedFrom.c };
+      } else if (selectedChecker && !legalMoves.some(m => m.fromR === selectedChecker.r && m.fromC === selectedChecker.c)) {
+        selectedChecker = null;
+      }
+
+      const validDests = selectedChecker
+        ? legalMoves.filter(m => m.fromR === selectedChecker.r && m.fromC === selectedChecker.c)
+        : [];
+
+      gameBoardContainer.innerHTML = `
+        <div class="chk-board" id="chkBoard"></div>
+        <div style="text-align:center; font-size:0.8rem; color:#486581; margin-top:8px; font-weight:700;">
+          Tap one of your pieces, then tap a green dot to move or jump!
+        </div>
+      `;
+
+      const boardEl = document.getElementById('chkBoard');
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const sq = document.createElement('div');
+          sq.className = 'chk-sq ' + ((r + c) % 2 === 1 ? 'dark' : 'light');
+          if (selectedChecker && selectedChecker.r === r && selectedChecker.c === c) {
+            sq.classList.add('selected');
+          }
+          const matchingDest = validDests.find(m => m.toR === r && m.toC === c);
+          if (matchingDest) {
+            sq.classList.add('valid-dest');
+          }
+
+          const val = state.board[r][c];
+          if (val !== 0) {
+            const piece = document.createElement('div');
+            piece.className = 'chk-piece ' + (ownerOfCheckerLocal(val) === 1 ? 'p1' : 'p2');
+            if (val === 3 || val === 4) piece.textContent = '👑';
+            sq.appendChild(piece);
+          }
+
+          sq.addEventListener('click', () => handleCheckersClick(r, c, matchingDest, legalMoves, canAct));
+          boardEl.appendChild(sq);
+        }
+      }
+    }
+
+    function handleCheckersClick(r, c, matchingDest, legalMoves, canAct) {
+      if (!canAct) {
+        if (mode === 'online' && !state.gameOver) showToast("Wait for the other player's turn!");
+        return;
+      }
+
+      if (matchingDest) {
+        selectedChecker = null;
+        if (mode === 'online') {
+          if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({
+              type: 'MOVE',
+              fromR: matchingDest.fromR,
+              fromC: matchingDest.fromC,
+              toR: matchingDest.toR,
+              toC: matchingDest.toC
+            }));
+          }
+          return;
+        }
+
+        const p = state.currentTurn;
+        let piece = state.board[matchingDest.fromR][matchingDest.fromC];
+        state.board[matchingDest.fromR][matchingDest.fromC] = 0;
+        let wasCap = false;
+        if (matchingDest.capR !== undefined) {
+          state.board[matchingDest.capR][matchingDest.capC] = 0;
+          wasCap = true;
+        }
+        let crowned = false;
+        if (piece === 1 && matchingDest.toR === 0) { piece = 3; crowned = true; }
+        else if (piece === 2 && matchingDest.toR === 7) { piece = 4; crowned = true; }
+        state.board[matchingDest.toR][matchingDest.toC] = piece;
+
+        if (wasCap && !crowned) {
+          const nextJumps = getPieceJumpsLocal(state.board, matchingDest.toR, matchingDest.toC);
+          if (nextJumps.length > 0) {
+            state.forcedFrom = { r: matchingDest.toR, c: matchingDest.toC };
+            renderAll();
+            return;
+          }
+        }
+        state.forcedFrom = null;
+        const nextP = p === 1 ? 2 : 1;
+        if (getAllLegalCheckerMovesLocal(state.board, nextP, null).length === 0) {
+          state.gameOver = true;
+          state.winner = p;
+          scores.checkers[p]++;
+          launchCelebration();
+        } else {
+          state.currentTurn = nextP;
+        }
+        renderAll();
+        return;
+      }
+
+      if (legalMoves.some(m => m.fromR === r && m.fromC === c)) {
+        selectedChecker = { r, c };
+        renderAll();
+      }
+    }
+
+    // --- 8. BATTLESHIP (MINI SEA BATTLE) ---
+    function renderBattleship() {
+      updateTurnBannerStandard();
+      const viewer = mode === 'online' ? myPlayer : state.currentTurn;
+      const myFleet = mode === 'online' ? state.myFleet : state._fleets[viewer];
+      const targetShots = mode === 'online' ? state.myShots : state.shots[viewer];
+      const incomingShots = mode === 'online' ? state.oppShots : state.shots[viewer === 1 ? 2 : 1];
+
+      gameBoardContainer.innerHTML = `
+        <div class="bs-container">
+          <div class="bs-status">${state.lastShotText || 'Tap Enemy Waters to fire!'}</div>
+          <div class="bs-grids-wrap">
+            <div>
+              <div class="bs-panel-title">🎯 ENEMY WATERS (Tap to Fire!)</div>
+              <div class="bs-grid" id="bsTargetGrid"></div>
+            </div>
+            <div>
+              <div class="bs-panel-title">🚢 YOUR FLEET (${state.hits[viewer]}/${state.totalShipCells} hits)</div>
+              <div class="bs-grid" id="bsOwnGrid"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const targetGrid = document.getElementById('bsTargetGrid');
+      const ownGrid = document.getElementById('bsOwnGrid');
+
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 6; c++) {
+          // Enemy Grid
+          const tCell = document.createElement('div');
+          tCell.className = 'bs-cell';
+          const shotVal = targetShots[r][c];
+          if (shotVal === 2) { tCell.classList.add('hit'); tCell.textContent = '💥'; }
+          else if (shotVal === 1) { tCell.classList.add('miss'); tCell.textContent = '💦'; }
+          else if (state.gameOver && mode === 'online' && state.oppFleet && state.oppFleet[r][c] === 1) {
+            tCell.textContent = '🚢';
+          }
+          tCell.addEventListener('click', () => handleBattleshipFire(r, c));
+          targetGrid.appendChild(tCell);
+
+          // Own Fleet Grid
+          const oCell = document.createElement('div');
+          oCell.className = 'bs-cell';
+          const hasShip = myFleet && myFleet[r][c] === 1;
+          const oppShot = incomingShots[r][c];
+          if (hasShip) oCell.classList.add('own-ship');
+          if (oppShot === 2) { oCell.classList.add('hit'); oCell.textContent = '💥'; }
+          else if (oppShot === 1) { oCell.classList.add('miss'); oCell.textContent = '💦'; }
+          else if (hasShip) { oCell.textContent = '🚢'; }
+          ownGrid.appendChild(oCell);
+        }
+      }
+    }
+
+    function handleBattleshipFire(r, c) {
+      if (state.gameOver) return;
+      if (mode === 'online') {
+        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
+        if (state.myShots[r][c] !== 0) return;
+        if (socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', r, c }));
+        }
+        return;
+      }
+
+      const p = state.currentTurn;
+      const opp = p === 1 ? 2 : 1;
+      if (state.shots[p][r][c] !== 0) return;
+      const shooterName = p === 1 ? p1Name : p2Name;
+      const coordLabel = `${String.fromCharCode(65 + c)}${r + 1}`;
+
+      if (state._fleets[opp][r][c] === 1) {
+        state.shots[p][r][c] = 2;
+        state.hits[p]++;
+        state.lastShotText = `💥 ${shooterName} fired at ${coordLabel} — HIT!`;
+        if (state.hits[p] >= state.totalShipCells) {
+          state.gameOver = true;
+          state.winner = p;
+          scores.battleship[p]++;
+          launchCelebration();
+        } else {
+          state.currentTurn = opp;
+        }
+      } else {
+        state.shots[p][r][c] = 1;
+        state.lastShotText = `💦 ${shooterName} fired at ${coordLabel} — Splash!`;
+        state.currentTurn = opp;
+      }
+      renderAll();
+    }
+
+    // --- 9. SNAKES & LADDERS ---
+    const DICE_FACES = ['🎲', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+    function renderSnakes() {
+      updateTurnBannerStandard();
+      const canRoll = !state.gameOver && (mode === 'local' || state.currentTurn === myPlayer);
+      const diceIcon = state.lastDice ? DICE_FACES[state.lastDice] : '🎲';
+
+      gameBoardContainer.innerHTML = `
+        <div class="sl-container">
+          <div class="sl-top-bar">
+            <div class="sl-event-text">${state.lastEventText}</div>
+            <div class="sl-dice-box">${diceIcon}</div>
+          </div>
+          <div class="sl-board" id="slBoard"></div>
+          <button id="rollDiceBtn" class="btn btn-red" ${canRoll ? '' : 'disabled'}>🎲 Roll Dice!</button>
+        </div>
+      `;
+
+      const boardEl = document.getElementById('slBoard');
+      // Boustrophedon (zig-zag) numbering from row 5 (bottom: 1..6) up to row 0 (top: 36..31)
+      for (let visualRow = 0; visualRow < 6; visualRow++) {
+        const boardRow = 5 - visualRow; // 5 at bottom, 0 at top
+        for (let col = 0; col < 6; col++) {
+          const actualCol = boardRow % 2 === 0 ? col : (5 - col);
+          const num = boardRow * 6 + actualCol + 1;
+
+          const sq = document.createElement('div');
+          sq.className = 'sl-sq';
+          let jumpTag = '';
+          if (num === 36) {
+            sq.classList.add('finish');
+            jumpTag = '🏆';
+          } else if (SL_JUMPS[num]) {
+            const dest = SL_JUMPS[num];
+            if (dest > num) {
+              sq.classList.add('ladder');
+              jumpTag = `🪜→${dest}`;
+            } else {
+              sq.classList.add('snake');
+              jumpTag = `🐍→${dest}`;
+            }
+          }
+
+          let tokens = '';
+          if (state.positions[1] === num) tokens += '🔴';
+          if (state.positions[2] === num) tokens += '🟡';
+
+          sq.innerHTML = `
+            <div style="display:flex; justify-content:space-between;">
+              <span>${num}</span>
+              <span class="sl-jump-tag">${jumpTag}</span>
+            </div>
+            <div class="sl-tokens">${tokens}</div>
+          `;
+          boardEl.appendChild(sq);
+        }
+      }
+
+      document.getElementById('rollDiceBtn').addEventListener('click', handleSnakesRoll);
+    }
+
+    function handleSnakesRoll() {
+      if (state.gameOver) return;
+      if (mode === 'online') {
+        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
+        if (socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', action: 'ROLL' }));
+        }
+        return;
+      }
+
+      const p = state.currentTurn;
+      const roll = Math.floor(Math.random() * 6) + 1;
+      state.lastDice = roll;
+      const rollerName = p === 1 ? p1Name : p2Name;
+      let pos = state.positions[p] + roll;
+      if (pos > 36) pos = 36 - (pos - 36);
+
+      let note = `🎲 ${rollerName} rolled a ${roll} → moved to ${pos}!`;
+      if (SL_JUMPS[pos]) {
+        const dest = SL_JUMPS[pos];
+        note = dest > pos
+          ? `🎲 ${rollerName} rolled ${roll}, climbed a 🪜 LADDER (${pos} → ${dest})!`
+          : `🎲 ${rollerName} rolled ${roll}, slid down a 🐍 SNAKE (${pos} → ${dest})!`;
+        pos = dest;
+      }
+
+      state.positions[p] = pos;
+      state.lastEventText = note;
+
+      if (pos === 36) {
+        state.gameOver = true;
+        state.winner = p;
+        scores.snakes[p]++;
+        launchCelebration();
+      } else {
+        state.currentTurn = p === 1 ? 2 : 1;
+      }
+      renderAll();
+    }
+
     // --- WEBSOCKET CONNECTION ---
     function closeSocket() {
       if (socket) {
@@ -1403,6 +2564,8 @@
     document.getElementById('localPlayBtn').addEventListener('click', () => {
       closeSocket();
       clearTimeout(localMemoryTimer);
+      showCustomWordForm = false;
+      selectedChecker = null;
       mode = 'local';
       myPlayer = 1;
       p1Name = p1NameInput.value.trim() || 'סבא';
@@ -1428,6 +2591,8 @@
     });
 
     document.getElementById('newRoundBtn').addEventListener('click', () => {
+      showCustomWordForm = false;
+      selectedChecker = null;
       if (mode === 'online') {
         if (socket && socket.readyState === WebSocket.OPEN) {
           socket.send(JSON.stringify({ type: 'RESET' }));
@@ -1443,6 +2608,8 @@
     document.getElementById('leaveGameBtn').addEventListener('click', () => {
       closeSocket();
       clearTimeout(localMemoryTimer);
+      showCustomWordForm = false;
+      selectedChecker = null;
       const joinBtn = document.getElementById('joinRoomBtn');
       joinBtn.disabled = false;
       joinBtn.textContent = '🚀 Join Room';

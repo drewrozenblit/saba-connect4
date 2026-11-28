@@ -1,7 +1,7 @@
 {
   "name": "saba-game-arcade",
-  "version": "2.0.0",
-  "description": "Multi-game online arcade for Grandpa and Grandchild across countries",
+  "version": "4.0.0",
+  "description": "9-in-1 Multi-game online arcade for Grandpa and Grandchild across countries",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
