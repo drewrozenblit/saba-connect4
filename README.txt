@@ -1,23 +1,11 @@
-סבא & אני — 8-in-1 Multi-Game Online Arcade (English & עברית)!
-================================================================
+סבא & אני — 8-in-1 Multi-Game Online Arcade (All 27 Hebrew Letters!)
+=====================================================================
 
-What's inside this package:
-- server.js         -> Node.js + WebSocket server supporting 8 real-time games
-- package.json      -> Dependencies (`ws`) and start script
-- public/index.html -> 8-in-1 Game Arcade UI with instant live switching & bilingual support
-
-All 8 Games Included (Battleship & Rock, Paper, Scissors removed):
-1. Connect 4 (6x7 board with win glow & score tracker)
-2. Tic-Tac-Toe (Big X & O buttons for fast rounds)
-3. Memory Match (16 kid-friendly cards with Lions, Rockets, Dinos & Ice Cream)
-4. Dots & Boxes (5x5 dot grid — close the 4th side of a square to claim it & get a bonus turn!)
-5. Emoji Word Guess / Hangman (🇺🇸 English & 🇮🇱 עברית toggle, Emoji clues, 6-balloon countdown & custom word mode!)
-6. Checkers / Draughts (8x8 board with diagonal moves, jumping/capturing, multi-jumps & King crowns)
-7. Snakes & Ladders (Roll animated dice, climb 🪜 ladders & slide down 🐍 snakes to reach square 36!)
-8. Draw & Guess / Pictionary (Live shared drawing canvas with colors + 🇺🇸 English & 🇮🇱 עברית word prompts!)
+What's fixed in this version:
+- Complete 27-letter Hebrew keyboard in Word Guess (Hangman): includes all 22 base letters PLUS all 5 final letters (ך, ם, ן, ף, ץ), and clicking a letter or its final form matches cleanly so no word or letter is missing.
 
 How to update your existing Render site (saba-connect4):
-1. Unzip this file (`saba-game-arcade-8in1.zip`) on your computer.
+1. Unzip `saba-game-arcade-8in1-v6_1.zip` on your computer.
 2. Go to your `saba-connect4` repository on GitHub (`github.com/drewrozenblit/saba-connect4`).
 3. Click "Add file" -> "Upload files", drag `server.js`, `package.json`, and the `public` folder into GitHub, and click "Commit changes".
-4. Render will automatically redeploy your site (`https://saba-connect4.onrender.com`) in ~1 minute with all 8 games!
+4. Render will automatically redeploy your site (`https://saba-connect4.onrender.com`) in ~1 minute!

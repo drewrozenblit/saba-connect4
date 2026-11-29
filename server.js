@@ -53,6 +53,8 @@ const HANGMAN_WORDS_EN = [
   { word: 'GIRAFFE', emoji: '🦒', hint: 'Tall animal with a super long neck' }
 ];
 
+// Include all 27 Hebrew letters (22 standard + 5 final letters ך, ם, ן, ף, ץ)
+// and map each to its corresponding letter so both regular and final letters work seamlessly
 const HANGMAN_WORDS_HE = [
   { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
   { word: 'דינוזאור', emoji: '🦖', hint: 'זוחל ענק שחי פעם מזמן' },
@@ -71,7 +73,9 @@ const HANGMAN_WORDS_HE = [
   { word: 'חתול', emoji: '🐱', hint: 'חיה שאומרת מיאו' },
   { word: 'שמש', emoji: '☀️', hint: 'מאירה ומחממת אותנו ביום' },
   { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
-  { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' }
+  { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' },
+  { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
+  { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' }
 ];
 
 const PICTIONARY_PROMPTS_EN = [
@@ -104,22 +108,33 @@ const PICTIONARY_PROMPTS_HE = [
   { word: 'גלידה', emoji: '🍦', hint: 'כדור מתוק בגביע' }
 ];
 
-const FINAL_TO_BASE_HE = {
-  'ך': 'כ',
-  'ם': 'מ',
-  'ן': 'נ',
-  'ף': 'פ',
-  'ץ': 'צ'
+// Bidirectional equivalence map between regular and final Hebrew letters
+const HE_EQUIV = {
+  'כ': ['כ', 'ך'],
+  'ך': ['כ', 'ך'],
+  'מ': ['מ', 'ם'],
+  'ם': ['מ', 'ם'],
+  'נ': ['נ', 'ן'],
+  'ן': ['נ', 'ן'],
+  'פ': ['פ', 'ף'],
+  'ף': ['פ', 'ף'],
+  'צ': ['צ', 'ץ'],
+  'ץ': ['צ', 'ץ']
 };
 
-function normalizeHebrewChar(ch) {
-  return FINAL_TO_BASE_HE[ch] || ch;
+function expandHebrewGuess(letter) {
+  return HE_EQUIV[letter] || [letter];
 }
 
-function normalizeHebrewWord(raw) {
+function isHebrewLetterRevealed(wordChar, guessedList) {
+  if (guessedList.includes(wordChar)) return true;
+  const equivs = HE_EQUIV[wordChar] || [wordChar];
+  return equivs.some((alt) => guessedList.includes(alt));
+}
+
+function cleanHebrewInput(raw) {
   return String(raw || '')
     .split('')
-    .map((ch) => normalizeHebrewChar(ch))
     .filter((ch) => /^[א-ת]$/.test(ch))
     .join('')
     .slice(0, 12);
@@ -416,10 +431,11 @@ function clearMemoryTimer(room) {
 }
 
 function sanitizeHangmanStateForPlayer(st, playerNum) {
+  const isHeb = (st.lang || 'en') === 'he';
   const revealAll = st.gameOver || (st.phase === 'setup' && st.setter === playerNum);
   const maskedChars = st.secretWord.split('').map((ch) => {
-    if (revealAll || st.guessed.includes(ch)) return ch;
-    return '_';
+    const shown = revealAll || (isHeb ? isHebrewLetterRevealed(ch, st.guessed) : st.guessed.includes(ch));
+    return shown ? ch : '_';
   });
   return {
     lang: st.lang || 'en',
@@ -783,7 +799,7 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 5. HANGMAN / EMOJI WORD GUESS (ENGLISH & HEBREW)
+      // 5. HANGMAN / EMOJI WORD GUESS (ENGLISH & HEBREW WITH ALL 27 LETTERS)
       if (room.gameType === 'hangman') {
         if (msg.action === 'SWITCH_LANG') {
           const nextLang = msg.lang === 'he' ? 'he' : 'en';
@@ -805,7 +821,7 @@ wss.on('connection', (ws) => {
           const targetLang = msg.lang === 'he' ? 'he' : (st.lang || 'en');
           let cleanWord = '';
           if (targetLang === 'he') {
-            cleanWord = normalizeHebrewWord(msg.word);
+            cleanWord = cleanHebrewInput(msg.word);
           } else {
             cleanWord = String(msg.word || '')
               .toUpperCase()
@@ -853,30 +869,45 @@ wss.on('connection', (ws) => {
           if (st.gameOver || st.phase !== 'playing') return;
           if (p !== st.guesser) return;
           const curLang = st.lang || 'en';
-          let letter = String(msg.letter || '');
+          const rawLetter = String(msg.letter || '');
+
           if (curLang === 'he') {
-            letter = normalizeHebrewChar(letter);
-            if (!/^[א-ת]$/.test(letter)) return;
+            if (!/^[א-ת]$/.test(rawLetter)) return;
+            const variants = expandHebrewGuess(rawLetter);
+            if (variants.some((v) => st.guessed.includes(v))) return;
+            st.guessed.push(rawLetter);
+            const matchedInWord = st.secretWord.split('').some((ch) => variants.includes(ch));
+            if (!matchedInWord) {
+              st.wrongCount++;
+            }
+            const allRevealed = st.secretWord.split('').every((ch) => isHebrewLetterRevealed(ch, st.guessed));
+            if (allRevealed) {
+              st.gameOver = true;
+              st.winner = st.guesser;
+              room.scores.hangman[st.guesser]++;
+            } else if (st.wrongCount >= st.maxWrong) {
+              st.gameOver = true;
+              st.winner = st.setter;
+              room.scores.hangman[st.setter]++;
+            }
           } else {
-            letter = letter.toUpperCase();
+            const letter = rawLetter.toUpperCase();
             if (!/^[A-Z]$/.test(letter)) return;
-          }
-          if (st.guessed.includes(letter)) return;
-
-          st.guessed.push(letter);
-          if (!st.secretWord.includes(letter)) {
-            st.wrongCount++;
-          }
-
-          const allRevealed = st.secretWord.split('').every((ch) => st.guessed.includes(ch));
-          if (allRevealed) {
-            st.gameOver = true;
-            st.winner = st.guesser;
-            room.scores.hangman[st.guesser]++;
-          } else if (st.wrongCount >= st.maxWrong) {
-            st.gameOver = true;
-            st.winner = st.setter;
-            room.scores.hangman[st.setter]++;
+            if (st.guessed.includes(letter)) return;
+            st.guessed.push(letter);
+            if (!st.secretWord.includes(letter)) {
+              st.wrongCount++;
+            }
+            const allRevealed = st.secretWord.split('').every((ch) => st.guessed.includes(ch));
+            if (allRevealed) {
+              st.gameOver = true;
+              st.winner = st.guesser;
+              room.scores.hangman[st.guesser]++;
+            } else if (st.wrongCount >= st.maxWrong) {
+              st.gameOver = true;
+              st.winner = st.setter;
+              room.scores.hangman[st.setter]++;
+            }
           }
           broadcastState(room);
           return;
@@ -1022,10 +1053,10 @@ wss.on('connection', (ws) => {
           if (st.gameOver || p !== st.guesser) return;
           const curLang = st.lang || 'en';
           const cleanGuess = curLang === 'he'
-            ? normalizeHebrewWord(msg.guess)
+            ? cleanHebrewInput(msg.guess)
             : String(msg.guess || '').toUpperCase().replace(/[^A-Z\s]/g, '').trim();
           const targetClean = curLang === 'he'
-            ? normalizeHebrewWord(st.secretWord)
+            ? cleanHebrewInput(st.secretWord)
             : st.secretWord.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
 
           if (!cleanGuess) return;
@@ -1082,5 +1113,5 @@ setInterval(() => {
 }, 25000);
 
 server.listen(PORT, () => {
-  console.log(`סבא & אני 8-in-1 Game Arcade (English & עברית) running on http://localhost:${PORT}`);
+  console.log(`סבא & אני 8-in-1 Game Arcade (All 27 Hebrew Letters) running on http://localhost:${PORT}`);
 });

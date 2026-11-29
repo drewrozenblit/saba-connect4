@@ -1,7 +1,7 @@
 {
   "name": "saba-game-arcade",
-  "version": "6.0.0",
-  "description": "8-in-1 Multi-game online arcade for Grandpa and Grandchild (English & Hebrew Word Guess + Draw & Guess)",
+  "version": "6.1.0",
+  "description": "8-in-1 Multi-game online arcade with complete 27-letter Hebrew alphabet (including ך, ם, ן, ף, ץ)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
