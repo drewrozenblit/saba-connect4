@@ -61,7 +61,232 @@ const HANGMAN_WORDS_HE = [
   { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
   { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' },
   { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
-  { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' }
+  { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' },
+  { word: 'כדור', emoji: '⚽', hint: 'משחקים איתו ברגל או בכדורסל' },
+  { word: 'מטוס', emoji: '✈️', hint: 'טס גבוה בשמיים עם כנפיים' },
+  { word: 'אונייה', emoji: '🚢', hint: 'כלי שיט גדול ששט בים' },
+  { word: 'כוכב', emoji: '⭐', hint: 'מנצנץ בשמיים בלילה' },
+  { word: 'לב', emoji: '❤️', hint: 'סימן של אהבה' },
+  { word: 'פרח', emoji: '🌸', hint: 'צומח בגינה עם עלי כותרת' },
+  { word: 'ציפור', emoji: '🐦', hint: 'עפה בשמיים ושרה בבוקר' },
+  { word: 'דבורה', emoji: '🐝', hint: 'מכינה דבש ומזמזמת' },
+  { word: 'צפרדע', emoji: '🐸', hint: 'קופצת ליד המים ואומרת קווה-קווה' },
+  { word: 'קוף', emoji: '🐒', hint: 'אוהב בננות ומטפס על עצים' },
+  { word: 'ארנב', emoji: '🐇', hint: 'קופץ מהר ואוהב גזר' },
+  { word: 'עכבר', emoji: '🐭', hint: 'קטן ומהיר, אוהב גבינה' },
+  { word: 'תרנגול', emoji: '🐓', hint: 'קורא קוקוריקו בבוקר' },
+  { word: 'פרה', emoji: '🐄', hint: 'נותנת חלב ואומרת מו' },
+  { word: 'כבשה', emoji: '🐑', hint: 'בעלת צמר רך ואומרת מה' },
+  { word: 'ברווז', emoji: '🦆', hint: 'שוחה בבריכה ואומר גע-גע' },
+  { word: 'ינשוף', emoji: '🦉', hint: 'ציפור שערה בלילה' },
+  { word: 'נחש', emoji: '🐍', hint: 'זוחל ארוך בלי רגליים' },
+  { word: 'צב', emoji: '🐢', hint: 'הולך לאט עם שריון על הגב' },
+  { word: 'לוויתן', emoji: '🐋', hint: 'החיה הכי גדולה באוקיינוס' },
+  { word: 'סרטן', emoji: '🦀', hint: 'הולך הצידה בחוף הים עם צבתות' },
+  { word: 'בננה', emoji: '🍌', hint: 'פרי צהוב ומאורך שקופים אוהבים' },
+  { word: 'תפוז', emoji: '🍊', hint: 'פרי הדר כתום ועסיסי' },
+  { word: 'אגס', emoji: '🍐', hint: 'פרי מתוק שרחב יותר למטה' },
+  { word: 'ענבים', emoji: '🍇', hint: 'אשכול פירות קטנים ומתוקים' },
+  { word: 'תות', emoji: '🍓', hint: 'פרי אדום ומתוק עם נקודות' },
+  { word: 'עוגה', emoji: '🎂', hint: 'אוכלים בימי הולדת עם נרות' },
+  { word: 'פיצה', emoji: '🍕', hint: 'מאפה עגול עם גבינה ורוטב עגבניות' },
+  { word: 'מכונית', emoji: '🚗', hint: 'נוסעת על הכביש עם ארבעה גלגלים' },
+  { word: 'אוטובוס', emoji: '🚌', hint: 'כלי רכב גדול שמסיע הרבה נוסעים' },
+  { word: 'משאית', emoji: '🚚', hint: 'רכב גדול שמוביל מטענים' },
+  { word: 'סירה', emoji: '⛵', hint: 'שט על המים באגם או בים' },
+  { word: 'בית', emoji: '🏠', hint: 'מקום לגור בו עם קירות וגג' },
+  { word: 'ספר', emoji: '📚', hint: 'יש בו דפים, מילים וסיפורים' },
+  { word: 'עיפרון', emoji: '✏️', hint: 'כותבים ומציירים איתו על נייר' },
+  { word: 'מפתח', emoji: '🔑', hint: 'פותח דלתות ומנעולים' },
+  { word: 'שעון', emoji: '⏰', hint: 'מראה לנו מה השעה' },
+  { word: 'מטרית', emoji: '☔', hint: 'מגינה עלינו מפני הגשם' },
+  { word: 'כובע', emoji: '🧢', hint: 'חובשים על הראש מפני השמש' },
+  { word: 'נעל', emoji: '👟', hint: 'נועלים על הרגל לפני שיוצאים' },
+  { word: 'גמל', emoji: '🐪', hint: 'חי במדבר עם דבשת' },
+  { word: 'סוס', emoji: '🐴', hint: 'דוהר מהר בשדה' },
+  { word: 'דבש', emoji: '🍯', hint: 'מתוק ומכינות אותו דבורים' },
+  { word: 'לחם', emoji: '🍞', hint: 'אופים אותו בתנור' },
+  { word: 'מים', emoji: '💧', hint: 'שותים אותם כשצמאים' },
+  { word: 'זברה', emoji: '🦓', hint: 'חיה עם פסים שחורים ולבנים' },
+  { word: 'גירפה', emoji: '🦒', hint: 'חיה גבוהה מאוד עם צוואר ארוך' },
+  { word: 'קנגורו', emoji: '🦘', hint: 'חיה שקופצת בניתורים גדולים' },
+  { word: 'דוב', emoji: '🐻', hint: 'חיה גדולה ופרוותית' },
+  { word: 'שועל', emoji: '🦊', hint: 'חיה ערמומית עם זנב עבה' },
+  { word: 'זאב', emoji: '🐺', hint: 'מיילל בלילה ביער' },
+  { word: 'נמר', emoji: '🐆', hint: 'חתול גדול ומהיר עם חברבורות' },
+  { word: 'חזיר', emoji: '🐷', hint: 'חיה ורודה שאומרת אוינק' },
+  { word: 'תרנגולת', emoji: '🐔', hint: 'מטילה ביצים בלול' },
+  { word: 'אפרוח', emoji: '🐥', hint: 'גוזל צהוב ורך' },
+  { word: 'טווס', emoji: '🦚', hint: 'ציפור עם זנב נוצות צבעוני' },
+  { word: 'תוכי', emoji: '🦜', hint: 'ציפור צבעונית שיודעת לחקות קולות' },
+  { word: 'ברבור', emoji: '🦢', hint: 'ציפור לבנה ואלגנטית באגם' },
+  { word: 'יונה', emoji: '🕊️', hint: 'ציפור לבנה שמסמלת שלום' },
+  { word: 'נשר', emoji: '🦅', hint: 'עוף דורס גדול שעף גבוה' },
+  { word: 'עטלף', emoji: '🦇', hint: 'יונק מעופף שפעיל בלילה' },
+  { word: 'קיפוד', emoji: '🦔', hint: 'חיה קטנה מכוסה קוצים' },
+  { word: 'סנאי', emoji: '🐿️', hint: 'אוהב אגוזים ומטפס על עצים' },
+  { word: 'חילזון', emoji: '🐌', hint: 'הולך לאט מאוד עם בית על הגב' },
+  { word: 'נמלה', emoji: '🐜', hint: 'חרק קטן וחרוץ שעובד בקבוצה' },
+  { word: 'חיפושית', emoji: '🐞', hint: 'חיפושית אדומה עם נקודות שחורות' },
+  { word: 'עכביש', emoji: '🕷️', hint: 'טווה קורים עם שמונה רגליים' },
+  { word: 'תמנון', emoji: '🐙', hint: 'חיה ימית עם שמונה זרועות' },
+  { word: 'כריש', emoji: '🦈', hint: 'דג טורף גדול באוקיינוס' },
+  { word: 'מדוזה', emoji: '🪼', hint: 'חיה שקופה ורכה שצפה במים' },
+  { word: 'צדף', emoji: '🐚', hint: 'נמצא בחוף הים' },
+  { word: 'אבנים', emoji: '🪨', hint: 'נמצאות על הקרקע או בשביל' },
+  { word: 'הר', emoji: '⛰️', hint: 'מקום גבוה מאוד בטבע' },
+  { word: 'חוף', emoji: '🏖️', hint: 'חול, שמש וים' },
+  { word: 'אי', emoji: '🏝️', hint: 'פיסת יבשה מוקפת מים מכל הצדדים' },
+  { word: 'מדבר', emoji: '🏜️', hint: 'מקום חם ויבש עם חול' },
+  { word: 'יער', emoji: '🌲', hint: 'מקום עם המון עצים' },
+  { word: 'נהר', emoji: '🏞️', hint: 'מים שזורמים במסלול ארוך' },
+  { word: 'אגם', emoji: '🌊', hint: 'מקור מים מתוקים מוקף יבשה' },
+  { word: 'שלג', emoji: '❄️', hint: 'קר ולבן, יורד בחורף' },
+  { word: 'ברק', emoji: '⚡', hint: 'הבזק אור בשמיים בסערה' },
+  { word: 'ענן', emoji: '☁️', hint: 'לבן או אפור בשמיים' },
+  { word: 'רוח', emoji: '💨', hint: 'מניעה את העלים והעצים' },
+  { word: 'אש', emoji: '🔥', hint: 'חמה ומאירה' },
+  { word: 'לימון', emoji: '🍋', hint: 'פרי הדר צהוב וחמוץ' },
+  { word: 'אפרסק', emoji: '🍑', hint: 'פרי קיץ רך ומתוק' },
+  { word: 'דובדבן', emoji: '🍒', hint: 'פרי קטן ואדום עם גלעין' },
+  { word: 'מנגו', emoji: '🥭', hint: 'פרי טרופי מתוק וריחני' },
+  { word: 'אננס', emoji: '🍍', hint: 'פרי צהוב עם כתר עלים למעלה' },
+  { word: 'קוקוס', emoji: '🥥', hint: 'פרי קשה מבחוץ עם מים בפנים' },
+  { word: 'גזר', emoji: '🥕', hint: 'ירק כתום שארנבים אוהבים' },
+  { word: 'מלפפון', emoji: '🥒', hint: 'ירק ירוק ורענן לסלט' },
+  { word: 'עגבנייה', emoji: '🍅', hint: 'ירק אדום ועגול' },
+  { word: 'בצל', emoji: '🧅', hint: 'ירק עם שכבות שחותכים למטבח' },
+  { word: 'תירס', emoji: '🌽', hint: 'קלח צהוב מלא גרעינים' },
+  { word: 'פטרייה', emoji: '🍄', hint: 'צומחת ביער אחרי הגשם' },
+  { word: 'אגוז', emoji: '🥜', hint: 'פרי יבש וקשה בקליפה' },
+  { word: 'דבשון', emoji: '🍯', hint: 'צנצנת מתוקה של דבש' },
+  { word: 'חלב', emoji: '🥛', hint: 'משקה לבן ובריא' },
+  { word: 'מיץ', emoji: '🧃', hint: 'משקה מתוק מפירות' },
+  { word: 'קפה', emoji: '☕', hint: 'משקה חם שמבוגרים שותים בבוקר' },
+  { word: 'תה', emoji: '🍵', hint: 'משקה חם עם עלים או נענע' },
+  { word: 'מרק', emoji: '🍲', hint: 'אוכל חם בקערה, נהדר בחורף' },
+  { word: 'סלט', emoji: '🥗', hint: 'ירקות חתוכים בקערה' },
+  { word: 'אורז', emoji: '🍚', hint: 'גרגרים לבנים שמבשלים לארוחה' },
+  { word: 'פסטה', emoji: '🍝', hint: 'מאכל איטלקי טעים' },
+  { word: 'ביצה', emoji: '🥚', hint: 'יש לה קליפה ואוכלים אותה לארוחת בוקר' },
+  { word: 'גבינה', emoji: '🧀', hint: 'מוצר חלב טעים' },
+  { word: 'עוף', emoji: '🍗', hint: 'מאכל חם לארוחת צהריים' },
+  { word: 'דגים', emoji: '🐟', hint: 'מאכל מהים' },
+  { word: 'סוכרייה', emoji: '🍬', hint: 'ממתק קטן ומתוק' },
+  { word: 'עוגיות', emoji: '🍪', hint: 'מאפים קטנים ומתוקים' },
+  { word: 'פופקורן', emoji: '🍿', hint: 'חטיף תירס תפוח לסרט' },
+  { word: 'אופנוע', emoji: '🏍️', hint: 'כלי רכב מהיר על שני גלגלים' },
+  { word: 'קורקינט', emoji: '🛴', hint: 'נוסעים עליו בעמידה ודוחפים ברגל' },
+  { word: 'מסוק', emoji: '🚁', hint: 'כלי טיס עם להבים שמסתובבים למעלה' },
+  { word: 'רקטה', emoji: '🚀', hint: 'טסה מהר מאוד לחלל' },
+  { word: 'טרקטור', emoji: '🚜', hint: 'רכב כבד שעובד בשדות' },
+  { word: 'אמבולנס', emoji: '🚑', hint: 'רכב הצלה עם סירנה' },
+  { word: 'כבאי', emoji: '🚒', hint: 'משאית אדומה שמכבה שריפות' },
+  { word: 'משטרה', emoji: '🚓', hint: 'רכב של שוטרים' },
+  { word: 'מונית', emoji: '🚕', hint: 'מכונית שמסיעה נוסעים בתשלום' },
+  { word: 'גשר', emoji: '🌉', hint: 'עובר מעל כביש, נחל או תהום' },
+  { word: 'דרך', emoji: '🛣️', hint: 'מסלול שמוביל ממקום למקום' },
+  { word: 'תחנה', emoji: '🚉', hint: 'מקום שבו עוצרים אוטובוס או רכבת' },
+  { word: 'נמל', emoji: '⚓', hint: 'מקום שבו עוגנות אוניות וסירות' },
+  { word: 'עיר', emoji: '🏙️', hint: 'מקום גדול עם בניינים ורחובות' },
+  { word: 'כפר', emoji: '🏡', hint: 'יישוב קטן ושקט' },
+  { word: 'חדר', emoji: '🚪', hint: 'חלק בתוך הבית' },
+  { word: 'דלת', emoji: '🚪', hint: 'פותחים וסוגרים כדי להיכנס או לצאת' },
+  { word: 'חלון', emoji: '🪟', hint: 'זכוכית בקיר שמכניסה אור ונוף' },
+  { word: 'מיטה', emoji: '🛏️', hint: 'ישנים עליה בלילה' },
+  { word: 'כיסא', emoji: '🪑', hint: 'יושבים עליו' },
+  { word: 'שולחן', emoji: '🪑', hint: 'אוכלים או עובדים עליו' },
+  { word: 'מנורה', emoji: '💡', hint: 'נותנת אור בחדר' },
+  { word: 'טלוויזיה', emoji: '📺', hint: 'צופים בה בתוכניות ובסרטים' },
+  { word: 'מחשב', emoji: '💻', hint: 'מכשיר שעובדים ומשחקים בו' },
+  { word: 'טלפון', emoji: '📱', hint: 'מתקשרים ושולחים הודעות' },
+  { word: 'מצלמה', emoji: '📷', hint: 'מצלמים בה תמונות' },
+  { word: 'גיטרה', emoji: '🎸', hint: 'כלי נגינה עם מיתרים' },
+  { word: 'פסנתר', emoji: '🎹', hint: 'כלי נגינה עם קלידים שחורים ולבנים' },
+  { word: 'תוף', emoji: '🥁', hint: 'כלי נגינה שמכים עליו במקלות' },
+  { word: 'חצוצרה', emoji: '🎺', hint: 'כלי נשיפה מתכתי' },
+  { word: 'כינור', emoji: '🎻', hint: 'כלי נגינה עם קשת ומיתרים' },
+  { word: 'שיר', emoji: '🎵', hint: 'מנגינה ששרים' },
+  { word: 'ריקוד', emoji: '💃', hint: 'זזים לפי הקצב והמוזיקה' },
+  { word: 'ציור', emoji: '🎨', hint: 'תמונה שמציירים בצבעים' },
+  { word: 'מכחול', emoji: '🖌️', hint: 'צובעים איתו על בד או נייר' },
+  { word: 'מספריים', emoji: '✂️', hint: 'גוזרים איתם נייר' },
+  { word: 'דבק', emoji: '🧴', hint: 'מדביקים איתו חלקים יחד' },
+  { word: 'מחברת', emoji: '📓', hint: 'כותבים בה שיעורים ורעיונות' },
+  { word: 'עט', emoji: '🖊️', hint: 'כותבים איתו בדיו' },
+  { word: 'תיק', emoji: '🎒', hint: 'לוקחים לבית הספר או לטיול' },
+  { word: 'מזוודה', emoji: '🧳', hint: 'אורזים בה בגדים לנסיעה' },
+  { word: 'כרטיס', emoji: '🎟️', hint: 'נכנסים איתו להצגה, סרט או נסיעה' },
+  { word: 'מטבע', emoji: '🪙', hint: 'כסף עגול ממתכת' },
+  { word: 'שטר', emoji: '💵', hint: 'כסף מנייר' },
+  { word: 'אוצר', emoji: '💎', hint: 'דברים יקרים וחשובים שמוצאים' },
+  { word: 'כתר', emoji: '👑', hint: 'חובשים על הראש למלך או מלכה' },
+  { word: 'יהלום', emoji: '💎', hint: 'אבן יקרה ונוצצת' },
+  { word: 'טבעת', emoji: '💍', hint: 'עונדים על האצבע' },
+  { word: 'מתנה', emoji: '🎁', hint: 'עטופה יפה ונותנים באהבה' },
+  { word: 'בלון', emoji: '🎈', hint: 'ממלאים באוויר או בהליום למסיבה' },
+  { word: 'מסיבה', emoji: '🎉', hint: 'חוגגים בה עם חברים ומשפחה' },
+  { word: 'חג', emoji: '🎊', hint: 'יום מיוחד עם מנהגים ושמחה' },
+  { word: 'שבת', emoji: '🕯️', hint: 'יום מנוחה ומפגש משפחתי' },
+  { word: 'משפחה', emoji: '👨‍👩‍👧‍👦', hint: 'הורים, סבים, ילדים ואחים' },
+  { word: 'סבא', emoji: '👴', hint: 'אבא של אבא או אמא' },
+  { word: 'סבתא', emoji: '👵', hint: 'אמא של אבא או אמא' },
+  { word: 'ילד', emoji: '🧒', hint: 'צעיר שגדל ולומד' },
+  { word: 'ילדה', emoji: '👧', hint: 'צעירה שגדלה ולומדת' },
+  { word: 'חבר', emoji: '🤝', hint: 'מישהו שאוהבים לשחק ולבלות איתו' },
+  { word: 'רופא', emoji: '🩺', hint: 'עוזר לנו כשאנחנו חולים' },
+  { word: 'אחות', emoji: '👩‍⚕️', hint: 'מטפלת ומסייעת במרפאה או בבית חולים' },
+  { word: 'מורה', emoji: '👩‍🏫', hint: 'מלמד ומסביר דברים חדשים' },
+  { word: 'טבח', emoji: '👨‍🍳', hint: 'מבשל אוכל טעים' },
+  { word: 'שוטר', emoji: '👮', hint: 'שומר על הסדר והביטחון' },
+  { word: 'אסטרונאוט', emoji: '🧑‍🚀', hint: 'טס לחלל' },
+  { word: 'קוסם', emoji: '🎩', hint: 'עושה קסמים מפתיעים' },
+  { word: 'ליצן', emoji: '🤡', hint: 'מצחיק ילדים עם אף אדום' },
+  { word: 'חלום', emoji: '💭', hint: 'רואים אותו בזמן שישנים' },
+  { word: 'שמחה', emoji: '😄', hint: 'הרגשה טובה ומאושרת' },
+  { word: 'צחוק', emoji: '😂', hint: 'קול שמשמיעים כשמשהו מצחיק' },
+  { word: 'חיבוק', emoji: '🤗', hint: 'נותנים כשאוהבים או מתגעגעים' },
+  { word: 'נשיקה', emoji: '😘', hint: 'סימן של חיבה ואהבה' },
+  { word: 'בוקר', emoji: '🌅', hint: 'תחילת היום כשהשמש עולה' },
+  { word: 'צהריים', emoji: '🌞', hint: 'אמצע היום' },
+  { word: 'ערב', emoji: '🌇', hint: 'כשהשמש שוקעת והיום נגמר' },
+  { word: 'לילה', emoji: '🌃', hint: 'זמן השינה והכוכבים' },
+  { word: 'קיץ', emoji: '☀️', hint: 'העונה הכי חמה בשנה' },
+  { word: 'חורף', emoji: '🌧️', hint: 'העונה שבה יורד גשם וקר' },
+  { word: 'אביב', emoji: '🌷', hint: 'העונה שבה פורחים פרחים' },
+  { word: 'סתיו', emoji: '🍂', hint: 'העונה שבה נושרים עלים' },
+  { word: 'צבע', emoji: '🎨', hint: 'אדום, כחול, צהוב, ירוק ועוד' },
+  { word: 'מספר', emoji: '🔢', hint: 'אחד, שתיים, שלוש, ארבע' },
+  { word: 'אות', emoji: '🔤', hint: 'חלק ממילה שכותבים וקוראים' },
+  { word: 'מילה', emoji: '💬', hint: 'מורכבת מאותיות ויש לה משמעות' },
+  { word: 'סיפור', emoji: '📖', hint: 'מעשייה שקוראים או מספרים' },
+  { word: 'חידה', emoji: '🧩', hint: 'שאלה שצריך לחשוב כדי לפתור' },
+  { word: 'משחק', emoji: '🎲', hint: 'פעילות מהנה שמשחקים יחד' },
+  { word: 'ניצחון', emoji: '🏆', hint: 'כשמנצחים במשחק או בתחרות' },
+  { word: 'מדליה', emoji: '🥇', hint: 'עיגול זהב שמקבלים על הישג' },
+  { word: 'גביע', emoji: '🏆', hint: 'פרס שנותנים למנצחים' },
+  { word: 'דגל', emoji: '🏳️', hint: 'בד עם סמל או צבעים של מקום' },
+  { word: 'מפה', emoji: '🗺️', hint: 'מראה דרכים, מקומות ומדינות' },
+  { word: 'מצפן', emoji: '🧭', hint: 'עוזר לדעת לאן פונים' },
+  { word: 'גלגל', emoji: '🛞', hint: 'עגול ומסתובב' },
+  { word: 'מנוע', emoji: '⚙️', hint: 'מפעיל מכונית, מטוס או סירה' },
+  { word: 'סוללה', emoji: '🔋', hint: 'נותנת חשמל למכשירים' },
+  { word: 'פנס', emoji: '🔦', hint: 'מאיר בחושך' },
+  { word: 'מראה', emoji: '🪞', hint: 'רואים בה את ההשתקפות שלנו' },
+  { word: 'מסרק', emoji: '🪮', hint: 'מסרקים בו את השיער' },
+  { word: 'מברשת', emoji: '🪥', hint: 'מצחצחים בה שיניים' },
+  { word: 'סבון', emoji: '🧼', hint: 'שוטפים איתו ידיים וגוף' },
+  { word: 'מגבת', emoji: '🧺', hint: 'מתנגבים בה אחרי מקלחת' },
+  { word: 'סל', emoji: '🧺', hint: 'אוספים ונושאים בו דברים' },
+  { word: 'קופסה', emoji: '📦', hint: 'שומרים בתוכה חפצים' },
+  { word: 'בקבוק', emoji: '🍾', hint: 'שומרים בו מים או משקה' },
+  { word: 'כוס', emoji: '🥛', hint: 'שותים ממנה' },
+  { word: 'צלחת', emoji: '🍽️', hint: 'שמים עליה אוכל' },
+  { word: 'כפית', emoji: '🥄', hint: 'אוכלים איתה מרק או יוגורט' },
+  { word: 'מזלג', emoji: '🍴', hint: 'נועצים ואוכלים איתו' },
+  { word: 'סכין', emoji: '🔪', hint: 'חותכים איתו אוכל' },
+  { word: 'דגלון', emoji: '🚩', hint: 'דגל קטן' },
+  { word: 'שער', emoji: '🥅', hint: 'מבקיעים אליו כדור במשחק' }
 ];
 
 const PICTIONARY_PROMPTS_EN = [
@@ -95,18 +320,251 @@ const PICTIONARY_PROMPTS_HE = [
 ];
 
 const WORDRACE_WORDS_HE = [
-  { word: 'שמש', emoji: '☀️', hint: 'מאירה בשמיים ביום' },
+  { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
+  { word: 'דינוזאור', emoji: '🦖', hint: 'זוחל ענק שחי פעם מזמן' },
+  { word: 'אבטיח', emoji: '🍉', hint: 'פרי קיץ גדול, ירוק מבחוץ ואדום מבפנים' },
+  { word: 'קשת', emoji: '🌈', hint: 'מופיעה בשמיים בצבעים אחרי הגשם' },
+  { word: 'פרפר', emoji: '🦋', hint: 'חרק צבעוני שפעם היה זחל' },
+  { word: 'שוקולד', emoji: '🍫', hint: 'ממתק חום ומתוק' },
+  { word: 'פינגווין', emoji: '🐧', hint: 'ציפור בשחור-לבן שאוהבת קרח' },
+  { word: 'דולפין', emoji: '🐬', hint: 'חיה חכמה בים שקופצת בגלים' },
+  { word: 'חללית', emoji: '🚀', hint: 'טסה לחלל ולירח' },
+  { word: 'גלידה', emoji: '🍦', hint: 'קינוח קר ומתוק בגביע' },
+  { word: 'רכבת', emoji: '🚂', hint: 'נוסעת על פסים עם קרונות' },
+  { word: 'אריה', emoji: '🦁', hint: 'מלך החיות עם רעמה' },
+  { word: 'תפוח', emoji: '🍎', hint: 'פרי אדום או ירוק ומתוק' },
+  { word: 'כלב', emoji: '🐶', hint: 'חברו הטוב ביותר של האדם' },
+  { word: 'חתול', emoji: '🐱', hint: 'חיה שאומרת מיאו' },
+  { word: 'שמש', emoji: '☀️', hint: 'מאירה ומחממת אותנו ביום' },
   { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
-  { word: 'כלב', emoji: '🐶', hint: 'נובח ושמח לראות אותך' },
-  { word: 'חתול', emoji: '🐱', hint: 'אוהב חלב ומגרגר' },
-  { word: 'דג', emoji: '🐟', hint: 'שוחה במים' },
-  { word: 'עץ', emoji: '🌳', hint: 'צומח באדמה עם עלים' },
-  { word: 'בית', emoji: '🏠', hint: 'גרים בו עם המשפחה' },
+  { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' },
+  { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
+  { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' },
+  { word: 'כדור', emoji: '⚽', hint: 'משחקים איתו ברגל או בכדורסל' },
+  { word: 'מטוס', emoji: '✈️', hint: 'טס גבוה בשמיים עם כנפיים' },
+  { word: 'אונייה', emoji: '🚢', hint: 'כלי שיט גדול ששט בים' },
+  { word: 'כוכב', emoji: '⭐', hint: 'מנצנץ בשמיים בלילה' },
+  { word: 'לב', emoji: '❤️', hint: 'סימן של אהבה' },
+  { word: 'פרח', emoji: '🌸', hint: 'צומח בגינה עם עלי כותרת' },
+  { word: 'ציפור', emoji: '🐦', hint: 'עפה בשמיים ושרה בבוקר' },
+  { word: 'דבורה', emoji: '🐝', hint: 'מכינה דבש ומזמזמת' },
+  { word: 'צפרדע', emoji: '🐸', hint: 'קופצת ליד המים ואומרת קווה-קווה' },
+  { word: 'קוף', emoji: '🐒', hint: 'אוהב בננות ומטפס על עצים' },
+  { word: 'ארנב', emoji: '🐇', hint: 'קופץ מהר ואוהב גזר' },
+  { word: 'עכבר', emoji: '🐭', hint: 'קטן ומהיר, אוהב גבינה' },
+  { word: 'תרנגול', emoji: '🐓', hint: 'קורא קוקוריקו בבוקר' },
+  { word: 'פרה', emoji: '🐄', hint: 'נותנת חלב ואומרת מו' },
+  { word: 'כבשה', emoji: '🐑', hint: 'בעלת צמר רך ואומרת מה' },
+  { word: 'ברווז', emoji: '🦆', hint: 'שוחה בבריכה ואומר גע-גע' },
+  { word: 'ינשוף', emoji: '🦉', hint: 'ציפור שערה בלילה' },
+  { word: 'נחש', emoji: '🐍', hint: 'זוחל ארוך בלי רגליים' },
+  { word: 'צב', emoji: '🐢', hint: 'הולך לאט עם שריון על הגב' },
+  { word: 'לוויתן', emoji: '🐋', hint: 'החיה הכי גדולה באוקיינוס' },
+  { word: 'סרטן', emoji: '🦀', hint: 'הולך הצידה בחוף הים עם צבתות' },
+  { word: 'בננה', emoji: '🍌', hint: 'פרי צהוב ומאורך שקופים אוהבים' },
+  { word: 'תפוז', emoji: '🍊', hint: 'פרי הדר כתום ועסיסי' },
+  { word: 'אגס', emoji: '🍐', hint: 'פרי מתוק שרחב יותר למטה' },
+  { word: 'ענבים', emoji: '🍇', hint: 'אשכול פירות קטנים ומתוקים' },
+  { word: 'תות', emoji: '🍓', hint: 'פרי אדום ומתוק עם נקודות' },
+  { word: 'עוגה', emoji: '🎂', hint: 'אוכלים בימי הולדת עם נרות' },
+  { word: 'פיצה', emoji: '🍕', hint: 'מאפה עגול עם גבינה ורוטב עגבניות' },
+  { word: 'מכונית', emoji: '🚗', hint: 'נוסעת על הכביש עם ארבעה גלגלים' },
+  { word: 'אוטובוס', emoji: '🚌', hint: 'כלי רכב גדול שמסיע הרבה נוסעים' },
+  { word: 'משאית', emoji: '🚚', hint: 'רכב גדול שמוביל מטענים' },
+  { word: 'סירה', emoji: '⛵', hint: 'שט על המים באגם או בים' },
+  { word: 'בית', emoji: '🏠', hint: 'מקום לגור בו עם קירות וגג' },
+  { word: 'ספר', emoji: '📚', hint: 'יש בו דפים, מילים וסיפורים' },
+  { word: 'עיפרון', emoji: '✏️', hint: 'כותבים ומציירים איתו על נייר' },
+  { word: 'מפתח', emoji: '🔑', hint: 'פותח דלתות ומנעולים' },
+  { word: 'שעון', emoji: '⏰', hint: 'מראה לנו מה השעה' },
+  { word: 'מטרית', emoji: '☔', hint: 'מגינה עלינו מפני הגשם' },
+  { word: 'כובע', emoji: '🧢', hint: 'חובשים על הראש מפני השמש' },
+  { word: 'נעל', emoji: '👟', hint: 'נועלים על הרגל לפני שיוצאים' },
   { word: 'גמל', emoji: '🐪', hint: 'חי במדבר עם דבשת' },
   { word: 'סוס', emoji: '🐴', hint: 'דוהר מהר בשדה' },
   { word: 'דבש', emoji: '🍯', hint: 'מתוק ומכינות אותו דבורים' },
   { word: 'לחם', emoji: '🍞', hint: 'אופים אותו בתנור' },
-  { word: 'מים', emoji: '💧', hint: 'שותים אותם כשצמאים' }
+  { word: 'מים', emoji: '💧', hint: 'שותים אותם כשצמאים' },
+  { word: 'זברה', emoji: '🦓', hint: 'חיה עם פסים שחורים ולבנים' },
+  { word: 'גירפה', emoji: '🦒', hint: 'חיה גבוהה מאוד עם צוואר ארוך' },
+  { word: 'קנגורו', emoji: '🦘', hint: 'חיה שקופצת בניתורים גדולים' },
+  { word: 'דוב', emoji: '🐻', hint: 'חיה גדולה ופרוותית' },
+  { word: 'שועל', emoji: '🦊', hint: 'חיה ערמומית עם זנב עבה' },
+  { word: 'זאב', emoji: '🐺', hint: 'מיילל בלילה ביער' },
+  { word: 'נמר', emoji: '🐆', hint: 'חתול גדול ומהיר עם חברבורות' },
+  { word: 'חזיר', emoji: '🐷', hint: 'חיה ורודה שאומרת אוינק' },
+  { word: 'תרנגולת', emoji: '🐔', hint: 'מטילה ביצים בלול' },
+  { word: 'אפרוח', emoji: '🐥', hint: 'גוזל צהוב ורך' },
+  { word: 'טווס', emoji: '🦚', hint: 'ציפור עם זנב נוצות צבעוני' },
+  { word: 'תוכי', emoji: '🦜', hint: 'ציפור צבעונית שיודעת לחקות קולות' },
+  { word: 'ברבור', emoji: '🦢', hint: 'ציפור לבנה ואלגנטית באגם' },
+  { word: 'יונה', emoji: '🕊️', hint: 'ציפור לבנה שמסמלת שלום' },
+  { word: 'נשר', emoji: '🦅', hint: 'עוף דורס גדול שעף גבוה' },
+  { word: 'עטלף', emoji: '🦇', hint: 'יונק מעופף שפעיל בלילה' },
+  { word: 'קיפוד', emoji: '🦔', hint: 'חיה קטנה מכוסה קוצים' },
+  { word: 'סנאי', emoji: '🐿️', hint: 'אוהב אגוזים ומטפס על עצים' },
+  { word: 'חילזון', emoji: '🐌', hint: 'הולך לאט מאוד עם בית על הגב' },
+  { word: 'נמלה', emoji: '🐜', hint: 'חרק קטן וחרוץ שעובד בקבוצה' },
+  { word: 'חיפושית', emoji: '🐞', hint: 'חיפושית אדומה עם נקודות שחורות' },
+  { word: 'עכביש', emoji: '🕷️', hint: 'טווה קורים עם שמונה רגליים' },
+  { word: 'תמנון', emoji: '🐙', hint: 'חיה ימית עם שמונה זרועות' },
+  { word: 'כריש', emoji: '🦈', hint: 'דג טורף גדול באוקיינוס' },
+  { word: 'מדוזה', emoji: '🪼', hint: 'חיה שקופה ורכה שצפה במים' },
+  { word: 'צדף', emoji: '🐚', hint: 'נמצא בחוף הים' },
+  { word: 'אבנים', emoji: '🪨', hint: 'נמצאות על הקרקע או בשביל' },
+  { word: 'הר', emoji: '⛰️', hint: 'מקום גבוה מאוד בטבע' },
+  { word: 'חוף', emoji: '🏖️', hint: 'חול, שמש וים' },
+  { word: 'אי', emoji: '🏝️', hint: 'פיסת יבשה מוקפת מים מכל הצדדים' },
+  { word: 'מדבר', emoji: '🏜️', hint: 'מקום חם ויבש עם חול' },
+  { word: 'יער', emoji: '🌲', hint: 'מקום עם המון עצים' },
+  { word: 'נהר', emoji: '🏞️', hint: 'מים שזורמים במסלול ארוך' },
+  { word: 'אגם', emoji: '🌊', hint: 'מקור מים מתוקים מוקף יבשה' },
+  { word: 'שלג', emoji: '❄️', hint: 'קר ולבן, יורד בחורף' },
+  { word: 'ברק', emoji: '⚡', hint: 'הבזק אור בשמיים בסערה' },
+  { word: 'ענן', emoji: '☁️', hint: 'לבן או אפור בשמיים' },
+  { word: 'רוח', emoji: '💨', hint: 'מניעה את העלים והעצים' },
+  { word: 'אש', emoji: '🔥', hint: 'חמה ומאירה' },
+  { word: 'לימון', emoji: '🍋', hint: 'פרי הדר צהוב וחמוץ' },
+  { word: 'אפרסק', emoji: '🍑', hint: 'פרי קיץ רך ומתוק' },
+  { word: 'דובדבן', emoji: '🍒', hint: 'פרי קטן ואדום עם גלעין' },
+  { word: 'מנגו', emoji: '🥭', hint: 'פרי טרופי מתוק וריחני' },
+  { word: 'אננס', emoji: '🍍', hint: 'פרי צהוב עם כתר עלים למעלה' },
+  { word: 'קוקוס', emoji: '🥥', hint: 'פרי קשה מבחוץ עם מים בפנים' },
+  { word: 'גזר', emoji: '🥕', hint: 'ירק כתום שארנבים אוהבים' },
+  { word: 'מלפפון', emoji: '🥒', hint: 'ירק ירוק ורענן לסלט' },
+  { word: 'עגבנייה', emoji: '🍅', hint: 'ירק אדום ועגול' },
+  { word: 'בצל', emoji: '🧅', hint: 'ירק עם שכבות שחותכים למטבח' },
+  { word: 'תירס', emoji: '🌽', hint: 'קלח צהוב מלא גרעינים' },
+  { word: 'פטרייה', emoji: '🍄', hint: 'צומחת ביער אחרי הגשם' },
+  { word: 'אגוז', emoji: '🥜', hint: 'פרי יבש וקשה בקליפה' },
+  { word: 'דבשון', emoji: '🍯', hint: 'צנצנת מתוקה של דבש' },
+  { word: 'חלב', emoji: '🥛', hint: 'משקה לבן ובריא' },
+  { word: 'מיץ', emoji: '🧃', hint: 'משקה מתוק מפירות' },
+  { word: 'קפה', emoji: '☕', hint: 'משקה חם שמבוגרים שותים בבוקר' },
+  { word: 'תה', emoji: '🍵', hint: 'משקה חם עם עלים או נענע' },
+  { word: 'מרק', emoji: '🍲', hint: 'אוכל חם בקערה, נהדר בחורף' },
+  { word: 'סלט', emoji: '🥗', hint: 'ירקות חתוכים בקערה' },
+  { word: 'אורז', emoji: '🍚', hint: 'גרגרים לבנים שמבשלים לארוחה' },
+  { word: 'פסטה', emoji: '🍝', hint: 'מאכל איטלקי טעים' },
+  { word: 'ביצה', emoji: '🥚', hint: 'יש לה קליפה ואוכלים אותה לארוחת בוקר' },
+  { word: 'גבינה', emoji: '🧀', hint: 'מוצר חלב טעים' },
+  { word: 'עוף', emoji: '🍗', hint: 'מאכל חם לארוחת צהריים' },
+  { word: 'דגים', emoji: '🐟', hint: 'מאכל מהים' },
+  { word: 'סוכרייה', emoji: '🍬', hint: 'ממתק קטן ומתוק' },
+  { word: 'עוגיות', emoji: '🍪', hint: 'מאפים קטנים ומתוקים' },
+  { word: 'פופקורן', emoji: '🍿', hint: 'חטיף תירס תפוח לסרט' },
+  { word: 'אופנוע', emoji: '🏍️', hint: 'כלי רכב מהיר על שני גלגלים' },
+  { word: 'קורקינט', emoji: '🛴', hint: 'נוסעים עליו בעמידה ודוחפים ברגל' },
+  { word: 'מסוק', emoji: '🚁', hint: 'כלי טיס עם להבים שמסתובבים למעלה' },
+  { word: 'רקטה', emoji: '🚀', hint: 'טסה מהר מאוד לחלל' },
+  { word: 'טרקטור', emoji: '🚜', hint: 'רכב כבד שעובד בשדות' },
+  { word: 'אמבולנס', emoji: '🚑', hint: 'רכב הצלה עם סירנה' },
+  { word: 'כבאי', emoji: '🚒', hint: 'משאית אדומה שמכבה שריפות' },
+  { word: 'משטרה', emoji: '🚓', hint: 'רכב של שוטרים' },
+  { word: 'מונית', emoji: '🚕', hint: 'מכונית שמסיעה נוסעים בתשלום' },
+  { word: 'גשר', emoji: '🌉', hint: 'עובר מעל כביש, נחל או תהום' },
+  { word: 'דרך', emoji: '🛣️', hint: 'מסלול שמוביל ממקום למקום' },
+  { word: 'תחנה', emoji: '🚉', hint: 'מקום שבו עוצרים אוטובוס או רכבת' },
+  { word: 'נמל', emoji: '⚓', hint: 'מקום שבו עוגנות אוניות וסירות' },
+  { word: 'עיר', emoji: '🏙️', hint: 'מקום גדול עם בניינים ורחובות' },
+  { word: 'כפר', emoji: '🏡', hint: 'יישוב קטן ושקט' },
+  { word: 'חדר', emoji: '🚪', hint: 'חלק בתוך הבית' },
+  { word: 'דלת', emoji: '🚪', hint: 'פותחים וסוגרים כדי להיכנס או לצאת' },
+  { word: 'חלון', emoji: '🪟', hint: 'זכוכית בקיר שמכניסה אור ונוף' },
+  { word: 'מיטה', emoji: '🛏️', hint: 'ישנים עליה בלילה' },
+  { word: 'כיסא', emoji: '🪑', hint: 'יושבים עליו' },
+  { word: 'שולחן', emoji: '🪑', hint: 'אוכלים או עובדים עליו' },
+  { word: 'מנורה', emoji: '💡', hint: 'נותנת אור בחדר' },
+  { word: 'טלוויזיה', emoji: '📺', hint: 'צופים בה בתוכניות ובסרטים' },
+  { word: 'מחשב', emoji: '💻', hint: 'מכשיר שעובדים ומשחקים בו' },
+  { word: 'טלפון', emoji: '📱', hint: 'מתקשרים ושולחים הודעות' },
+  { word: 'מצלמה', emoji: '📷', hint: 'מצלמים בה תמונות' },
+  { word: 'גיטרה', emoji: '🎸', hint: 'כלי נגינה עם מיתרים' },
+  { word: 'פסנתר', emoji: '🎹', hint: 'כלי נגינה עם קלידים שחורים ולבנים' },
+  { word: 'תוף', emoji: '🥁', hint: 'כלי נגינה שמכים עליו במקלות' },
+  { word: 'חצוצרה', emoji: '🎺', hint: 'כלי נשיפה מתכתי' },
+  { word: 'כינור', emoji: '🎻', hint: 'כלי נגינה עם קשת ומיתרים' },
+  { word: 'שיר', emoji: '🎵', hint: 'מנגינה ששרים' },
+  { word: 'ריקוד', emoji: '💃', hint: 'זזים לפי הקצב והמוזיקה' },
+  { word: 'ציור', emoji: '🎨', hint: 'תמונה שמציירים בצבעים' },
+  { word: 'מכחול', emoji: '🖌️', hint: 'צובעים איתו על בד או נייר' },
+  { word: 'מספריים', emoji: '✂️', hint: 'גוזרים איתם נייר' },
+  { word: 'דבק', emoji: '🧴', hint: 'מדביקים איתו חלקים יחד' },
+  { word: 'מחברת', emoji: '📓', hint: 'כותבים בה שיעורים ורעיונות' },
+  { word: 'עט', emoji: '🖊️', hint: 'כותבים איתו בדיו' },
+  { word: 'תיק', emoji: '🎒', hint: 'לוקחים לבית הספר או לטיול' },
+  { word: 'מזוודה', emoji: '🧳', hint: 'אורזים בה בגדים לנסיעה' },
+  { word: 'כרטיס', emoji: '🎟️', hint: 'נכנסים איתו להצגה, סרט או נסיעה' },
+  { word: 'מטבע', emoji: '🪙', hint: 'כסף עגול ממתכת' },
+  { word: 'שטר', emoji: '💵', hint: 'כסף מנייר' },
+  { word: 'אוצר', emoji: '💎', hint: 'דברים יקרים וחשובים שמוצאים' },
+  { word: 'כתר', emoji: '👑', hint: 'חובשים על הראש למלך או מלכה' },
+  { word: 'יהלום', emoji: '💎', hint: 'אבן יקרה ונוצצת' },
+  { word: 'טבעת', emoji: '💍', hint: 'עונדים על האצבע' },
+  { word: 'מתנה', emoji: '🎁', hint: 'עטופה יפה ונותנים באהבה' },
+  { word: 'בלון', emoji: '🎈', hint: 'ממלאים באוויר או בהליום למסיבה' },
+  { word: 'מסיבה', emoji: '🎉', hint: 'חוגגים בה עם חברים ומשפחה' },
+  { word: 'חג', emoji: '🎊', hint: 'יום מיוחד עם מנהגים ושמחה' },
+  { word: 'שבת', emoji: '🕯️', hint: 'יום מנוחה ומפגש משפחתי' },
+  { word: 'משפחה', emoji: '👨‍👩‍👧‍👦', hint: 'הורים, סבים, ילדים ואחים' },
+  { word: 'סבא', emoji: '👴', hint: 'אבא של אבא או אמא' },
+  { word: 'סבתא', emoji: '👵', hint: 'אמא של אבא או אמא' },
+  { word: 'ילד', emoji: '🧒', hint: 'צעיר שגדל ולומד' },
+  { word: 'ילדה', emoji: '👧', hint: 'צעירה שגדלה ולומדת' },
+  { word: 'חבר', emoji: '🤝', hint: 'מישהו שאוהבים לשחק ולבלות איתו' },
+  { word: 'רופא', emoji: '🩺', hint: 'עוזר לנו כשאנחנו חולים' },
+  { word: 'אחות', emoji: '👩‍⚕️', hint: 'מטפלת ומסייעת במרפאה או בבית חולים' },
+  { word: 'מורה', emoji: '👩‍🏫', hint: 'מלמד ומסביר דברים חדשים' },
+  { word: 'טבח', emoji: '👨‍🍳', hint: 'מבשל אוכל טעים' },
+  { word: 'שוטר', emoji: '👮', hint: 'שומר על הסדר והביטחון' },
+  { word: 'אסטרונאוט', emoji: '🧑‍🚀', hint: 'טס לחלל' },
+  { word: 'קוסם', emoji: '🎩', hint: 'עושה קסמים מפתיעים' },
+  { word: 'ליצן', emoji: '🤡', hint: 'מצחיק ילדים עם אף אדום' },
+  { word: 'חלום', emoji: '💭', hint: 'רואים אותו בזמן שישנים' },
+  { word: 'שמחה', emoji: '😄', hint: 'הרגשה טובה ומאושרת' },
+  { word: 'צחוק', emoji: '😂', hint: 'קול שמשמיעים כשמשהו מצחיק' },
+  { word: 'חיבוק', emoji: '🤗', hint: 'נותנים כשאוהבים או מתגעגעים' },
+  { word: 'נשיקה', emoji: '😘', hint: 'סימן של חיבה ואהבה' },
+  { word: 'בוקר', emoji: '🌅', hint: 'תחילת היום כשהשמש עולה' },
+  { word: 'צהריים', emoji: '🌞', hint: 'אמצע היום' },
+  { word: 'ערב', emoji: '🌇', hint: 'כשהשמש שוקעת והיום נגמר' },
+  { word: 'לילה', emoji: '🌃', hint: 'זמן השינה והכוכבים' },
+  { word: 'קיץ', emoji: '☀️', hint: 'העונה הכי חמה בשנה' },
+  { word: 'חורף', emoji: '🌧️', hint: 'העונה שבה יורד גשם וקר' },
+  { word: 'אביב', emoji: '🌷', hint: 'העונה שבה פורחים פרחים' },
+  { word: 'סתיו', emoji: '🍂', hint: 'העונה שבה נושרים עלים' },
+  { word: 'צבע', emoji: '🎨', hint: 'אדום, כחול, צהוב, ירוק ועוד' },
+  { word: 'מספר', emoji: '🔢', hint: 'אחד, שתיים, שלוש, ארבע' },
+  { word: 'אות', emoji: '🔤', hint: 'חלק ממילה שכותבים וקוראים' },
+  { word: 'מילה', emoji: '💬', hint: 'מורכבת מאותיות ויש לה משמעות' },
+  { word: 'סיפור', emoji: '📖', hint: 'מעשייה שקוראים או מספרים' },
+  { word: 'חידה', emoji: '🧩', hint: 'שאלה שצריך לחשוב כדי לפתור' },
+  { word: 'משחק', emoji: '🎲', hint: 'פעילות מהנה שמשחקים יחד' },
+  { word: 'ניצחון', emoji: '🏆', hint: 'כשמנצחים במשחק או בתחרות' },
+  { word: 'מדליה', emoji: '🥇', hint: 'עיגול זהב שמקבלים על הישג' },
+  { word: 'גביע', emoji: '🏆', hint: 'פרס שנותנים למנצחים' },
+  { word: 'דגל', emoji: '🏳️', hint: 'בד עם סמל או צבעים של מקום' },
+  { word: 'מפה', emoji: '🗺️', hint: 'מראה דרכים, מקומות ומדינות' },
+  { word: 'מצפן', emoji: '🧭', hint: 'עוזר לדעת לאן פונים' },
+  { word: 'גלגל', emoji: '🛞', hint: 'עגול ומסתובב' },
+  { word: 'מנוע', emoji: '⚙️', hint: 'מפעיל מכונית, מטוס או סירה' },
+  { word: 'סוללה', emoji: '🔋', hint: 'נותנת חשמל למכשירים' },
+  { word: 'פנס', emoji: '🔦', hint: 'מאיר בחושך' },
+  { word: 'מראה', emoji: '🪞', hint: 'רואים בה את ההשתקפות שלנו' },
+  { word: 'מסרק', emoji: '🪮', hint: 'מסרקים בו את השיער' },
+  { word: 'מברשת', emoji: '🪥', hint: 'מצחצחים בה שיניים' },
+  { word: 'סבון', emoji: '🧼', hint: 'שוטפים איתו ידיים וגוף' },
+  { word: 'מגבת', emoji: '🧺', hint: 'מתנגבים בה אחרי מקלחת' },
+  { word: 'סל', emoji: '🧺', hint: 'אוספים ונושאים בו דברים' },
+  { word: 'קופסה', emoji: '📦', hint: 'שומרים בתוכה חפצים' },
+  { word: 'בקבוק', emoji: '🍾', hint: 'שומרים בו מים או משקה' },
+  { word: 'כוס', emoji: '🥛', hint: 'שותים ממנה' },
+  { word: 'צלחת', emoji: '🍽️', hint: 'שמים עליה אוכל' },
+  { word: 'כפית', emoji: '🥄', hint: 'אוכלים איתה מרק או יוגורט' },
+  { word: 'מזלג', emoji: '🍴', hint: 'נועצים ואוכלים איתו' },
+  { word: 'סכין', emoji: '🔪', hint: 'חותכים איתו אוכל' },
+  { word: 'דגלון', emoji: '🚩', hint: 'דגל קטן' },
+  { word: 'שער', emoji: '🥅', hint: 'מבקיעים אליו כדור במשחק' }
 ];
 
 const SPOT_DIFF_ROUNDS = [
@@ -114,27 +572,27 @@ const SPOT_DIFF_ROUNDS = [
     title: 'Sunny Park',
     base: ['☀️', '🌳', '🐶', '🌸', '⚽', '🦋', '🍦', '🎈', '🚲'],
     diffs: [
-      { idx: 2, item: '🐱', label: 'Cat instead of Dog' },
-      { idx: 6, item: '🍕', label: 'Pizza instead of Ice Cream' },
-      { idx: 8, item: '🚗', label: 'Car instead of Bicycle' }
+      { idx: 2, item: '🐱' },
+      { idx: 6, item: '🍕' },
+      { idx: 8, item: '🚗' }
     ]
   },
   {
     title: 'Space Adventure',
     base: ['🚀', '🌙', '⭐', '👽', '🪐', '🛸', '☄️', '🌟', '🛰️'],
     diffs: [
-      { idx: 0, item: '✈️', label: 'Airplane instead of Rocket' },
-      { idx: 3, item: '🤖', label: 'Robot instead of Alien' },
-      { idx: 7, item: '☀️', label: 'Sun instead of Star' }
+      { idx: 0, item: '✈️' },
+      { idx: 3, item: '🤖' },
+      { idx: 7, item: '☀️' }
     ]
   },
   {
     title: 'Ocean Friends',
     base: ['🐬', '🐳', '🦀', '🐠', '🐙', '⛵', '🐚', '🦈', '🏖️'],
     diffs: [
-      { idx: 1, item: '🐘', label: 'Elephant instead of Whale' },
-      { idx: 4, item: '🦖', label: 'Dino instead of Octopus' },
-      { idx: 5, item: '🚂', label: 'Train instead of Sailboat' }
+      { idx: 1, item: '🐘' },
+      { idx: 4, item: '🦖' },
+      { idx: 5, item: '🚂' }
     ]
   }
 ];
@@ -190,7 +648,6 @@ function generateCode() {
   return rooms.has(code) ? generateCode() : code;
 }
 
-// --- CONNECT 4 HELPERS ---
 function emptyC4Board() {
   return Array.from({ length: C4_ROWS }, () => Array(C4_COLS).fill(0));
 }
@@ -213,7 +670,6 @@ function checkC4Win(board, row, col, player) {
   return null;
 }
 
-// --- TIC-TAC-TOE HELPERS ---
 function checkTTTWin(board) {
   const lines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -229,7 +685,6 @@ function checkTTTWin(board) {
   return null;
 }
 
-// --- MEMORY MATCH HELPERS ---
 function createShuffledMemoryDeck() {
   const deck = [];
   MEMORY_PAIRS.forEach((item) => {
@@ -239,19 +694,16 @@ function createShuffledMemoryDeck() {
   return shuffleArray(deck);
 }
 
-// --- HANGMAN HELPERS ---
 function pickRandomHangmanWord(lang = 'en') {
   const list = lang === 'he' ? HANGMAN_WORDS_HE : HANGMAN_WORDS_EN;
   return list[Math.floor(Math.random() * list.length)];
 }
 
-// --- PICTIONARY / DRAWING HELPERS ---
 function pickRandomPictionaryPrompt(lang = 'en') {
   const list = lang === 'he' ? PICTIONARY_PROMPTS_HE : PICTIONARY_PROMPTS_EN;
   return list[Math.floor(Math.random() * list.length)];
 }
 
-// --- CHECKERS HELPERS (8x8 — free play) ---
 function initCheckersBoard() {
   const b = Array.from({ length: 8 }, () => Array(8).fill(0));
   for (let r = 0; r < 8; r++) {
@@ -331,20 +783,6 @@ function validateFreeCheckerMove(board, player, fromR, fromC, toR, toC) {
   return null;
 }
 
-// --- 8 BALL POOL HELPERS (Simplified turn-based aim & shoot table) ---
-function createInitialPoolBalls() {
-  return [
-    { id: 0, x: 140, y: 120, vx: 0, vy: 0, color: '#ffffff', isCue: true, pocketed: false },
-    { id: 1, x: 310, y: 120, vx: 0, vy: 0, color: '#e12d39', isCue: false, pocketed: false },
-    { id: 2, x: 332, y: 108, vx: 0, vy: 0, color: '#f7c948', isCue: false, pocketed: false },
-    { id: 3, x: 332, y: 132, vx: 0, vy: 0, color: '#2680c2', isCue: false, pocketed: false },
-    { id: 4, x: 354, y: 96,  vx: 0, vy: 0, color: '#17b897', isCue: false, pocketed: false },
-    { id: 5, x: 354, y: 120, vx: 0, vy: 0, color: '#9333ea', isCue: false, pocketed: false },
-    { id: 6, x: 354, y: 144, vx: 0, vy: 0, color: '#f97316', isCue: false, pocketed: false }
-  ];
-}
-
-// --- SPOT THE DIFFERENCE HELPERS ---
 function createSpotDiffState(starter = 1, roundIndex = 0) {
   const tpl = SPOT_DIFF_ROUNDS[roundIndex % SPOT_DIFF_ROUNDS.length];
   const rightGrid = tpl.base.slice();
@@ -357,7 +795,7 @@ function createSpotDiffState(starter = 1, roundIndex = 0) {
     leftGrid: tpl.base.slice(),
     rightGrid,
     diffIndices: tpl.diffs.map((d) => d.idx),
-    found: [], // array of { idx, byPlayer }
+    found: [],
     currentTurn: starter,
     roundStarter: starter,
     gameOver: false,
@@ -365,7 +803,6 @@ function createSpotDiffState(starter = 1, roundIndex = 0) {
   };
 }
 
-// --- WORDRACE IN HEBREW HELPERS ---
 function createWordraceHeState(starter = 1) {
   const item = WORDRACE_WORDS_HE[Math.floor(Math.random() * WORDRACE_WORDS_HE.length)];
   const chars = item.word.split('');
@@ -394,30 +831,6 @@ function createWordraceHeState(starter = 1) {
   };
 }
 
-// --- SMASH KARTS ARENA HELPERS ---
-function createSmashKartsState(starter = 1) {
-  const powerUps = ['⚡ Boost', '🚀 Rocket', '🛡️ Shield'];
-  return {
-    arenaCols: 7,
-    arenaRows: 5,
-    positions: {
-      1: { r: 2, c: 1, hp: 3, power: null },
-      2: { r: 2, c: 5, hp: 3, power: null }
-    },
-    powerUpCell: {
-      r: Math.floor(Math.random() * 5),
-      c: 3,
-      label: powerUps[Math.floor(Math.random() * powerUps.length)]
-    },
-    lastActionText: 'Drive, collect power-ups, and blast your opponent!',
-    currentTurn: starter,
-    roundStarter: starter,
-    gameOver: false,
-    winner: 0
-  };
-}
-
-// --- GAME STATE FACTORY ---
 function createFreshGameState(gameType, starter = 1, extra = {}) {
   if (gameType === 'tictactoe') {
     return {
@@ -500,27 +913,11 @@ function createFreshGameState(gameType, starter = 1, extra = {}) {
       winner: 0
     };
   }
-  if (gameType === 'pool') {
-    return {
-      width: 480,
-      height: 240,
-      balls: createInitialPoolBalls(),
-      pocketedCounts: { 1: 0, 2: 0 },
-      lastShotNote: 'Aim with angle & power, then tap Shoot!',
-      currentTurn: starter,
-      roundStarter: starter,
-      gameOver: false,
-      winner: 0
-    };
-  }
   if (gameType === 'spotdiff') {
     return createSpotDiffState(starter, extra.roundIndex || 0);
   }
   if (gameType === 'wordrace') {
     return createWordraceHeState(starter);
-  }
-  if (gameType === 'smashkarts') {
-    return createSmashKartsState(starter);
   }
   return {
     board: emptyC4Board(),
@@ -541,10 +938,8 @@ function sanitizeGameType(raw) {
     'hangman',
     'checkers',
     'drawing',
-    'pool',
     'spotdiff',
-    'wordrace',
-    'smashkarts'
+    'wordrace'
   ];
   return allowed.includes(raw) ? raw : 'connect4';
 }
@@ -698,10 +1093,8 @@ wss.on('connection', (ws) => {
           hangman: { 1: 0, 2: 0 },
           checkers: { 1: 0, 2: 0 },
           drawing: { 1: 0, 2: 0 },
-          pool: { 1: 0, 2: 0 },
           spotdiff: { 1: 0, 2: 0 },
-          wordrace: { 1: 0, 2: 0 },
-          smashkarts: { 1: 0, 2: 0 }
+          wordrace: { 1: 0, 2: 0 }
         },
         state: createFreshGameState(gameType, 1, { lang: msg.lang }),
         memoryTimer: null
@@ -766,7 +1159,6 @@ wss.on('connection', (ws) => {
       const p = ws.playerNum;
       const st = room.state;
 
-      // 1. CONNECT 4
       if (room.gameType === 'connect4') {
         if (st.gameOver || p !== st.currentTurn) return;
         const col = Number(msg.col);
@@ -798,7 +1190,6 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 2. TIC-TAC-TOE
       if (room.gameType === 'tictactoe') {
         if (st.gameOver || p !== st.currentTurn) return;
         const idx = Number(msg.index);
@@ -822,7 +1213,6 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 3. MEMORY MATCH
       if (room.gameType === 'memory') {
         if (st.gameOver || st.lockBoard || p !== st.currentTurn) return;
         const idx = Number(msg.index);
@@ -878,7 +1268,6 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 4. DOTS AND BOXES
       if (room.gameType === 'dots') {
         if (st.gameOver || p !== st.currentTurn) return;
         const orientation = msg.orientation;
@@ -935,7 +1324,6 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 5. HANGMAN / EMOJI WORD GUESS
       if (room.gameType === 'hangman') {
         if (msg.action === 'SWITCH_LANG') {
           const nextLang = msg.lang === 'he' ? 'he' : 'en';
@@ -1050,7 +1438,6 @@ wss.on('connection', (ws) => {
         }
       }
 
-      // 6. CHECKERS (Free play)
       if (room.gameType === 'checkers') {
         if (st.gameOver || p !== st.currentTurn) return;
         const move = validateFreeCheckerMove(
@@ -1086,7 +1473,6 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 7. DRAW & GUESS
       if (room.gameType === 'drawing') {
         if (msg.action === 'SWITCH_LANG') {
           const nextLang = msg.lang === 'he' ? 'he' : 'en';
@@ -1163,97 +1549,6 @@ wss.on('connection', (ws) => {
         }
       }
 
-      // 8. 8 BALL POOL (Turn-based aim & shoot synced over server)
-      if (room.gameType === 'pool') {
-        if (st.gameOver || p !== st.currentTurn) return;
-        if (msg.action !== 'SHOOT') return;
-        const angle = Number(msg.angle) || 0;
-        const power = Math.max(2, Math.min(14, Number(msg.power) || 8));
-        const cue = st.balls.find((b) => b.isCue);
-        if (!cue) return;
-        if (cue.pocketed) {
-          cue.pocketed = false;
-          cue.x = 140;
-          cue.y = 120;
-        }
-        cue.vx = Math.cos(angle) * power;
-        cue.vy = Math.sin(angle) * power;
-
-        // Step physics simulation on server so both clients see identical ball positions
-        let newlyPocketed = 0;
-        const pockets = [
-          { x: 18, y: 18 }, { x: 240, y: 14 }, { x: 462, y: 18 },
-          { x: 18, y: 222 }, { x: 240, y: 226 }, { x: 462, y: 222 }
-        ];
-        for (let step = 0; step < 90; step++) {
-          for (const b of st.balls) {
-            if (b.pocketed) continue;
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vx *= 0.965;
-            b.vy *= 0.965;
-            if (Math.abs(b.vx) < 0.05) b.vx = 0;
-            if (Math.abs(b.vy) < 0.05) b.vy = 0;
-            if (b.x < 18) { b.x = 18; b.vx = Math.abs(b.vx) * 0.85; }
-            if (b.x > 462) { b.x = 462; b.vx = -Math.abs(b.vx) * 0.85; }
-            if (b.y < 18) { b.y = 18; b.vy = Math.abs(b.vy) * 0.85; }
-            if (b.y > 222) { b.y = 222; b.vy = -Math.abs(b.vy) * 0.85; }
-
-            for (const pk of pockets) {
-              if (Math.hypot(b.x - pk.x, b.y - pk.y) < 16) {
-                b.pocketed = true;
-                b.vx = 0;
-                b.vy = 0;
-                if (!b.isCue) {
-                  newlyPocketed++;
-                  st.pocketedCounts[p]++;
-                }
-              }
-            }
-          }
-
-          // Ball-to-ball collisions
-          for (let i = 0; i < st.balls.length; i++) {
-            for (let j = i + 1; j < st.balls.length; j++) {
-              const a = st.balls[i], b = st.balls[j];
-              if (a.pocketed || b.pocketed) continue;
-              const dx = b.x - a.x, dy = b.y - a.y;
-              const dist = Math.hypot(dx, dy);
-              const minDist = 20;
-              if (dist > 0 && dist < minDist) {
-                const nx = dx / dist, ny = dy / dist;
-                const overlap = (minDist - dist) / 2;
-                a.x -= nx * overlap; a.y -= ny * overlap;
-                b.x += nx * overlap; b.y += ny * overlap;
-                const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
-                const impulse = (dvx * nx + dvy * ny) * 0.9;
-                if (impulse > 0) {
-                  a.vx += impulse * nx; a.vy += impulse * ny;
-                  b.vx -= impulse * nx; b.vy -= impulse * ny;
-                }
-              }
-            }
-          }
-        }
-
-        const shooterName = p === 1 ? room.p1Name : room.p2Name;
-        const remainingColored = st.balls.filter((b) => !b.isCue && !b.pocketed).length;
-        if (remainingColored === 0) {
-          st.gameOver = true;
-          st.winner = p;
-          room.scores.pool[p]++;
-          st.lastShotNote = `🎱 ${shooterName} cleared the table and wins!`;
-        } else {
-          st.lastShotNote = newlyPocketed > 0
-            ? `🎱 ${shooterName} pocketed ${newlyPocketed} ball(s)!`
-            : `🎱 ${shooterName} took a shot.`;
-          st.currentTurn = p === 1 ? 2 : 1;
-        }
-        broadcastState(room);
-        return;
-      }
-
-      // 9. SPOT THE DIFFERENCE
       if (room.gameType === 'spotdiff') {
         if (st.gameOver) return;
         const idx = Number(msg.index);
@@ -1273,7 +1568,6 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 10. WORDRACE IN HEBREW (משחק מילים מהיר בעברית)
       if (room.gameType === 'wordrace') {
         if (st.gameOver) return;
         if (msg.action === 'PICK_TILE') {
@@ -1287,7 +1581,7 @@ wss.on('connection', (ws) => {
             st.gameOver = true;
             st.winner = p;
             room.scores.wordrace[p]++;
-            st.lastStatus = `🏆 ${p === 1 ? room.p1Name : room.p2Name} spell "${st.secretWord}"!`;
+            st.lastStatus = `🏆 ${p === 1 ? room.p1Name : room.p2Name} spelled "${st.secretWord}"!`;
           } else if (currentWord.length >= st.secretWord.length) {
             st.lastStatus = '❌ לא בדיוק — נקו ונסו שוב!';
           } else {
@@ -1306,58 +1600,6 @@ wss.on('connection', (ws) => {
         if (msg.action === 'NEXT_WORD') {
           const nextStarter = st.roundStarter === 1 ? 2 : 1;
           room.state = createWordraceHeState(nextStarter);
-          broadcastState(room);
-          return;
-        }
-      }
-
-      // 11. SMASH KARTS ARENA
-      if (room.gameType === 'smashkarts') {
-        if (st.gameOver || p !== st.currentTurn) return;
-        const opp = p === 1 ? 2 : 1;
-        const me = st.positions[p];
-        const enemy = st.positions[opp];
-        const actorName = p === 1 ? room.p1Name : room.p2Name;
-
-        if (msg.action === 'MOVE_KART') {
-          const dr = Number(msg.dr) || 0;
-          const dc = Number(msg.dc) || 0;
-          const nr = Math.max(0, Math.min(st.arenaRows - 1, me.r + dr));
-          const nc = Math.max(0, Math.min(st.arenaCols - 1, me.c + dc));
-          if (nr === enemy.r && nc === enemy.c) return;
-          me.r = nr;
-          me.c = nc;
-          st.lastActionText = `🏎️ ${actorName} drove to (${nr + 1},${nc + 1}).`;
-          if (st.powerUpCell && me.r === st.powerUpCell.r && me.c === st.powerUpCell.c) {
-            me.power = st.powerUpCell.label;
-            st.lastActionText = `🏎️ ${actorName} picked up ${me.power}!`;
-            st.powerUpCell = {
-              r: Math.floor(Math.random() * st.arenaRows),
-              c: Math.floor(Math.random() * st.arenaCols),
-              label: ['⚡ Boost', '🚀 Rocket', '🛡️ Shield'][Math.floor(Math.random() * 3)]
-            };
-          }
-          st.currentTurn = opp;
-          broadcastState(room);
-          return;
-        }
-
-        if (msg.action === 'FIRE_KART') {
-          const dmg = me.power === '🚀 Rocket' ? 2 : 1;
-          if (me.power === '🚀 Rocket') me.power = null;
-          if (enemy.power === '🛡️ Shield') {
-            enemy.power = null;
-            st.lastActionText = `🛡️ ${p === 1 ? room.p2Name : room.p1Name}'s Shield blocked ${actorName}'s shot!`;
-          } else {
-            enemy.hp = Math.max(0, enemy.hp - dmg);
-            st.lastActionText = `💥 ${actorName} blasted ${p === 1 ? room.p2Name : room.p1Name} for ${dmg} damage!`;
-            if (enemy.hp <= 0) {
-              st.gameOver = true;
-              st.winner = p;
-              room.scores.smashkarts[p]++;
-            }
-          }
-          if (!st.gameOver) st.currentTurn = opp;
           broadcastState(room);
           return;
         }
@@ -1389,5 +1631,5 @@ setInterval(() => {
 }, 25000);
 
 server.listen(PORT, () => {
-  console.log(`סבא & אני 11-in-1 Game Arcade running on http://localhost:${PORT}`);
+  console.log(`סבא & אני 9-in-1 Game Arcade running on http://localhost:${PORT}`);
 });

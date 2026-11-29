@@ -1,7 +1,7 @@
 {
   "name": "saba-game-arcade",
-  "version": "8.0.0",
-  "description": "11-in-1 Multi-game online arcade including 8 Ball Pool, Spot the Difference, Wordrace in Hebrew, and Smash Karts",
+  "version": "9.0.0",
+  "description": "9-in-1 Multi-game online arcade with 8 Ball Pool and Smash Karts removed",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
