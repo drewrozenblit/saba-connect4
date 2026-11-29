@@ -1,7 +1,7 @@
 {
   "name": "saba-game-arcade",
-  "version": "6.1.0",
-  "description": "8-in-1 Multi-game online arcade with complete 27-letter Hebrew alphabet (including ך, ם, ן, ף, ץ)",
+  "version": "8.0.0",
+  "description": "11-in-1 Multi-game online arcade including 8 Ball Pool, Spot the Difference, Wordrace in Hebrew, and Smash Karts",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

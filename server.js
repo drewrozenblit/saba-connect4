@@ -8,18 +8,6 @@ const PORT = process.env.PORT || 3000;
 const C4_ROWS = 6;
 const C4_COLS = 7;
 const DAB_DOTS = 5; // 5x5 dots = 4x4 boxes (16 boxes total)
-const SL_LAST = 36;   // Snakes & Ladders 1..36
-
-const SL_JUMPS = {
-  3: 15,   // Ladder
-  7: 19,   // Ladder
-  12: 24,  // Ladder
-  21: 33,  // Ladder
-  17: 5,   // Snake
-  26: 14,  // Snake
-  31: 18,  // Snake
-  35: 22   // Snake
-};
 
 const MEMORY_PAIRS = [
   { id: 'lion', icon: '🦁', label: 'Lion' },
@@ -53,8 +41,6 @@ const HANGMAN_WORDS_EN = [
   { word: 'GIRAFFE', emoji: '🦒', hint: 'Tall animal with a super long neck' }
 ];
 
-// Include all 27 Hebrew letters (22 standard + 5 final letters ך, ם, ן, ף, ץ)
-// and map each to its corresponding letter so both regular and final letters work seamlessly
 const HANGMAN_WORDS_HE = [
   { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
   { word: 'דינוזאור', emoji: '🦖', hint: 'זוחל ענק שחי פעם מזמן' },
@@ -108,7 +94,51 @@ const PICTIONARY_PROMPTS_HE = [
   { word: 'גלידה', emoji: '🍦', hint: 'כדור מתוק בגביע' }
 ];
 
-// Bidirectional equivalence map between regular and final Hebrew letters
+const WORDRACE_WORDS_HE = [
+  { word: 'שמש', emoji: '☀️', hint: 'מאירה בשמיים ביום' },
+  { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
+  { word: 'כלב', emoji: '🐶', hint: 'נובח ושמח לראות אותך' },
+  { word: 'חתול', emoji: '🐱', hint: 'אוהב חלב ומגרגר' },
+  { word: 'דג', emoji: '🐟', hint: 'שוחה במים' },
+  { word: 'עץ', emoji: '🌳', hint: 'צומח באדמה עם עלים' },
+  { word: 'בית', emoji: '🏠', hint: 'גרים בו עם המשפחה' },
+  { word: 'גמל', emoji: '🐪', hint: 'חי במדבר עם דבשת' },
+  { word: 'סוס', emoji: '🐴', hint: 'דוהר מהר בשדה' },
+  { word: 'דבש', emoji: '🍯', hint: 'מתוק ומכינות אותו דבורים' },
+  { word: 'לחם', emoji: '🍞', hint: 'אופים אותו בתנור' },
+  { word: 'מים', emoji: '💧', hint: 'שותים אותם כשצמאים' }
+];
+
+const SPOT_DIFF_ROUNDS = [
+  {
+    title: 'Sunny Park',
+    base: ['☀️', '🌳', '🐶', '🌸', '⚽', '🦋', '🍦', '🎈', '🚲'],
+    diffs: [
+      { idx: 2, item: '🐱', label: 'Cat instead of Dog' },
+      { idx: 6, item: '🍕', label: 'Pizza instead of Ice Cream' },
+      { idx: 8, item: '🚗', label: 'Car instead of Bicycle' }
+    ]
+  },
+  {
+    title: 'Space Adventure',
+    base: ['🚀', '🌙', '⭐', '👽', '🪐', '🛸', '☄️', '🌟', '🛰️'],
+    diffs: [
+      { idx: 0, item: '✈️', label: 'Airplane instead of Rocket' },
+      { idx: 3, item: '🤖', label: 'Robot instead of Alien' },
+      { idx: 7, item: '☀️', label: 'Sun instead of Star' }
+    ]
+  },
+  {
+    title: 'Ocean Friends',
+    base: ['🐬', '🐳', '🦀', '🐠', '🐙', '⛵', '🐚', '🦈', '🏖️'],
+    diffs: [
+      { idx: 1, item: '🐘', label: 'Elephant instead of Whale' },
+      { idx: 4, item: '🦖', label: 'Dino instead of Octopus' },
+      { idx: 5, item: '🚂', label: 'Train instead of Sailboat' }
+    ]
+  }
+];
+
 const HE_EQUIV = {
   'כ': ['כ', 'ך'],
   'ך': ['כ', 'ך'],
@@ -138,6 +168,15 @@ function cleanHebrewInput(raw) {
     .filter((ch) => /^[א-ת]$/.test(ch))
     .join('')
     .slice(0, 12);
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 const rooms = new Map();
@@ -197,11 +236,7 @@ function createShuffledMemoryDeck() {
     deck.push({ pairId: item.id, icon: item.icon, label: item.label, flipped: false, matchedBy: 0 });
     deck.push({ pairId: item.id, icon: item.icon, label: item.label, flipped: false, matchedBy: 0 });
   });
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  return deck;
+  return shuffleArray(deck);
 }
 
 // --- HANGMAN HELPERS ---
@@ -216,7 +251,7 @@ function pickRandomPictionaryPrompt(lang = 'en') {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-// --- CHECKERS HELPERS (8x8) ---
+// --- CHECKERS HELPERS (8x8 — free play) ---
 function initCheckersBoard() {
   const b = Array.from({ length: 8 }, () => Array(8).fill(0));
   for (let r = 0; r < 8; r++) {
@@ -247,55 +282,139 @@ function getCheckerDirs(piece) {
   return [];
 }
 
-function getPieceJumps(board, r, c) {
-  const piece = board[r][c];
-  const player = ownerOfChecker(piece);
-  if (!player) return [];
-  const opp = player === 1 ? 2 : 1;
-  const jumps = [];
-  for (const [dr, dc] of getCheckerDirs(piece)) {
-    const mr = r + dr;
-    const mc = c + dc;
-    const lr = r + dr * 2;
-    const lc = c + dc * 2;
-    if (lr >= 0 && lr < 8 && lc >= 0 && lc < 8) {
-      if (ownerOfChecker(board[mr][mc]) === opp && board[lr][lc] === 0) {
-        jumps.push({ fromR: r, fromC: c, toR: lr, toC: lc, capR: mr, capC: mc });
-      }
-    }
-  }
-  return jumps;
-}
-
-function getPieceSimpleMoves(board, r, c) {
-  const piece = board[r][c];
-  if (!ownerOfChecker(piece)) return [];
-  const moves = [];
-  for (const [dr, dc] of getCheckerDirs(piece)) {
-    const nr = r + dr;
-    const nc = c + dc;
-    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] === 0) {
-      moves.push({ fromR: r, fromC: c, toR: nr, toC: nc });
-    }
-  }
-  return moves;
-}
-
-function getAllLegalCheckerMoves(board, player, forcedFrom = null) {
-  let jumps = [];
-  let simples = [];
+function countCheckerPieces(board, player) {
+  let count = 0;
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) {
-      if (ownerOfChecker(board[r][c]) === player) {
-        if (forcedFrom && (forcedFrom.r !== r || forcedFrom.c !== c)) continue;
-        jumps = jumps.concat(getPieceJumps(board, r, c));
-        if (!forcedFrom) {
-          simples = simples.concat(getPieceSimpleMoves(board, r, c));
-        }
-      }
+      if (ownerOfChecker(board[r][c]) === player) count++;
     }
   }
-  return jumps.length > 0 ? jumps : simples;
+  return count;
+}
+
+function validateFreeCheckerMove(board, player, fromR, fromC, toR, toC) {
+  if (
+    !Number.isInteger(fromR) || !Number.isInteger(fromC) ||
+    !Number.isInteger(toR) || !Number.isInteger(toC)
+  ) return null;
+  if (fromR < 0 || fromR >= 8 || fromC < 0 || fromC >= 8 || toR < 0 || toR >= 8 || toC < 0 || toC >= 8) return null;
+
+  const piece = board[fromR][fromC];
+  if (ownerOfChecker(piece) !== player) return null;
+  if (board[toR][toC] !== 0) return null;
+
+  const dr = toR - fromR;
+  const dc = toC - fromC;
+  const opp = player === 1 ? 2 : 1;
+  const allowedDirs = getCheckerDirs(piece);
+
+  if (Math.abs(dr) === 1 && Math.abs(dc) === 1) {
+    if (allowedDirs.some(([adr, adc]) => adr === dr && adc === dc)) {
+      return { fromR, fromC, toR, toC };
+    }
+    return null;
+  }
+
+  if (Math.abs(dr) === 2 && Math.abs(dc) === 2) {
+    const stepR = dr / 2;
+    const stepC = dc / 2;
+    if (allowedDirs.some(([adr, adc]) => adr === stepR && adc === stepC)) {
+      const midR = fromR + stepR;
+      const midC = fromC + stepC;
+      if (ownerOfChecker(board[midR][midC]) === opp) {
+        return { fromR, fromC, toR, toC, capR: midR, capC: midC };
+      }
+    }
+    return null;
+  }
+
+  return null;
+}
+
+// --- 8 BALL POOL HELPERS (Simplified turn-based aim & shoot table) ---
+function createInitialPoolBalls() {
+  return [
+    { id: 0, x: 140, y: 120, vx: 0, vy: 0, color: '#ffffff', isCue: true, pocketed: false },
+    { id: 1, x: 310, y: 120, vx: 0, vy: 0, color: '#e12d39', isCue: false, pocketed: false },
+    { id: 2, x: 332, y: 108, vx: 0, vy: 0, color: '#f7c948', isCue: false, pocketed: false },
+    { id: 3, x: 332, y: 132, vx: 0, vy: 0, color: '#2680c2', isCue: false, pocketed: false },
+    { id: 4, x: 354, y: 96,  vx: 0, vy: 0, color: '#17b897', isCue: false, pocketed: false },
+    { id: 5, x: 354, y: 120, vx: 0, vy: 0, color: '#9333ea', isCue: false, pocketed: false },
+    { id: 6, x: 354, y: 144, vx: 0, vy: 0, color: '#f97316', isCue: false, pocketed: false }
+  ];
+}
+
+// --- SPOT THE DIFFERENCE HELPERS ---
+function createSpotDiffState(starter = 1, roundIndex = 0) {
+  const tpl = SPOT_DIFF_ROUNDS[roundIndex % SPOT_DIFF_ROUNDS.length];
+  const rightGrid = tpl.base.slice();
+  tpl.diffs.forEach((d) => {
+    rightGrid[d.idx] = d.item;
+  });
+  return {
+    roundIndex,
+    title: tpl.title,
+    leftGrid: tpl.base.slice(),
+    rightGrid,
+    diffIndices: tpl.diffs.map((d) => d.idx),
+    found: [], // array of { idx, byPlayer }
+    currentTurn: starter,
+    roundStarter: starter,
+    gameOver: false,
+    winner: 0
+  };
+}
+
+// --- WORDRACE IN HEBREW HELPERS ---
+function createWordraceHeState(starter = 1) {
+  const item = WORDRACE_WORDS_HE[Math.floor(Math.random() * WORDRACE_WORDS_HE.length)];
+  const chars = item.word.split('');
+  const distractors = ['א', 'ב', 'ה', 'ו', 'י', 'כ', 'ל', 'מ', 'נ', 'ר', 'ש', 'ת'];
+  const tilePool = chars.slice();
+  while (tilePool.length < 8) {
+    const pick = distractors[Math.floor(Math.random() * distractors.length)];
+    tilePool.push(pick);
+  }
+  const tiles = shuffleArray(tilePool).map((ch, idx) => ({
+    id: idx,
+    letter: ch,
+    used: false
+  }));
+  return {
+    secretWord: item.word,
+    emoji: item.emoji,
+    hint: item.hint,
+    tiles,
+    pickedIndices: [],
+    currentTurn: starter,
+    roundStarter: starter,
+    lastStatus: 'סדרו את האותיות למילה הנכונה!',
+    gameOver: false,
+    winner: 0
+  };
+}
+
+// --- SMASH KARTS ARENA HELPERS ---
+function createSmashKartsState(starter = 1) {
+  const powerUps = ['⚡ Boost', '🚀 Rocket', '🛡️ Shield'];
+  return {
+    arenaCols: 7,
+    arenaRows: 5,
+    positions: {
+      1: { r: 2, c: 1, hp: 3, power: null },
+      2: { r: 2, c: 5, hp: 3, power: null }
+    },
+    powerUpCell: {
+      r: Math.floor(Math.random() * 5),
+      c: 3,
+      label: powerUps[Math.floor(Math.random() * powerUps.length)]
+    },
+    lastActionText: 'Drive, collect power-ups, and blast your opponent!',
+    currentTurn: starter,
+    roundStarter: starter,
+    gameOver: false,
+    winner: 0
+  };
 }
 
 // --- GAME STATE FACTORY ---
@@ -360,19 +479,7 @@ function createFreshGameState(gameType, starter = 1, extra = {}) {
       board: initCheckersBoard(),
       currentTurn: starter,
       roundStarter: starter,
-      forcedFrom: null,
       lastMove: null,
-      gameOver: false,
-      winner: 0
-    };
-  }
-  if (gameType === 'snakes') {
-    return {
-      positions: { 1: 1, 2: 1 },
-      lastDice: null,
-      lastEventText: 'Tap Roll Dice to start racing to 36!',
-      currentTurn: starter,
-      roundStarter: starter,
       gameOver: false,
       winner: 0
     };
@@ -393,6 +500,28 @@ function createFreshGameState(gameType, starter = 1, extra = {}) {
       winner: 0
     };
   }
+  if (gameType === 'pool') {
+    return {
+      width: 480,
+      height: 240,
+      balls: createInitialPoolBalls(),
+      pocketedCounts: { 1: 0, 2: 0 },
+      lastShotNote: 'Aim with angle & power, then tap Shoot!',
+      currentTurn: starter,
+      roundStarter: starter,
+      gameOver: false,
+      winner: 0
+    };
+  }
+  if (gameType === 'spotdiff') {
+    return createSpotDiffState(starter, extra.roundIndex || 0);
+  }
+  if (gameType === 'wordrace') {
+    return createWordraceHeState(starter);
+  }
+  if (gameType === 'smashkarts') {
+    return createSmashKartsState(starter);
+  }
   return {
     board: emptyC4Board(),
     currentTurn: starter,
@@ -411,8 +540,11 @@ function sanitizeGameType(raw) {
     'dots',
     'hangman',
     'checkers',
-    'snakes',
-    'drawing'
+    'drawing',
+    'pool',
+    'spotdiff',
+    'wordrace',
+    'smashkarts'
   ];
   return allowed.includes(raw) ? raw : 'connect4';
 }
@@ -565,8 +697,11 @@ wss.on('connection', (ws) => {
           dots: { 1: 0, 2: 0 },
           hangman: { 1: 0, 2: 0 },
           checkers: { 1: 0, 2: 0 },
-          snakes: { 1: 0, 2: 0 },
-          drawing: { 1: 0, 2: 0 }
+          drawing: { 1: 0, 2: 0 },
+          pool: { 1: 0, 2: 0 },
+          spotdiff: { 1: 0, 2: 0 },
+          wordrace: { 1: 0, 2: 0 },
+          smashkarts: { 1: 0, 2: 0 }
         },
         state: createFreshGameState(gameType, 1, { lang: msg.lang }),
         memoryTimer: null
@@ -615,7 +750,8 @@ wss.on('connection', (ws) => {
       const prevStarter = room.state.roundStarter || 1;
       const nextStarter = prevStarter === 1 ? 2 : 1;
       const keepLang = room.state.lang || 'en';
-      room.state = createFreshGameState(room.gameType, nextStarter, { lang: keepLang });
+      const nextRoundIdx = room.gameType === 'spotdiff' ? ((room.state.roundIndex || 0) + 1) : 0;
+      room.state = createFreshGameState(room.gameType, nextStarter, { lang: keepLang, roundIndex: nextRoundIdx });
       broadcastState(room);
       return;
     }
@@ -799,7 +935,7 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 5. HANGMAN / EMOJI WORD GUESS (ENGLISH & HEBREW WITH ALL 27 LETTERS)
+      // 5. HANGMAN / EMOJI WORD GUESS
       if (room.gameType === 'hangman') {
         if (msg.action === 'SWITCH_LANG') {
           const nextLang = msg.lang === 'he' ? 'he' : 'en';
@@ -914,103 +1050,43 @@ wss.on('connection', (ws) => {
         }
       }
 
-      // 6. CHECKERS (DRAUGHTS)
+      // 6. CHECKERS (Free play)
       if (room.gameType === 'checkers') {
         if (st.gameOver || p !== st.currentTurn) return;
-        const fromR = Number(msg.fromR);
-        const fromC = Number(msg.fromC);
-        const toR = Number(msg.toR);
-        const toC = Number(msg.toC);
-
-        const legalMoves = getAllLegalCheckerMoves(st.board, p, st.forcedFrom);
-        const chosen = legalMoves.find(
-          (m) => m.fromR === fromR && m.fromC === fromC && m.toR === toR && m.toC === toC
+        const move = validateFreeCheckerMove(
+          st.board,
+          p,
+          Number(msg.fromR),
+          Number(msg.fromC),
+          Number(msg.toR),
+          Number(msg.toC)
         );
-        if (!chosen) return;
+        if (!move) return;
 
-        let piece = st.board[fromR][fromC];
-        st.board[fromR][fromC] = 0;
-        let wasCapture = false;
-        if (chosen.capR !== undefined) {
-          st.board[chosen.capR][chosen.capC] = 0;
-          wasCapture = true;
+        let piece = st.board[move.fromR][move.fromC];
+        st.board[move.fromR][move.fromC] = 0;
+        if (move.capR !== undefined) {
+          st.board[move.capR][move.capC] = 0;
         }
+        if (piece === 1 && move.toR === 0) piece = 3;
+        else if (piece === 2 && move.toR === 7) piece = 4;
 
-        let crowned = false;
-        if (piece === 1 && toR === 0) {
-          piece = 3;
-          crowned = true;
-        } else if (piece === 2 && toR === 7) {
-          piece = 4;
-          crowned = true;
-        }
-        st.board[toR][toC] = piece;
-        st.lastMove = { fromR, fromC, toR, toC };
+        st.board[move.toR][move.toC] = piece;
+        st.lastMove = { fromR: move.fromR, fromC: move.fromC, toR: move.toR, toC: move.toC };
 
-        if (wasCapture && !crowned) {
-          const nextJumps = getPieceJumps(st.board, toR, toC);
-          if (nextJumps.length > 0) {
-            st.forcedFrom = { r: toR, c: toC };
-            broadcastState(room);
-            return;
-          }
-        }
-
-        st.forcedFrom = null;
-        const nextPlayer = p === 1 ? 2 : 1;
-        const oppMoves = getAllLegalCheckerMoves(st.board, nextPlayer, null);
-        if (oppMoves.length === 0) {
+        const opp = p === 1 ? 2 : 1;
+        if (countCheckerPieces(st.board, opp) === 0) {
           st.gameOver = true;
           st.winner = p;
           room.scores.checkers[p]++;
         } else {
-          st.currentTurn = nextPlayer;
+          st.currentTurn = opp;
         }
         broadcastState(room);
         return;
       }
 
-      // 7. SNAKES & LADDERS
-      if (room.gameType === 'snakes') {
-        if (st.gameOver || p !== st.currentTurn) return;
-        if (msg.action !== 'ROLL') return;
-
-        const roll = Math.floor(Math.random() * 6) + 1;
-        st.lastDice = roll;
-        const rollerName = p === 1 ? room.p1Name : room.p2Name;
-        let pos = st.positions[p] + roll;
-
-        if (pos > SL_LAST) {
-          const bounce = pos - SL_LAST;
-          pos = SL_LAST - bounce;
-        }
-
-        let note = `🎲 ${rollerName} rolled a ${roll} → moved to ${pos}!`;
-        if (SL_JUMPS[pos]) {
-          const dest = SL_JUMPS[pos];
-          if (dest > pos) {
-            note = `🎲 ${rollerName} rolled ${roll}, hit a 🪜 LADDER (${pos} → ${dest})!`;
-          } else {
-            note = `🎲 ${rollerName} rolled ${roll}, slid down a 🐍 SNAKE (${pos} → ${dest})!`;
-          }
-          pos = dest;
-        }
-
-        st.positions[p] = pos;
-        st.lastEventText = note;
-
-        if (pos === SL_LAST) {
-          st.gameOver = true;
-          st.winner = p;
-          room.scores.snakes[p]++;
-        } else {
-          st.currentTurn = p === 1 ? 2 : 1;
-        }
-        broadcastState(room);
-        return;
-      }
-
-      // 8. DRAW & GUESS (ENGLISH & HEBREW)
+      // 7. DRAW & GUESS
       if (room.gameType === 'drawing') {
         if (msg.action === 'SWITCH_LANG') {
           const nextLang = msg.lang === 'he' ? 'he' : 'en';
@@ -1086,6 +1162,206 @@ wss.on('connection', (ws) => {
           return;
         }
       }
+
+      // 8. 8 BALL POOL (Turn-based aim & shoot synced over server)
+      if (room.gameType === 'pool') {
+        if (st.gameOver || p !== st.currentTurn) return;
+        if (msg.action !== 'SHOOT') return;
+        const angle = Number(msg.angle) || 0;
+        const power = Math.max(2, Math.min(14, Number(msg.power) || 8));
+        const cue = st.balls.find((b) => b.isCue);
+        if (!cue) return;
+        if (cue.pocketed) {
+          cue.pocketed = false;
+          cue.x = 140;
+          cue.y = 120;
+        }
+        cue.vx = Math.cos(angle) * power;
+        cue.vy = Math.sin(angle) * power;
+
+        // Step physics simulation on server so both clients see identical ball positions
+        let newlyPocketed = 0;
+        const pockets = [
+          { x: 18, y: 18 }, { x: 240, y: 14 }, { x: 462, y: 18 },
+          { x: 18, y: 222 }, { x: 240, y: 226 }, { x: 462, y: 222 }
+        ];
+        for (let step = 0; step < 90; step++) {
+          for (const b of st.balls) {
+            if (b.pocketed) continue;
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vx *= 0.965;
+            b.vy *= 0.965;
+            if (Math.abs(b.vx) < 0.05) b.vx = 0;
+            if (Math.abs(b.vy) < 0.05) b.vy = 0;
+            if (b.x < 18) { b.x = 18; b.vx = Math.abs(b.vx) * 0.85; }
+            if (b.x > 462) { b.x = 462; b.vx = -Math.abs(b.vx) * 0.85; }
+            if (b.y < 18) { b.y = 18; b.vy = Math.abs(b.vy) * 0.85; }
+            if (b.y > 222) { b.y = 222; b.vy = -Math.abs(b.vy) * 0.85; }
+
+            for (const pk of pockets) {
+              if (Math.hypot(b.x - pk.x, b.y - pk.y) < 16) {
+                b.pocketed = true;
+                b.vx = 0;
+                b.vy = 0;
+                if (!b.isCue) {
+                  newlyPocketed++;
+                  st.pocketedCounts[p]++;
+                }
+              }
+            }
+          }
+
+          // Ball-to-ball collisions
+          for (let i = 0; i < st.balls.length; i++) {
+            for (let j = i + 1; j < st.balls.length; j++) {
+              const a = st.balls[i], b = st.balls[j];
+              if (a.pocketed || b.pocketed) continue;
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy);
+              const minDist = 20;
+              if (dist > 0 && dist < minDist) {
+                const nx = dx / dist, ny = dy / dist;
+                const overlap = (minDist - dist) / 2;
+                a.x -= nx * overlap; a.y -= ny * overlap;
+                b.x += nx * overlap; b.y += ny * overlap;
+                const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+                const impulse = (dvx * nx + dvy * ny) * 0.9;
+                if (impulse > 0) {
+                  a.vx += impulse * nx; a.vy += impulse * ny;
+                  b.vx -= impulse * nx; b.vy -= impulse * ny;
+                }
+              }
+            }
+          }
+        }
+
+        const shooterName = p === 1 ? room.p1Name : room.p2Name;
+        const remainingColored = st.balls.filter((b) => !b.isCue && !b.pocketed).length;
+        if (remainingColored === 0) {
+          st.gameOver = true;
+          st.winner = p;
+          room.scores.pool[p]++;
+          st.lastShotNote = `🎱 ${shooterName} cleared the table and wins!`;
+        } else {
+          st.lastShotNote = newlyPocketed > 0
+            ? `🎱 ${shooterName} pocketed ${newlyPocketed} ball(s)!`
+            : `🎱 ${shooterName} took a shot.`;
+          st.currentTurn = p === 1 ? 2 : 1;
+        }
+        broadcastState(room);
+        return;
+      }
+
+      // 9. SPOT THE DIFFERENCE
+      if (room.gameType === 'spotdiff') {
+        if (st.gameOver) return;
+        const idx = Number(msg.index);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= 9) return;
+        if (st.found.some((f) => f.idx === idx)) return;
+        if (st.diffIndices.includes(idx)) {
+          st.found.push({ idx, byPlayer: p });
+          if (st.found.length >= st.diffIndices.length) {
+            st.gameOver = true;
+            const c1 = st.found.filter((f) => f.byPlayer === 1).length;
+            const c2 = st.found.filter((f) => f.byPlayer === 2).length;
+            st.winner = c1 >= c2 ? 1 : 2;
+            room.scores.spotdiff[st.winner]++;
+          }
+        }
+        broadcastState(room);
+        return;
+      }
+
+      // 10. WORDRACE IN HEBREW (משחק מילים מהיר בעברית)
+      if (room.gameType === 'wordrace') {
+        if (st.gameOver) return;
+        if (msg.action === 'PICK_TILE') {
+          const tileId = Number(msg.tileId);
+          const tile = st.tiles.find((t) => t.id === tileId);
+          if (!tile || tile.used) return;
+          tile.used = true;
+          st.pickedIndices.push(tileId);
+          const currentWord = st.pickedIndices.map((id) => st.tiles.find((t) => t.id === id).letter).join('');
+          if (currentWord === st.secretWord) {
+            st.gameOver = true;
+            st.winner = p;
+            room.scores.wordrace[p]++;
+            st.lastStatus = `🏆 ${p === 1 ? room.p1Name : room.p2Name} spell "${st.secretWord}"!`;
+          } else if (currentWord.length >= st.secretWord.length) {
+            st.lastStatus = '❌ לא בדיוק — נקו ונסו שוב!';
+          } else {
+            st.lastStatus = `אותיות שנבחרו: ${currentWord}`;
+          }
+          broadcastState(room);
+          return;
+        }
+        if (msg.action === 'CLEAR_TILES') {
+          st.tiles.forEach((t) => { t.used = false; });
+          st.pickedIndices = [];
+          st.lastStatus = 'נוקה! בחרו אותיות מחדש';
+          broadcastState(room);
+          return;
+        }
+        if (msg.action === 'NEXT_WORD') {
+          const nextStarter = st.roundStarter === 1 ? 2 : 1;
+          room.state = createWordraceHeState(nextStarter);
+          broadcastState(room);
+          return;
+        }
+      }
+
+      // 11. SMASH KARTS ARENA
+      if (room.gameType === 'smashkarts') {
+        if (st.gameOver || p !== st.currentTurn) return;
+        const opp = p === 1 ? 2 : 1;
+        const me = st.positions[p];
+        const enemy = st.positions[opp];
+        const actorName = p === 1 ? room.p1Name : room.p2Name;
+
+        if (msg.action === 'MOVE_KART') {
+          const dr = Number(msg.dr) || 0;
+          const dc = Number(msg.dc) || 0;
+          const nr = Math.max(0, Math.min(st.arenaRows - 1, me.r + dr));
+          const nc = Math.max(0, Math.min(st.arenaCols - 1, me.c + dc));
+          if (nr === enemy.r && nc === enemy.c) return;
+          me.r = nr;
+          me.c = nc;
+          st.lastActionText = `🏎️ ${actorName} drove to (${nr + 1},${nc + 1}).`;
+          if (st.powerUpCell && me.r === st.powerUpCell.r && me.c === st.powerUpCell.c) {
+            me.power = st.powerUpCell.label;
+            st.lastActionText = `🏎️ ${actorName} picked up ${me.power}!`;
+            st.powerUpCell = {
+              r: Math.floor(Math.random() * st.arenaRows),
+              c: Math.floor(Math.random() * st.arenaCols),
+              label: ['⚡ Boost', '🚀 Rocket', '🛡️ Shield'][Math.floor(Math.random() * 3)]
+            };
+          }
+          st.currentTurn = opp;
+          broadcastState(room);
+          return;
+        }
+
+        if (msg.action === 'FIRE_KART') {
+          const dmg = me.power === '🚀 Rocket' ? 2 : 1;
+          if (me.power === '🚀 Rocket') me.power = null;
+          if (enemy.power === '🛡️ Shield') {
+            enemy.power = null;
+            st.lastActionText = `🛡️ ${p === 1 ? room.p2Name : room.p1Name}'s Shield blocked ${actorName}'s shot!`;
+          } else {
+            enemy.hp = Math.max(0, enemy.hp - dmg);
+            st.lastActionText = `💥 ${actorName} blasted ${p === 1 ? room.p2Name : room.p1Name} for ${dmg} damage!`;
+            if (enemy.hp <= 0) {
+              st.gameOver = true;
+              st.winner = p;
+              room.scores.smashkarts[p]++;
+            }
+          }
+          if (!st.gameOver) st.currentTurn = opp;
+          broadcastState(room);
+          return;
+        }
+      }
     }
   });
 
@@ -1113,5 +1389,5 @@ setInterval(() => {
 }, 25000);
 
 server.listen(PORT, () => {
-  console.log(`סבא & אני 8-in-1 Game Arcade (All 27 Hebrew Letters) running on http://localhost:${PORT}`);
+  console.log(`סבא & אני 11-in-1 Game Arcade running on http://localhost:${PORT}`);
 });
