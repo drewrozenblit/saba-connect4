@@ -8,7 +8,6 @@ const PORT = process.env.PORT || 3000;
 const C4_ROWS = 6;
 const C4_COLS = 7;
 const DAB_DOTS = 5; // 5x5 dots = 4x4 boxes (16 boxes total)
-const BS_SIZE = 6;    // 6x6 ocean grid with 3 ships (sizes 3, 2, 2 = 7 ship cells)
 const SL_LAST = 36;   // Snakes & Ladders 1..36
 
 const SL_JUMPS = {
@@ -33,7 +32,7 @@ const MEMORY_PAIRS = [
   { id: 'icecream', icon: '🍦', label: 'Ice Cream' }
 ];
 
-const HANGMAN_WORDS = [
+const HANGMAN_WORDS_EN = [
   { word: 'ELEPHANT', emoji: '🐘', hint: 'A huge gray animal with a trunk' },
   { word: 'DINOSAUR', emoji: '🦖', hint: 'A giant reptile from long ago' },
   { word: 'ASTRONAUT', emoji: '🧑‍🚀', hint: 'Someone who flies to space' },
@@ -54,7 +53,77 @@ const HANGMAN_WORDS = [
   { word: 'GIRAFFE', emoji: '🦒', hint: 'Tall animal with a super long neck' }
 ];
 
-const RPS_CHOICES = ['rock', 'paper', 'scissors'];
+const HANGMAN_WORDS_HE = [
+  { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
+  { word: 'דינוזאור', emoji: '🦖', hint: 'זוחל ענק שחי פעם מזמן' },
+  { word: 'אבטיח', emoji: '🍉', hint: 'פרי קיץ גדול, ירוק מבחוץ ואדום מבפנים' },
+  { word: 'קשת', emoji: '🌈', hint: 'מופיעה בשמיים בצבעים אחרי הגשם' },
+  { word: 'פרפר', emoji: '🦋', hint: 'חרק צבעוני שפעם היה זחל' },
+  { word: 'שוקולד', emoji: '🍫', hint: 'ממתק חום ומתוק' },
+  { word: 'פינגווין', emoji: '🐧', hint: 'ציפור בשחור-לבן שאוהבת קרח' },
+  { word: 'דולפין', emoji: '🐬', hint: 'חיה חכמה בים שקופצת בגלים' },
+  { word: 'חללית', emoji: '🚀', hint: 'טסה לחלל ולירח' },
+  { word: 'גלידה', emoji: '🍦', hint: 'קינוח קר ומתוק בגביע' },
+  { word: 'רכבת', emoji: '🚂', hint: 'נוסעת על פסים עם קרונות' },
+  { word: 'אריה', emoji: '🦁', hint: 'מלך החיות עם רעמה' },
+  { word: 'תפוח', emoji: '🍎', hint: 'פרי אדום או ירוק ומתוק' },
+  { word: 'כלב', emoji: '🐶', hint: 'חברו הטוב ביותר של האדם' },
+  { word: 'חתול', emoji: '🐱', hint: 'חיה שאומרת מיאו' },
+  { word: 'שמש', emoji: '☀️', hint: 'מאירה ומחממת אותנו ביום' },
+  { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
+  { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' }
+];
+
+const PICTIONARY_PROMPTS_EN = [
+  { word: 'CAT', emoji: '🐱', hint: 'Purrs and says meow' },
+  { word: 'SUN', emoji: '☀️', hint: 'Bright and warm in the sky' },
+  { word: 'HOUSE', emoji: '🏠', hint: 'A place with walls, windows, and a roof' },
+  { word: 'TREE', emoji: '🌳', hint: 'Trunk, branches, and green leaves' },
+  { word: 'CAR', emoji: '🚗', hint: 'Drives on roads with 4 wheels' },
+  { word: 'FISH', emoji: '🐟', hint: 'Swims with fins in water' },
+  { word: 'STAR', emoji: '⭐', hint: 'Shines at night with 5 points' },
+  { word: 'FLOWER', emoji: '🌸', hint: 'Petals and a stem in the garden' },
+  { word: 'BOAT', emoji: '⛵', hint: 'Floats and sails on water' },
+  { word: 'APPLE', emoji: '🍎', hint: 'A round fruit with a leaf on top' },
+  { word: 'HEART', emoji: '❤️', hint: 'Symbol of love' },
+  { word: 'ICE CREAM', emoji: '🍦', hint: 'Scoop on a cone' }
+];
+
+const PICTIONARY_PROMPTS_HE = [
+  { word: 'חתול', emoji: '🐱', hint: 'מגרגר ואומר מיאו' },
+  { word: 'שמש', emoji: '☀️', hint: 'זורחת ומחממת בשמיים' },
+  { word: 'בית', emoji: '🏠', hint: 'קירות, חלונות וגג' },
+  { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
+  { word: 'מכונית', emoji: '🚗', hint: 'נוסעת על הכביש עם 4 גלגלים' },
+  { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' },
+  { word: 'כוכב', emoji: '⭐', hint: 'מנצנץ בשמי הלילה' },
+  { word: 'פרח', emoji: '🌸', hint: 'עלי כותרת וגבעול בגינה' },
+  { word: 'סירה', emoji: '⛵', hint: 'שט על המים' },
+  { word: 'תפוח', emoji: '🍎', hint: 'פרי עגול עם עלה למעלה' },
+  { word: 'לב', emoji: '❤️', hint: 'סימן של אהבה' },
+  { word: 'גלידה', emoji: '🍦', hint: 'כדור מתוק בגביע' }
+];
+
+const FINAL_TO_BASE_HE = {
+  'ך': 'כ',
+  'ם': 'מ',
+  'ן': 'נ',
+  'ף': 'פ',
+  'ץ': 'צ'
+};
+
+function normalizeHebrewChar(ch) {
+  return FINAL_TO_BASE_HE[ch] || ch;
+}
+
+function normalizeHebrewWord(raw) {
+  return String(raw || '')
+    .split('')
+    .map((ch) => normalizeHebrewChar(ch))
+    .filter((ch) => /^[א-ת]$/.test(ch))
+    .join('')
+    .slice(0, 12);
+}
 
 const rooms = new Map();
 
@@ -121,19 +190,25 @@ function createShuffledMemoryDeck() {
 }
 
 // --- HANGMAN HELPERS ---
-function pickRandomHangmanWord() {
-  return HANGMAN_WORDS[Math.floor(Math.random() * HANGMAN_WORDS.length)];
+function pickRandomHangmanWord(lang = 'en') {
+  const list = lang === 'he' ? HANGMAN_WORDS_HE : HANGMAN_WORDS_EN;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+// --- PICTIONARY / DRAWING HELPERS ---
+function pickRandomPictionaryPrompt(lang = 'en') {
+  const list = lang === 'he' ? PICTIONARY_PROMPTS_HE : PICTIONARY_PROMPTS_EN;
+  return list[Math.floor(Math.random() * list.length)];
 }
 
 // --- CHECKERS HELPERS (8x8) ---
-// Piece codes: 0 = empty, 1 = P1 man, 3 = P1 king, 2 = P2 man, 4 = P2 king
 function initCheckersBoard() {
   const b = Array.from({ length: 8 }, () => Array(8).fill(0));
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) {
       if ((r + c) % 2 === 1) {
-        if (r < 3) b[r][c] = 2;      // P2 at top, moves down (+1)
-        else if (r > 4) b[r][c] = 1; // P1 at bottom, moves up (-1)
+        if (r < 3) b[r][c] = 2;
+        else if (r > 4) b[r][c] = 1;
       }
     }
   }
@@ -208,42 +283,8 @@ function getAllLegalCheckerMoves(board, player, forcedFrom = null) {
   return jumps.length > 0 ? jumps : simples;
 }
 
-// --- BATTLESHIP HELPERS (6x6) ---
-function createRandomFleet() {
-  const grid = Array.from({ length: BS_SIZE }, () => Array(BS_SIZE).fill(0));
-  const shipSizes = [3, 2, 2];
-  for (const size of shipSizes) {
-    let placed = false;
-    let guard = 0;
-    while (!placed && guard < 200) {
-      guard++;
-      const horizontal = Math.random() < 0.5;
-      const r = Math.floor(Math.random() * (horizontal ? BS_SIZE : BS_SIZE - size + 1));
-      const c = Math.floor(Math.random() * (horizontal ? BS_SIZE - size + 1 : BS_SIZE));
-      let clear = true;
-      for (let i = 0; i < size; i++) {
-        const rr = r + (horizontal ? 0 : i);
-        const cc = c + (horizontal ? i : 0);
-        if (grid[rr][cc] !== 0) {
-          clear = false;
-          break;
-        }
-      }
-      if (clear) {
-        for (let i = 0; i < size; i++) {
-          const rr = r + (horizontal ? 0 : i);
-          const cc = c + (horizontal ? i : 0);
-          grid[rr][cc] = 1;
-        }
-        placed = true;
-      }
-    }
-  }
-  return grid;
-}
-
 // --- GAME STATE FACTORY ---
-function createFreshGameState(gameType, starter = 1) {
+function createFreshGameState(gameType, starter = 1, extra = {}) {
   if (gameType === 'tictactoe') {
     return {
       board: Array(9).fill(0),
@@ -266,16 +307,6 @@ function createFreshGameState(gameType, starter = 1) {
       winner: 0
     };
   }
-  if (gameType === 'rps') {
-    return {
-      picks: { 1: null, 2: null },
-      roundNum: 1,
-      roundPoints: { 1: 0, 2: 0 },
-      lastResult: null,
-      gameOver: false,
-      winner: 0
-    };
-  }
   if (gameType === 'dots') {
     const boxesCount = DAB_DOTS - 1;
     return {
@@ -291,8 +322,10 @@ function createFreshGameState(gameType, starter = 1) {
     };
   }
   if (gameType === 'hangman') {
-    const item = pickRandomHangmanWord();
+    const lang = extra.lang === 'he' ? 'he' : 'en';
+    const item = pickRandomHangmanWord(lang);
     return {
+      lang,
       secretWord: item.word,
       emoji: item.emoji,
       hint: item.hint,
@@ -318,27 +351,6 @@ function createFreshGameState(gameType, starter = 1) {
       winner: 0
     };
   }
-  if (gameType === 'battleship') {
-    // 0 = unknown, 1 = miss (splash), 2 = hit (boom)
-    return {
-      size: BS_SIZE,
-      fleets: {
-        1: createRandomFleet(),
-        2: createRandomFleet()
-      },
-      shots: {
-        1: Array.from({ length: BS_SIZE }, () => Array(BS_SIZE).fill(0)),
-        2: Array.from({ length: BS_SIZE }, () => Array(BS_SIZE).fill(0))
-      },
-      hits: { 1: 0, 2: 0 },
-      totalShipCells: 7,
-      lastShotText: '',
-      currentTurn: starter,
-      roundStarter: starter,
-      gameOver: false,
-      winner: 0
-    };
-  }
   if (gameType === 'snakes') {
     return {
       positions: { 1: 1, 2: 1 },
@@ -350,7 +362,22 @@ function createFreshGameState(gameType, starter = 1) {
       winner: 0
     };
   }
-  // Default: connect4
+  if (gameType === 'drawing') {
+    const lang = extra.lang === 'he' ? 'he' : 'en';
+    const prompt = pickRandomPictionaryPrompt(lang);
+    return {
+      lang,
+      drawer: starter,
+      guesser: starter === 1 ? 2 : 1,
+      secretWord: prompt.word,
+      emoji: prompt.emoji,
+      hint: prompt.hint,
+      strokes: [],
+      roundStarter: starter,
+      gameOver: false,
+      winner: 0
+    };
+  }
   return {
     board: emptyC4Board(),
     currentTurn: starter,
@@ -366,12 +393,11 @@ function sanitizeGameType(raw) {
     'connect4',
     'tictactoe',
     'memory',
-    'rps',
     'dots',
     'hangman',
     'checkers',
-    'battleship',
-    'snakes'
+    'snakes',
+    'drawing'
   ];
   return allowed.includes(raw) ? raw : 'connect4';
 }
@@ -396,6 +422,7 @@ function sanitizeHangmanStateForPlayer(st, playerNum) {
     return '_';
   });
   return {
+    lang: st.lang || 'en',
     maskedChars,
     wordLength: st.secretWord.length,
     emoji: st.emoji,
@@ -412,18 +439,16 @@ function sanitizeHangmanStateForPlayer(st, playerNum) {
   };
 }
 
-function sanitizeBattleshipStateForPlayer(st, playerNum) {
-  const oppNum = playerNum === 1 ? 2 : 1;
+function sanitizeDrawingStateForPlayer(st, playerNum) {
+  const canSeeWord = st.gameOver || st.drawer === playerNum;
   return {
-    size: st.size,
-    myFleet: st.fleets[playerNum],
-    oppFleet: st.gameOver ? st.fleets[oppNum] : null,
-    myShots: st.shots[playerNum],
-    oppShots: st.shots[oppNum],
-    hits: st.hits,
-    totalShipCells: st.totalShipCells,
-    lastShotText: st.lastShotText,
-    currentTurn: st.currentTurn,
+    lang: st.lang || 'en',
+    drawer: st.drawer,
+    guesser: st.guesser,
+    secretWord: canSeeWord ? st.secretWord : null,
+    emoji: st.emoji,
+    hint: st.hint,
+    strokes: st.strokes,
     roundStarter: st.roundStarter,
     gameOver: st.gameOver,
     winner: st.winner
@@ -441,36 +466,15 @@ function broadcastState(room) {
     scores: room.scores
   };
 
-  if (room.gameType === 'rps' && !room.state.gameOver) {
-    const bothPicked = Boolean(room.state.picks[1] && room.state.picks[2]);
-    const stateForP1 = {
-      ...room.state,
-      picks: {
-        1: room.state.picks[1],
-        2: bothPicked ? room.state.picks[2] : (room.state.picks[2] ? 'READY' : null)
-      }
-    };
-    const stateForP2 = {
-      ...room.state,
-      picks: {
-        1: bothPicked ? room.state.picks[1] : (room.state.picks[1] ? 'READY' : null),
-        2: room.state.picks[2]
-      }
-    };
-    sendJSON(room.p1, { ...basePayload, state: stateForP1 });
-    sendJSON(room.p2, { ...basePayload, state: stateForP2 });
-    return;
-  }
-
   if (room.gameType === 'hangman') {
     sendJSON(room.p1, { ...basePayload, state: sanitizeHangmanStateForPlayer(room.state, 1) });
     sendJSON(room.p2, { ...basePayload, state: sanitizeHangmanStateForPlayer(room.state, 2) });
     return;
   }
 
-  if (room.gameType === 'battleship') {
-    sendJSON(room.p1, { ...basePayload, state: sanitizeBattleshipStateForPlayer(room.state, 1) });
-    sendJSON(room.p2, { ...basePayload, state: sanitizeBattleshipStateForPlayer(room.state, 2) });
+  if (room.gameType === 'drawing') {
+    sendJSON(room.p1, { ...basePayload, state: sanitizeDrawingStateForPlayer(room.state, 1) });
+    sendJSON(room.p2, { ...basePayload, state: sanitizeDrawingStateForPlayer(room.state, 2) });
     return;
   }
 
@@ -542,14 +546,13 @@ wss.on('connection', (ws) => {
           connect4: { 1: 0, 2: 0 },
           tictactoe: { 1: 0, 2: 0 },
           memory: { 1: 0, 2: 0 },
-          rps: { 1: 0, 2: 0 },
           dots: { 1: 0, 2: 0 },
           hangman: { 1: 0, 2: 0 },
           checkers: { 1: 0, 2: 0 },
-          battleship: { 1: 0, 2: 0 },
-          snakes: { 1: 0, 2: 0 }
+          snakes: { 1: 0, 2: 0 },
+          drawing: { 1: 0, 2: 0 }
         },
-        state: createFreshGameState(gameType, 1),
+        state: createFreshGameState(gameType, 1, { lang: msg.lang }),
         memoryTimer: null
       };
       rooms.set(code, room);
@@ -586,7 +589,7 @@ wss.on('connection', (ws) => {
       clearMemoryTimer(room);
       const nextGame = sanitizeGameType(msg.gameType);
       room.gameType = nextGame;
-      room.state = createFreshGameState(nextGame, 1);
+      room.state = createFreshGameState(nextGame, 1, { lang: msg.lang || 'en' });
       broadcastState(room);
       return;
     }
@@ -595,7 +598,8 @@ wss.on('connection', (ws) => {
       clearMemoryTimer(room);
       const prevStarter = room.state.roundStarter || 1;
       const nextStarter = prevStarter === 1 ? 2 : 1;
-      room.state = createFreshGameState(room.gameType, nextStarter);
+      const keepLang = room.state.lang || 'en';
+      room.state = createFreshGameState(room.gameType, nextStarter, { lang: keepLang });
       broadcastState(room);
       return;
     }
@@ -722,61 +726,7 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 4. ROCK PAPER SCISSORS
-      if (room.gameType === 'rps') {
-        if (st.gameOver) return;
-        const choice = String(msg.choice || '');
-        if (!RPS_CHOICES.includes(choice)) return;
-        if (st.picks[p]) return;
-
-        st.picks[p] = choice;
-
-        if (st.picks[1] && st.picks[2]) {
-          const c1 = st.picks[1];
-          const c2 = st.picks[2];
-          let throwWinner = 0;
-          if (c1 !== c2) {
-            if (
-              (c1 === 'rock' && c2 === 'scissors') ||
-              (c1 === 'scissors' && c2 === 'paper') ||
-              (c1 === 'paper' && c2 === 'rock')
-            ) {
-              throwWinner = 1;
-            } else {
-              throwWinner = 2;
-            }
-          }
-
-          if (throwWinner === 1) st.roundPoints[1]++;
-          if (throwWinner === 2) st.roundPoints[2]++;
-
-          st.lastResult = {
-            p1Choice: c1,
-            p2Choice: c2,
-            throwWinner
-          };
-
-          if (st.roundPoints[1] >= 3 || st.roundPoints[2] >= 3) {
-            st.gameOver = true;
-            st.winner = st.roundPoints[1] >= 3 ? 1 : 2;
-            room.scores.rps[st.winner]++;
-            broadcastState(room);
-          } else {
-            broadcastState(room);
-            setTimeout(() => {
-              if (!rooms.has(room.code) || room.gameType !== 'rps' || st.gameOver) return;
-              st.picks = { 1: null, 2: null };
-              st.roundNum++;
-              broadcastState(room);
-            }, 1800);
-          }
-        } else {
-          broadcastState(room);
-        }
-        return;
-      }
-
-      // 5. DOTS AND BOXES
+      // 4. DOTS AND BOXES
       if (room.gameType === 'dots') {
         if (st.gameOver || p !== st.currentTurn) return;
         const orientation = msg.orientation;
@@ -833,19 +783,42 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 6. HANGMAN / EMOJI WORD GUESS
+      // 5. HANGMAN / EMOJI WORD GUESS (ENGLISH & HEBREW)
       if (room.gameType === 'hangman') {
+        if (msg.action === 'SWITCH_LANG') {
+          const nextLang = msg.lang === 'he' ? 'he' : 'en';
+          const item = pickRandomHangmanWord(nextLang);
+          st.lang = nextLang;
+          st.secretWord = item.word;
+          st.emoji = item.emoji;
+          st.hint = item.hint;
+          st.guessed = [];
+          st.wrongCount = 0;
+          st.phase = 'playing';
+          st.gameOver = false;
+          st.winner = 0;
+          broadcastState(room);
+          return;
+        }
+
         if (msg.action === 'SET_CUSTOM' && !st.gameOver) {
-          const cleanWord = String(msg.word || '')
-            .toUpperCase()
-            .replace(/[^A-Z]/g, '')
-            .slice(0, 12);
+          const targetLang = msg.lang === 'he' ? 'he' : (st.lang || 'en');
+          let cleanWord = '';
+          if (targetLang === 'he') {
+            cleanWord = normalizeHebrewWord(msg.word);
+          } else {
+            cleanWord = String(msg.word || '')
+              .toUpperCase()
+              .replace(/[^A-Z]/g, '')
+              .slice(0, 12);
+          }
           if (cleanWord.length < 2) return;
           const cleanEmoji = String(msg.emoji || '❓').slice(0, 6);
-          const cleanHint = String(msg.hint || 'Custom secret word!').trim().slice(0, 60);
+          const cleanHint = String(msg.hint || (targetLang === 'he' ? 'מילה סודית!' : 'Custom secret word!')).trim().slice(0, 60);
+          st.lang = targetLang;
           st.secretWord = cleanWord;
           st.emoji = cleanEmoji;
-          st.hint = cleanHint || 'Custom secret word!';
+          st.hint = cleanHint;
           st.guessed = [];
           st.wrongCount = 0;
           st.phase = 'playing';
@@ -858,7 +831,8 @@ wss.on('connection', (ws) => {
         }
 
         if (msg.action === 'NEW_RANDOM') {
-          const item = pickRandomHangmanWord();
+          const curLang = st.lang || 'en';
+          const item = pickRandomHangmanWord(curLang);
           const nextGuesser = st.guesser === 1 ? 2 : 1;
           st.secretWord = item.word;
           st.emoji = item.emoji;
@@ -878,8 +852,15 @@ wss.on('connection', (ws) => {
         if (msg.action === 'GUESS') {
           if (st.gameOver || st.phase !== 'playing') return;
           if (p !== st.guesser) return;
-          const letter = String(msg.letter || '').toUpperCase();
-          if (!/^[A-Z]$/.test(letter)) return;
+          const curLang = st.lang || 'en';
+          let letter = String(msg.letter || '');
+          if (curLang === 'he') {
+            letter = normalizeHebrewChar(letter);
+            if (!/^[א-ת]$/.test(letter)) return;
+          } else {
+            letter = letter.toUpperCase();
+            if (!/^[A-Z]$/.test(letter)) return;
+          }
           if (st.guessed.includes(letter)) return;
 
           st.guessed.push(letter);
@@ -902,7 +883,7 @@ wss.on('connection', (ws) => {
         }
       }
 
-      // 7. CHECKERS (DRAUGHTS)
+      // 6. CHECKERS (DRAUGHTS)
       if (room.gameType === 'checkers') {
         if (st.gameOver || p !== st.currentTurn) return;
         const fromR = Number(msg.fromR);
@@ -935,7 +916,6 @@ wss.on('connection', (ws) => {
         st.board[toR][toC] = piece;
         st.lastMove = { fromR, fromC, toR, toC };
 
-        // Check multi-jump continuation (stops if newly crowned)
         if (wasCapture && !crowned) {
           const nextJumps = getPieceJumps(st.board, toR, toC);
           if (nextJumps.length > 0) {
@@ -959,39 +939,7 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      // 8. BATTLESHIP (MINI SEA BATTLE)
-      if (room.gameType === 'battleship') {
-        if (st.gameOver || p !== st.currentTurn) return;
-        const r = Number(msg.r);
-        const c = Number(msg.c);
-        if (!Number.isInteger(r) || !Number.isInteger(c) || r < 0 || r >= BS_SIZE || c < 0 || c >= BS_SIZE) return;
-        if (st.shots[p][r][c] !== 0) return;
-
-        const opp = p === 1 ? 2 : 1;
-        const shooterName = p === 1 ? room.p1Name : room.p2Name;
-        const coordLabel = `${String.fromCharCode(65 + c)}${r + 1}`;
-
-        if (st.fleets[opp][r][c] === 1) {
-          st.shots[p][r][c] = 2; // Hit!
-          st.hits[p]++;
-          st.lastShotText = `💥 ${shooterName} fired at ${coordLabel} — HIT!`;
-          if (st.hits[p] >= st.totalShipCells) {
-            st.gameOver = true;
-            st.winner = p;
-            room.scores.battleship[p]++;
-          } else {
-            st.currentTurn = opp;
-          }
-        } else {
-          st.shots[p][r][c] = 1; // Miss!
-          st.lastShotText = `💦 ${shooterName} fired at ${coordLabel} — Splash!`;
-          st.currentTurn = opp;
-        }
-        broadcastState(room);
-        return;
-      }
-
-      // 9. SNAKES & LADDERS
+      // 7. SNAKES & LADDERS
       if (room.gameType === 'snakes') {
         if (st.gameOver || p !== st.currentTurn) return;
         if (msg.action !== 'ROLL') return;
@@ -1030,6 +978,83 @@ wss.on('connection', (ws) => {
         broadcastState(room);
         return;
       }
+
+      // 8. DRAW & GUESS (ENGLISH & HEBREW)
+      if (room.gameType === 'drawing') {
+        if (msg.action === 'SWITCH_LANG') {
+          const nextLang = msg.lang === 'he' ? 'he' : 'en';
+          const prompt = pickRandomPictionaryPrompt(nextLang);
+          st.lang = nextLang;
+          st.secretWord = prompt.word;
+          st.emoji = prompt.emoji;
+          st.hint = prompt.hint;
+          st.strokes = [];
+          st.gameOver = false;
+          st.winner = 0;
+          broadcastState(room);
+          return;
+        }
+
+        if (msg.action === 'STROKE') {
+          if (st.gameOver || p !== st.drawer) return;
+          if (!Array.isArray(st.strokes)) st.strokes = [];
+          if (st.strokes.length > 600) st.strokes.shift();
+          st.strokes.push({
+            color: String(msg.color || '#102a43').slice(0, 12),
+            size: Math.max(2, Math.min(18, Number(msg.size) || 5)),
+            x1: Number(msg.x1),
+            y1: Number(msg.y1),
+            x2: Number(msg.x2),
+            y2: Number(msg.y2)
+          });
+          broadcastState(room);
+          return;
+        }
+
+        if (msg.action === 'CLEAR') {
+          if (p !== st.drawer) return;
+          st.strokes = [];
+          broadcastState(room);
+          return;
+        }
+
+        if (msg.action === 'GUESS_WORD') {
+          if (st.gameOver || p !== st.guesser) return;
+          const curLang = st.lang || 'en';
+          const cleanGuess = curLang === 'he'
+            ? normalizeHebrewWord(msg.guess)
+            : String(msg.guess || '').toUpperCase().replace(/[^A-Z\s]/g, '').trim();
+          const targetClean = curLang === 'he'
+            ? normalizeHebrewWord(st.secretWord)
+            : st.secretWord.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
+
+          if (!cleanGuess) return;
+          if (cleanGuess === targetClean) {
+            st.gameOver = true;
+            st.winner = st.guesser;
+            room.scores.drawing[st.guesser]++;
+          }
+          broadcastState(room);
+          return;
+        }
+
+        if (msg.action === 'NEW_PROMPT') {
+          const curLang = st.lang || 'en';
+          const nextDrawer = st.drawer === 1 ? 2 : 1;
+          const prompt = pickRandomPictionaryPrompt(curLang);
+          st.drawer = nextDrawer;
+          st.guesser = nextDrawer === 1 ? 2 : 1;
+          st.roundStarter = nextDrawer;
+          st.secretWord = prompt.word;
+          st.emoji = prompt.emoji;
+          st.hint = prompt.hint;
+          st.strokes = [];
+          st.gameOver = false;
+          st.winner = 0;
+          broadcastState(room);
+          return;
+        }
+      }
     }
   });
 
@@ -1057,5 +1082,5 @@ setInterval(() => {
 }, 25000);
 
 server.listen(PORT, () => {
-  console.log(`סבא & אני 9-in-1 Game Arcade running on http://localhost:${PORT}`);
+  console.log(`סבא & אני 8-in-1 Game Arcade (English & עברית) running on http://localhost:${PORT}`);
 });

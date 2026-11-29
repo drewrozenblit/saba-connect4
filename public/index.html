@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>סבא &amp; אני — 9-in-1 Game Arcade</title>
+  <title>סבא &amp; אני — 8-in-1 Game Arcade</title>
   <style>
     :root {
       --bg-top: #eef4fb;
@@ -49,7 +49,7 @@
 
     .container {
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -87,7 +87,7 @@
       width: 100%;
     }
 
-    /* Lobby Game Picker Grid (3 columns on desktop, 2 on small phones) */
+    /* Lobby Game Picker Grid */
     .picker-title {
       font-size: 1.05rem;
       font-weight: 800;
@@ -98,7 +98,7 @@
 
     .game-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 9px;
       margin-bottom: 14px;
     }
@@ -107,7 +107,7 @@
       background: #f8fafc;
       border: 2px solid #d9e2ec;
       border-radius: 15px;
-      padding: 10px 7px;
+      padding: 10px 8px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.12s, border-color 0.15s, background-color 0.15s;
@@ -126,7 +126,7 @@
     }
 
     .game-card-icon {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       line-height: 1.15;
       margin-bottom: 4px;
     }
@@ -246,8 +246,8 @@
 
     .btn-sm {
       width: auto;
-      padding: 9px 13px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      font-size: 0.86rem;
     }
 
     .hidden { display: none !important; }
@@ -294,7 +294,7 @@
       border-radius: 10px;
     }
 
-    /* Game Screen & 3x3 Switcher Bar */
+    /* Game Screen & Switcher Bar */
     .game-screen {
       display: flex;
       flex-direction: column;
@@ -304,7 +304,7 @@
 
     .game-switcher {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 5px;
       background: #fff;
       padding: 6px;
@@ -316,16 +316,17 @@
       border: 2px solid transparent;
       background: #f1f5f9;
       border-radius: 10px;
-      padding: 6px 4px;
-      font-size: 0.74rem;
+      padding: 6px 3px;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
+      gap: 2px;
+      text-align: center;
     }
 
     .switch-btn.active {
@@ -334,7 +335,7 @@
       color: #1e3a8a;
     }
 
-    .switch-icon { font-size: 1rem; }
+    .switch-icon { font-size: 1.02rem; }
 
     .scoreboard {
       display: grid;
@@ -530,72 +531,7 @@
       color: var(--text-muted);
     }
 
-    /* 4. Rock Paper Scissors */
-    .rps-box {
-      text-align: center;
-      padding: 8px 0;
-    }
-
-    .rps-status-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .rps-slot {
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 12px 8px;
-    }
-
-    .rps-slot-name {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .rps-slot-pick {
-      font-size: 2.6rem;
-      line-height: 1.2;
-    }
-
-    .rps-buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .rps-btn {
-      background: #f0f9ff;
-      border: 3px solid #7dd3fc;
-      border-radius: 18px;
-      padding: 14px 6px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-weight: 800;
-      color: var(--text-main);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-    }
-
-    .rps-btn:active { transform: scale(0.95); }
-    .rps-btn.chosen {
-      background: #fef08a;
-      border-color: #eab308;
-    }
-    .rps-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .rps-emoji { font-size: 2.5rem; }
-
-    /* 5. DOTS AND BOXES */
+    /* 4. DOTS AND BOXES */
     .dab-stats {
       display: flex;
       justify-content: space-between;
@@ -669,8 +605,32 @@
     .dab-box.p1 { background: rgba(225, 45, 57, 0.85); }
     .dab-box.p2 { background: rgba(222, 145, 29, 0.88); }
 
-    /* 6. HANGMAN / EMOJI WORD GUESS */
+    /* 5. HANGMAN / EMOJI WORD GUESS (ENGLISH & HEBREW) */
     .hm-container { text-align: center; }
+
+    .lang-toggle-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lang-pill-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .lang-pill-btn.active {
+      background: #dbeafe;
+      border-color: var(--blue);
+      color: #1e3a8a;
+    }
 
     .hm-top-row {
       display: flex;
@@ -686,7 +646,7 @@
 
     .hm-emoji-clue { font-size: 3.2rem; line-height: 1.1; }
     .hm-balloons { font-size: 1.45rem; letter-spacing: 2px; margin-top: 4px; }
-    .hm-hint-text { font-size: 0.92rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
+    .hm-hint-text { font-size: 0.96rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
 
     .hm-word-slots {
       display: flex;
@@ -696,13 +656,15 @@
       margin-bottom: 14px;
     }
 
+    .hm-word-slots.rtl { direction: rtl; }
+
     .hm-slot {
-      width: 34px;
-      height: 44px;
+      width: 36px;
+      height: 46px;
       border-bottom: 4px solid #1e3a8a;
       background: #f0f9ff;
       border-radius: 8px 8px 0 0;
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -719,12 +681,17 @@
       margin-bottom: 12px;
     }
 
+    .hm-keyboard.rtl {
+      direction: rtl;
+      grid-template-columns: repeat(6, 1fr);
+    }
+
     .hm-key {
       background: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
       padding: 9px 0;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
@@ -752,7 +719,7 @@
       margin-top: 10px;
     }
 
-    /* 7. CHECKERS (DRAUGHTS) */
+    /* 6. CHECKERS (DRAUGHTS) */
     .chk-board {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -808,58 +775,7 @@
       border: 2px solid #fff;
     }
 
-    /* 8. BATTLESHIP (MINI SEA BATTLE) */
-    .bs-container { text-align: center; }
-
-    .bs-status {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #1e3a8a;
-      margin-bottom: 10px;
-      min-height: 1.3em;
-    }
-
-    .bs-grids-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .bs-panel-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .bs-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 3px;
-      background: #0284c7;
-      padding: 5px;
-      border-radius: 12px;
-      border: 2px solid #0369a1;
-    }
-
-    .bs-cell {
-      aspect-ratio: 1 / 1;
-      background: #bae6fd;
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .bs-cell.own-ship { background: #475569; color: #fff; }
-    .bs-cell.hit { background: #fee2e2; }
-    .bs-cell.miss { background: #e0f2fe; }
-
-    /* 9. SNAKES & LADDERS */
+    /* 7. SNAKES & LADDERS */
     .sl-container { text-align: center; }
 
     .sl-top-bar {
@@ -934,6 +850,59 @@
       line-height: 1;
     }
 
+    /* 8. DRAW & GUESS (ENGLISH & HEBREW) */
+    .drw-container { text-align: center; }
+
+    .drw-prompt-banner {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .drw-canvas-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      border: 3px solid #334e68;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      touch-action: none;
+    }
+
+    #drawCanvas {
+      display: block;
+      width: 100%;
+      height: 260px;
+      cursor: crosshair;
+    }
+
+    .drw-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #cbd5e1;
+      cursor: pointer;
+    }
+
+    .color-swatch.active {
+      border-color: #102a43;
+      transform: scale(1.12);
+    }
+
     @keyframes pulseWin {
       from { transform: scale(0.96); }
       to { transform: scale(1.05); }
@@ -998,11 +967,9 @@
       body { padding: 10px; }
       .card { padding: 14px; }
       .title-row { font-size: 1.55rem; }
-      .game-grid { grid-template-columns: repeat(2, 1fr); }
       .c4-grid { gap: 5px; }
       .mem-card { font-size: 1.75rem; }
-      .hm-slot { width: 28px; height: 38px; font-size: 1.3rem; }
-      .bs-grids-wrap { grid-template-columns: 1fr; }
+      .hm-slot { width: 30px; height: 40px; font-size: 1.35rem; }
       .dab-board {
         grid-template-columns: 14px 1fr 14px 1fr 14px 1fr 14px 1fr 14px;
         grid-template-rows: 14px 46px 14px 46px 14px 46px 14px 46px 14px;
@@ -1018,12 +985,12 @@
       <div class="title-row">
         <span>🎮 סבא &amp; אני 🎮</span>
       </div>
-      <div class="subtitle">9-in-1 Online Game Arcade — Play Together Anywhere</div>
+      <div class="subtitle">8-in-1 Online Game Arcade — English &amp; עברית</div>
     </div>
 
     <!-- LOBBY SCREEN -->
     <div id="lobbyScreen" class="card">
-      <div class="picker-title">1. Pick Which Game to Play Today (9 Games!):</div>
+      <div class="picker-title">1. Pick Which Game to Play Today (8 Games!):</div>
       <div class="game-grid" id="lobbyGameGrid">
         <div class="game-card selected" data-game="connect4">
           <div class="game-card-icon">🔴🟡</div>
@@ -1040,11 +1007,6 @@
           <div class="game-card-name">Memory Match</div>
           <div class="game-card-desc">Find matching pairs</div>
         </div>
-        <div class="game-card" data-game="rps">
-          <div class="game-card-icon">🪨📄✂️</div>
-          <div class="game-card-name">Rock Paper Scissors</div>
-          <div class="game-card-desc">First to 3 wins</div>
-        </div>
         <div class="game-card" data-game="dots">
           <div class="game-card-icon">🟦🟨</div>
           <div class="game-card-name">Dots &amp; Boxes</div>
@@ -1052,29 +1014,29 @@
         </div>
         <div class="game-card" data-game="hangman">
           <div class="game-card-icon">🎈🔤</div>
-          <div class="game-card-name">Emoji Word Guess</div>
-          <div class="game-card-desc">Guess word before balloons pop</div>
+          <div class="game-card-name">Word Guess (EN / עב)</div>
+          <div class="game-card-desc">English &amp; Hebrew word guess</div>
         </div>
         <div class="game-card" data-game="checkers">
           <div class="game-card-icon">👑🔴</div>
           <div class="game-card-name">Checkers</div>
           <div class="game-card-desc">Jump pieces &amp; crown Kings</div>
         </div>
-        <div class="game-card" data-game="battleship">
-          <div class="game-card-icon">🚢💥</div>
-          <div class="game-card-name">Battleship</div>
-          <div class="game-card-desc">Find &amp; sink hidden ships</div>
-        </div>
         <div class="game-card" data-game="snakes">
           <div class="game-card-icon">🐍🪜</div>
           <div class="game-card-name">Snakes &amp; Ladders</div>
           <div class="game-card-desc">Roll dice &amp; race to 36</div>
         </div>
+        <div class="game-card" data-game="drawing">
+          <div class="game-card-icon">🎨✏️</div>
+          <div class="game-card-name">Draw &amp; Guess (EN / עב)</div>
+          <div class="game-card-desc">Live canvas in English &amp; עברית</div>
+        </div>
       </div>
 
       <div class="section-box">
         <h2>2. Start Online Room — סבא</h2>
-        <p>Create a room and send the link or 4-letter code. You can switch between all 9 games anytime inside the room!</p>
+        <p>Create a room and send the link or 4-letter code. You can switch between all 8 games anytime inside the room!</p>
         <div class="input-row">
           <input id="p1NameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: סבא)" />
         </div>
@@ -1120,7 +1082,7 @@
 
     <!-- GAME SCREEN -->
     <div id="gameScreen" class="game-screen hidden">
-      <!-- Switch between all 9 games live at any time -->
+      <!-- Switch between all 8 games live at any time -->
       <div class="game-switcher" id="inGameSwitcher">
         <button class="switch-btn active" data-game="connect4">
           <span class="switch-icon">🔴🟡</span><span>Connect 4</span>
@@ -1131,23 +1093,20 @@
         <button class="switch-btn" data-game="memory">
           <span class="switch-icon">🦁🚀</span><span>Memory</span>
         </button>
-        <button class="switch-btn" data-game="rps">
-          <span class="switch-icon">✂️🪨</span><span>RPS</span>
-        </button>
         <button class="switch-btn" data-game="dots">
           <span class="switch-icon">🟦🟨</span><span>Dots &amp; Boxes</span>
         </button>
         <button class="switch-btn" data-game="hangman">
-          <span class="switch-icon">🎈🔤</span><span>Word Guess</span>
+          <span class="switch-icon">🎈🔤</span><span>Word (EN/עב)</span>
         </button>
         <button class="switch-btn" data-game="checkers">
           <span class="switch-icon">👑🔴</span><span>Checkers</span>
         </button>
-        <button class="switch-btn" data-game="battleship">
-          <span class="switch-icon">🚢💥</span><span>Battleship</span>
-        </button>
         <button class="switch-btn" data-game="snakes">
           <span class="switch-icon">🐍🪜</span><span>Snakes</span>
+        </button>
+        <button class="switch-btn" data-game="drawing">
+          <span class="switch-icon">🎨✏️</span><span>Draw (EN/עב)</span>
         </button>
       </div>
 
@@ -1187,12 +1146,11 @@
       connect4: 'Connect 4',
       tictactoe: 'Tic-Tac-Toe',
       memory: 'Memory Match',
-      rps: 'Rock Paper Scissors',
       dots: 'Dots & Boxes',
-      hangman: 'Emoji Word Guess',
+      hangman: 'Emoji Word Guess (EN / עברית)',
       checkers: 'Checkers',
-      battleship: 'Battleship',
-      snakes: 'Snakes & Ladders'
+      snakes: 'Snakes & Ladders',
+      drawing: 'Draw & Guess (EN / עברית)'
     };
 
     const SL_JUMPS = {
@@ -1217,7 +1175,7 @@
       { id: 'icecream', icon: '🍦', label: 'Ice Cream' }
     ];
 
-    const HANGMAN_WORDS = [
+    const HANGMAN_WORDS_EN = [
       { word: 'ELEPHANT', emoji: '🐘', hint: 'A huge gray animal with a trunk' },
       { word: 'DINOSAUR', emoji: '🦖', hint: 'A giant reptile from long ago' },
       { word: 'ASTRONAUT', emoji: '🧑‍🚀', hint: 'Someone who flies to space' },
@@ -1238,6 +1196,75 @@
       { word: 'GIRAFFE', emoji: '🦒', hint: 'Tall animal with a super long neck' }
     ];
 
+    const HANGMAN_WORDS_HE = [
+      { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
+      { word: 'דינוזאור', emoji: '🦖', hint: 'זוחל ענק שחי פעם מזמן' },
+      { word: 'אבטיח', emoji: '🍉', hint: 'פרי קיץ גדול, ירוק מבחוץ ואדום מבפנים' },
+      { word: 'קשת', emoji: '🌈', hint: 'מופיעה בשמיים בצבעים אחרי הגשם' },
+      { word: 'פרפר', emoji: '🦋', hint: 'חרק צבעוני שפעם היה זחל' },
+      { word: 'שוקולד', emoji: '🍫', hint: 'ממתק חום ומתוק' },
+      { word: 'פינגווין', emoji: '🐧', hint: 'ציפור בשחור-לבן שאוהבת קרח' },
+      { word: 'דולפין', emoji: '🐬', hint: 'חיה חכמה בים שקופצת בגלים' },
+      { word: 'חללית', emoji: '🚀', hint: 'טסה לחלל ולירח' },
+      { word: 'גלידה', emoji: '🍦', hint: 'קינוח קר ומתוק בגביע' },
+      { word: 'רכבת', emoji: '🚂', hint: 'נוסעת על פסים עם קרונות' },
+      { word: 'אריה', emoji: '🦁', hint: 'מלך החיות עם רעמה' },
+      { word: 'תפוח', emoji: '🍎', hint: 'פרי אדום או ירוק ומתוק' },
+      { word: 'כלב', emoji: '🐶', hint: 'חברו הטוב ביותר של האדם' },
+      { word: 'חתול', emoji: '🐱', hint: 'חיה שאומרת מיאו' },
+      { word: 'שמש', emoji: '☀️', hint: 'מאירה ומחממת אותנו ביום' },
+      { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
+      { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' }
+    ];
+
+    const PICTIONARY_PROMPTS_EN = [
+      { word: 'CAT', emoji: '🐱', hint: 'Purrs and says meow' },
+      { word: 'SUN', emoji: '☀️', hint: 'Bright and warm in the sky' },
+      { word: 'HOUSE', emoji: '🏠', hint: 'A place with walls, windows, and a roof' },
+      { word: 'TREE', emoji: '🌳', hint: 'Trunk, branches, and green leaves' },
+      { word: 'CAR', emoji: '🚗', hint: 'Drives on roads with 4 wheels' },
+      { word: 'FISH', emoji: '🐟', hint: 'Swims with fins in water' },
+      { word: 'STAR', emoji: '⭐', hint: 'Shines at night with 5 points' },
+      { word: 'FLOWER', emoji: '🌸', hint: 'Petals and a stem in the garden' },
+      { word: 'BOAT', emoji: '⛵', hint: 'Floats and sails on water' },
+      { word: 'APPLE', emoji: '🍎', hint: 'A round fruit with a leaf on top' },
+      { word: 'HEART', emoji: '❤️', hint: 'Symbol of love' },
+      { word: 'ICE CREAM', emoji: '🍦', hint: 'Scoop on a cone' }
+    ];
+
+    const PICTIONARY_PROMPTS_HE = [
+      { word: 'חתול', emoji: '🐱', hint: 'מגרגר ואומר מיאו' },
+      { word: 'שמש', emoji: '☀️', hint: 'זורחת ומחממת בשמיים' },
+      { word: 'בית', emoji: '🏠', hint: 'קירות, חלונות וגג' },
+      { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
+      { word: 'מכונית', emoji: '🚗', hint: 'נוסעת על הכביש עם 4 גלגלים' },
+      { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' },
+      { word: 'כוכב', emoji: '⭐', hint: 'מנצנץ בשמי הלילה' },
+      { word: 'פרח', emoji: '🌸', hint: 'עלי כותרת וגבעול בגינה' },
+      { word: 'סירה', emoji: '⛵', hint: 'שט על המים' },
+      { word: 'תפוח', emoji: '🍎', hint: 'פרי עגול עם עלה למעלה' },
+      { word: 'לב', emoji: '❤️', hint: 'סימן של אהבה' },
+      { word: 'גלידה', emoji: '🍦', hint: 'כדור מתוק בגביע' }
+    ];
+
+    const ALPHABET_EN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const ALPHABET_HE = [
+      'א', 'ב', 'ג', 'ד', 'ה', 'ו',
+      'ז', 'ח', 'ט', 'י', 'כ', 'ל',
+      'מ', 'נ', 'ס', 'ע', 'פ', 'צ',
+      'ק', 'ר', 'ש', 'ת'
+    ];
+
+    const FINAL_TO_BASE_HE = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+    function normalizeHebrewWordLocal(raw) {
+      return String(raw || '')
+        .split('')
+        .map(ch => FINAL_TO_BASE_HE[ch] || ch)
+        .filter(ch => /^[א-ת]$/.test(ch))
+        .join('')
+        .slice(0, 12);
+    }
+
     let selectedLobbyGame = 'connect4';
     let currentGame = 'connect4';
     let mode = 'local'; // 'local' | 'online'
@@ -1251,18 +1278,19 @@
       connect4: { 1: 0, 2: 0 },
       tictactoe: { 1: 0, 2: 0 },
       memory: { 1: 0, 2: 0 },
-      rps: { 1: 0, 2: 0 },
       dots: { 1: 0, 2: 0 },
       hangman: { 1: 0, 2: 0 },
       checkers: { 1: 0, 2: 0 },
-      battleship: { 1: 0, 2: 0 },
-      snakes: { 1: 0, 2: 0 }
+      snakes: { 1: 0, 2: 0 },
+      drawing: { 1: 0, 2: 0 }
     };
 
     let state = null;
     let localMemoryTimer = null;
     let showCustomWordForm = false;
-    let selectedChecker = null; // { r, c }
+    let selectedChecker = null;
+    let drawColor = '#102a43';
+    let drawSize = 5;
 
     const lobbyScreen = document.getElementById('lobbyScreen');
     const waitingScreen = document.getElementById('waitingScreen');
@@ -1342,7 +1370,6 @@
       setTimeout(() => el.remove(), 1900);
     }
 
-    // Lobby game card selection
     document.querySelectorAll('#lobbyGameGrid .game-card').forEach(card => {
       card.addEventListener('click', () => {
         document.querySelectorAll('#lobbyGameGrid .game-card').forEach(c => c.classList.remove('selected'));
@@ -1351,7 +1378,6 @@
       });
     });
 
-    // In-game switcher tabs
     document.querySelectorAll('#inGameSwitcher .switch-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.game;
@@ -1371,32 +1397,7 @@
       });
     });
 
-    function createRandomFleetLocal() {
-      const grid = Array.from({ length: 6 }, () => Array(6).fill(0));
-      for (const size of [3, 2, 2]) {
-        let placed = false;
-        let guard = 0;
-        while (!placed && guard < 200) {
-          guard++;
-          const horiz = Math.random() < 0.5;
-          const r = Math.floor(Math.random() * (horiz ? 6 : 6 - size + 1));
-          const c = Math.floor(Math.random() * (horiz ? 6 - size + 1 : 6));
-          let clear = true;
-          for (let i = 0; i < size; i++) {
-            if (grid[r + (horiz ? 0 : i)][c + (horiz ? i : 0)] !== 0) clear = false;
-          }
-          if (clear) {
-            for (let i = 0; i < size; i++) {
-              grid[r + (horiz ? 0 : i)][c + (horiz ? i : 0)] = 1;
-            }
-            placed = true;
-          }
-        }
-      }
-      return grid;
-    }
-
-    function createLocalState(gameType, starter = 1) {
+    function createLocalState(gameType, starter = 1, extra = {}) {
       if (gameType === 'tictactoe') {
         return { board: Array(9).fill(0), currentTurn: starter, roundStarter: starter, gameOver: false, winningLine: [], winner: 0 };
       }
@@ -1412,9 +1413,6 @@
         }
         return { cards: deck, flippedIndices: [], lockBoard: false, currentTurn: starter, roundStarter: starter, matchedCounts: { 1: 0, 2: 0 }, gameOver: false, winner: 0 };
       }
-      if (gameType === 'rps') {
-        return { picks: { 1: null, 2: null }, roundNum: 1, roundPoints: { 1: 0, 2: 0 }, lastResult: null, gameOver: false, winner: 0, localStep: 1 };
-      }
       if (gameType === 'dots') {
         return {
           dots: 5,
@@ -1429,8 +1427,11 @@
         };
       }
       if (gameType === 'hangman') {
-        const item = HANGMAN_WORDS[Math.floor(Math.random() * HANGMAN_WORDS.length)];
+        const lang = extra.lang === 'he' ? 'he' : 'en';
+        const list = lang === 'he' ? HANGMAN_WORDS_HE : HANGMAN_WORDS_EN;
+        const item = list[Math.floor(Math.random() * list.length)];
         return {
+          lang,
           _secretWord: item.word,
           maskedChars: Array(item.word.length).fill('_'),
           wordLength: item.word.length,
@@ -1459,29 +1460,29 @@
         }
         return { board: b, currentTurn: starter, roundStarter: starter, forcedFrom: null, lastMove: null, gameOver: false, winner: 0 };
       }
-      if (gameType === 'battleship') {
-        return {
-          size: 6,
-          _fleets: { 1: createRandomFleetLocal(), 2: createRandomFleetLocal() },
-          shots: {
-            1: Array.from({ length: 6 }, () => Array(6).fill(0)),
-            2: Array.from({ length: 6 }, () => Array(6).fill(0))
-          },
-          hits: { 1: 0, 2: 0 },
-          totalShipCells: 7,
-          lastShotText: 'Tap enemy ocean squares to fire!',
-          currentTurn: starter,
-          roundStarter: starter,
-          gameOver: false,
-          winner: 0
-        };
-      }
       if (gameType === 'snakes') {
         return {
           positions: { 1: 1, 2: 1 },
           lastDice: null,
           lastEventText: 'Tap Roll Dice to start racing to 36!',
           currentTurn: starter,
+          roundStarter: starter,
+          gameOver: false,
+          winner: 0
+        };
+      }
+      if (gameType === 'drawing') {
+        const lang = extra.lang === 'he' ? 'he' : 'en';
+        const list = lang === 'he' ? PICTIONARY_PROMPTS_HE : PICTIONARY_PROMPTS_EN;
+        const prompt = list[Math.floor(Math.random() * list.length)];
+        return {
+          lang,
+          drawer: starter,
+          guesser: starter === 1 ? 2 : 1,
+          secretWord: prompt.word,
+          emoji: prompt.emoji,
+          hint: prompt.hint,
+          strokes: [],
           roundStarter: starter,
           gameOver: false,
           winner: 0
@@ -1510,19 +1511,21 @@
 
       if (!state) return;
 
-      const activeTurn = currentGame === 'hangman' ? state.guesser : (state.currentTurn || 1);
-      badgeP1.classList.toggle('active', !state.gameOver && currentGame !== 'rps' && activeTurn === 1);
-      badgeP2.classList.toggle('active', !state.gameOver && currentGame !== 'rps' && activeTurn === 2);
+      const activeTurn = currentGame === 'hangman'
+        ? state.guesser
+        : (currentGame === 'drawing' ? state.drawer : (state.currentTurn || 1));
+
+      badgeP1.classList.toggle('active', !state.gameOver && activeTurn === 1);
+      badgeP2.classList.toggle('active', !state.gameOver && activeTurn === 2);
 
       if (currentGame === 'connect4') renderConnect4();
       else if (currentGame === 'tictactoe') renderTicTacToe();
       else if (currentGame === 'memory') renderMemory();
-      else if (currentGame === 'rps') renderRPS();
       else if (currentGame === 'dots') renderDotsAndBoxes();
       else if (currentGame === 'hangman') renderHangman();
       else if (currentGame === 'checkers') renderCheckers();
-      else if (currentGame === 'battleship') renderBattleship();
       else if (currentGame === 'snakes') renderSnakes();
+      else if (currentGame === 'drawing') renderDrawing();
     }
 
     function updateTurnBannerStandard() {
@@ -1712,121 +1715,7 @@
       }
     }
 
-    // --- 4. ROCK PAPER SCISSORS ---
-    const RPS_ICON = { rock: '🪨', paper: '📄', scissors: '✂️', READY: '✅' };
-
-    function renderRPS() {
-      const pts = state.roundPoints || { 1: 0, 2: 0 };
-      if (state.gameOver) {
-        const wName = state.winner === 1 ? p1Name : p2Name;
-        turnBanner.textContent = `🏆 ${wName} Wins the Match (${pts[1]} - ${pts[2]})!`;
-      } else if (mode === 'local') {
-        const activeName = state.localStep === 1 ? p1Name : p2Name;
-        turnBanner.textContent = `Round ${state.roundNum} (First to 3) — ${activeName}, pick secret move!`;
-      } else {
-        const myPick = state.picks[myPlayer];
-        if (myPick && myPick !== 'READY') {
-          const other = myPlayer === 1 ? p2Name : p1Name;
-          turnBanner.textContent = `⏳ Locked in! Waiting for ${other}...`;
-        } else {
-          turnBanner.textContent = `Round ${state.roundNum} (First to 3: ${pts[1]} - ${pts[2]}) — Pick your move!`;
-        }
-      }
-
-      const p1Display = state.picks[1] ? (RPS_ICON[state.picks[1]] || '❓') : '🤔';
-      const p2Display = state.picks[2] ? (RPS_ICON[state.picks[2]] || '❓') : '🤔';
-
-      let lastBanner = '';
-      if (state.lastResult) {
-        const lr = state.lastResult;
-        const msg = lr.throwWinner === 0
-          ? 'Tie throw!'
-          : `${lr.throwWinner === 1 ? p1Name : p2Name} won that throw!`;
-        lastBanner = `<div style="margin-bottom:10px; font-weight:800; color:#1e3a8a;">Last Throw: ${RPS_ICON[lr.p1Choice]} vs ${RPS_ICON[lr.p2Choice]} — ${msg}</div>`;
-      }
-
-      const myPick = mode === 'online' ? state.picks[myPlayer] : null;
-      const disabledAttr = (state.gameOver || (mode === 'online' && myPick)) ? 'disabled' : '';
-
-      gameBoardContainer.innerHTML = `
-        <div class="rps-box">
-          ${lastBanner}
-          <div class="rps-status-row">
-            <div class="rps-slot">
-              <div class="rps-slot-name">${p1Name} (${pts[1]}/3)</div>
-              <div class="rps-slot-pick">${p1Display}</div>
-            </div>
-            <div class="rps-slot">
-              <div class="rps-slot-name">${p2Name} (${pts[2]}/3)</div>
-              <div class="rps-slot-pick">${p2Display}</div>
-            </div>
-          </div>
-          <div class="rps-buttons">
-            <button class="rps-btn ${myPick === 'rock' ? 'chosen' : ''}" data-choice="rock" ${disabledAttr}>
-              <span class="rps-emoji">🪨</span><span>Rock</span>
-            </button>
-            <button class="rps-btn ${myPick === 'paper' ? 'chosen' : ''}" data-choice="paper" ${disabledAttr}>
-              <span class="rps-emoji">📄</span><span>Paper</span>
-            </button>
-            <button class="rps-btn ${myPick === 'scissors' ? 'chosen' : ''}" data-choice="scissors" ${disabledAttr}>
-              <span class="rps-emoji">✂️</span><span>Scissors</span>
-            </button>
-          </div>
-        </div>
-      `;
-
-      gameBoardContainer.querySelectorAll('.rps-btn').forEach(btn => {
-        btn.addEventListener('click', () => handleRPSClick(btn.dataset.choice));
-      });
-    }
-
-    function handleRPSClick(choice) {
-      if (state.gameOver) return;
-      if (mode === 'online') {
-        if (state.picks[myPlayer]) return;
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', choice }));
-        }
-        return;
-      }
-
-      if (state.localStep === 1) {
-        state.picks[1] = 'READY';
-        state._secretP1 = choice;
-        state.localStep = 2;
-        renderAll();
-      } else {
-        const c1 = state._secretP1;
-        const c2 = choice;
-        let w = 0;
-        if (c1 !== c2) {
-          w = ((c1 === 'rock' && c2 === 'scissors') || (c1 === 'scissors' && c2 === 'paper') || (c1 === 'paper' && c2 === 'rock')) ? 1 : 2;
-        }
-        if (w === 1) state.roundPoints[1]++;
-        if (w === 2) state.roundPoints[2]++;
-        state.lastResult = { p1Choice: c1, p2Choice: c2, throwWinner: w };
-        state.picks = { 1: c1, 2: c2 };
-
-        if (state.roundPoints[1] >= 3 || state.roundPoints[2] >= 3) {
-          state.gameOver = true;
-          state.winner = state.roundPoints[1] >= 3 ? 1 : 2;
-          scores.rps[state.winner]++;
-          launchCelebration();
-          renderAll();
-        } else {
-          renderAll();
-          setTimeout(() => {
-            if (currentGame !== 'rps' || state.gameOver) return;
-            state.picks = { 1: null, 2: null };
-            state.localStep = 1;
-            state.roundNum++;
-            renderAll();
-          }, 1600);
-        }
-      }
-    }
-
-    // --- 5. DOTS AND BOXES ---
+    // --- 4. DOTS AND BOXES ---
     function renderDotsAndBoxes() {
       updateTurnBannerStandard();
       const dots = state.dots || 5;
@@ -1932,23 +1821,39 @@
       renderAll();
     }
 
-    // --- 6. HANGMAN / EMOJI WORD GUESS ---
-    const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-
+    // --- 5. HANGMAN / EMOJI WORD GUESS (ENGLISH & HEBREW) ---
     function renderHangman() {
+      const lang = state.lang === 'he' ? 'he' : 'en';
+      const isHeb = lang === 'he';
       const guesserName = state.guesser === 1 ? p1Name : p2Name;
       const setterName = state.setter === 1 ? p1Name : p2Name;
       const balloonsLeft = Math.max(0, state.maxWrong - state.wrongCount);
       const balloonIcons = '🎈'.repeat(balloonsLeft) + '💥'.repeat(state.wrongCount);
 
       if (state.gameOver) {
-        if (state.winner === state.guesser) turnBanner.textContent = `🎉 ${guesserName} Guessed the Word!`;
-        else turnBanner.textContent = `💥 Out of balloons! ${setterName} gets the point!`;
+        if (state.winner === state.guesser) {
+          turnBanner.textContent = isHeb
+            ? `🎉 ${guesserName} ניחש/ה את המילה!`
+            : `🎉 ${guesserName} Guessed the Word!`;
+        } else {
+          turnBanner.textContent = isHeb
+            ? `💥 נגמרו הבלונים! הנקודה של ${setterName}`
+            : `💥 Out of balloons! ${setterName} gets the point!`;
+        }
       } else if (mode === 'local') {
-        turnBanner.textContent = `🔤 ${guesserName} is guessing the secret word!`;
+        turnBanner.textContent = isHeb
+          ? `🔤 התור של ${guesserName} לנחש את המילה!`
+          : `🔤 ${guesserName} is guessing the secret word!`;
       } else {
-        if (myPlayer === state.guesser) turnBanner.textContent = `🔤 Your Turn to Guess (${guesserName})!`;
-        else turnBanner.textContent = `👀 Watch ${guesserName} guess the word!`;
+        if (myPlayer === state.guesser) {
+          turnBanner.textContent = isHeb
+            ? `🔤 התור שלך לנחש (${guesserName})!`
+            : `🔤 Your Turn to Guess (${guesserName})!`;
+        } else {
+          turnBanner.textContent = isHeb
+            ? `👀 ${guesserName} מנחש/ת עכשיו...`
+            : `👀 Watch ${guesserName} guess the word!`;
+        }
       }
 
       const slotsHtml = (state.maskedChars || []).map((ch) => {
@@ -1957,7 +1862,8 @@
       }).join('');
 
       const canGuess = !state.gameOver && (mode === 'local' || myPlayer === state.guesser);
-      const keysHtml = ALPHABET.map((letter) => {
+      const alphabet = isHeb ? ALPHABET_HE : ALPHABET_EN;
+      const keysHtml = alphabet.map((letter) => {
         const used = state.guessed.includes(letter);
         let cls = 'hm-key';
         if (used) cls += state.maskedChars.includes(letter) ? ' good' : ' bad';
@@ -1966,44 +1872,68 @@
       }).join('');
 
       const customFormHtml = showCustomWordForm ? `
-        <div class="hm-custom-box">
-          <div style="font-weight:800; margin-bottom:6px; font-size:0.92rem;">✍️ Write Your Own Secret Word for ${myPlayer === 1 ? p2Name : p1Name}:</div>
-          <div class="input-row">
-            <input id="customWordInput" type="text" maxlength="12" placeholder="SECRET WORD (e.g. TIGER)" style="text-transform:uppercase;" />
-            <input id="customEmojiInput" type="text" maxlength="4" placeholder="Emoji (🐯)" style="max-width:110px;" />
+        <div class="hm-custom-box" dir="${isHeb ? 'rtl' : 'ltr'}">
+          <div style="font-weight:800; margin-bottom:6px; font-size:0.92rem;">
+            ${isHeb
+              ? `✍️ כתבו מילה סודית בעברית עבור ${myPlayer === 1 ? p2Name : p1Name}:`
+              : `✍️ Write Your Own Secret Word for ${myPlayer === 1 ? p2Name : p1Name}:`}
           </div>
           <div class="input-row">
-            <input id="customHintInput" type="text" maxlength="50" placeholder="Clue (e.g. Big striped cat)" />
+            <input id="customWordInput" type="text" dir="${isHeb ? 'rtl' : 'ltr'}" maxlength="12"
+              placeholder="${isHeb ? 'מילה סודית (למשל: אריה)' : 'SECRET WORD (e.g. TIGER)'}"
+              style="${isHeb ? '' : 'text-transform:uppercase;'}" />
+            <input id="customEmojiInput" type="text" maxlength="4"
+              placeholder="${isHeb ? 'אימוג׳י (🦁)' : 'Emoji (🐯)'}" style="max-width:115px;" />
+          </div>
+          <div class="input-row">
+            <input id="customHintInput" type="text" dir="${isHeb ? 'rtl' : 'ltr'}" maxlength="50"
+              placeholder="${isHeb ? 'רמז (למשל: מלך החיות)' : 'Clue (e.g. Big striped cat)'}" />
           </div>
           <div class="hm-actions-row">
-            <button id="submitCustomWordBtn" class="btn btn-teal btn-sm">✅ Send Secret Word</button>
-            <button id="cancelCustomWordBtn" class="btn btn-gray btn-sm">Cancel</button>
+            <button id="submitCustomWordBtn" class="btn btn-teal btn-sm">
+              ${isHeb ? '✅ שלח מילה סודית' : '✅ Send Secret Word'}
+            </button>
+            <button id="cancelCustomWordBtn" class="btn btn-gray btn-sm">
+              ${isHeb ? 'ביטול' : 'Cancel'}
+            </button>
           </div>
         </div>
       ` : '';
 
       gameBoardContainer.innerHTML = `
         <div class="hm-container">
+          <div class="lang-toggle-bar">
+            <button class="lang-pill-btn ${!isHeb ? 'active' : ''}" id="hmLangEnBtn">🇺🇸 English</button>
+            <button class="lang-pill-btn ${isHeb ? 'active' : ''}" id="hmLangHeBtn">🇮🇱 עברית (Hebrew)</button>
+          </div>
+
           <div class="hm-top-row">
             <div>
-              <div style="font-size:0.75rem; font-weight:800; color:#486581;">EMOJI CLUE</div>
+              <div style="font-size:0.75rem; font-weight:800; color:#486581;">${isHeb ? 'רמז אימוג׳י' : 'EMOJI CLUE'}</div>
               <div class="hm-emoji-clue">${state.emoji || '❓'}</div>
             </div>
             <div>
-              <div style="font-size:0.75rem; font-weight:800; color:#486581;">BALLOONS LEFT (${balloonsLeft}/${state.maxWrong})</div>
+              <div style="font-size:0.75rem; font-weight:800; color:#486581;">${isHeb ? 'בלונים שנשארו' : 'BALLOONS LEFT'} (${balloonsLeft}/${state.maxWrong})</div>
               <div class="hm-balloons">${balloonIcons}</div>
             </div>
           </div>
-          <div class="hm-hint-text">💡 Clue: ${state.hint}</div>
-          <div class="hm-word-slots">${slotsHtml}</div>
-          <div class="hm-keyboard">${keysHtml}</div>
+          <div class="hm-hint-text" dir="${isHeb ? 'rtl' : 'ltr'}">💡 ${isHeb ? 'רמז:' : 'Clue:'} ${state.hint}</div>
+          <div class="hm-word-slots ${isHeb ? 'rtl' : ''}">${slotsHtml}</div>
+          <div class="hm-keyboard ${isHeb ? 'rtl' : ''}">${keysHtml}</div>
           <div class="hm-actions-row">
-            <button id="toggleCustomWordBtn" class="btn btn-gray btn-sm">✍️ Write My Own Word</button>
-            <button id="nextRandomWordBtn" class="btn btn-blue btn-sm">🎲 Random Word</button>
+            <button id="toggleCustomWordBtn" class="btn btn-gray btn-sm">
+              ${isHeb ? '✍️ כתוב מילה משלי' : '✍️ Write My Own Word'}
+            </button>
+            <button id="nextRandomWordBtn" class="btn btn-blue btn-sm">
+              ${isHeb ? '🎲 מילה חדשה' : '🎲 Random Word'}
+            </button>
           </div>
           ${customFormHtml}
         </div>
       `;
+
+      document.getElementById('hmLangEnBtn').addEventListener('click', () => switchHangmanLang('en'));
+      document.getElementById('hmLangHeBtn').addEventListener('click', () => switchHangmanLang('he'));
 
       gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
         btn.addEventListener('click', () => handleHangmanGuess(btn.dataset.letter));
@@ -2022,7 +1952,7 @@
           }
         } else {
           const nextStarter = (state.roundStarter === 1) ? 2 : 1;
-          state = createLocalState('hangman', nextStarter);
+          state = createLocalState('hangman', nextStarter, { lang });
           renderAll();
         }
       });
@@ -2033,22 +1963,30 @@
           renderHangman();
         });
         document.getElementById('submitCustomWordBtn').addEventListener('click', () => {
-          const rawWord = document.getElementById('customWordInput').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 12);
-          if (rawWord.length < 2) { showToast('Please enter a word with at least 2 English letters.'); return; }
+          const inputVal = document.getElementById('customWordInput').value;
+          const cleanWord = isHeb
+            ? normalizeHebrewWordLocal(inputVal)
+            : inputVal.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 12);
+
+          if (cleanWord.length < 2) {
+            showToast(isHeb ? 'נא לכתוב מילה בעברית עם לפחות 2 אותיות.' : 'Please enter a word with at least 2 English letters.');
+            return;
+          }
           const emoji = document.getElementById('customEmojiInput').value.trim() || '🎁';
-          const hint = document.getElementById('customHintInput').value.trim() || 'Secret word!';
+          const hint = document.getElementById('customHintInput').value.trim() || (isHeb ? 'מילה סודית!' : 'Secret word!');
           showCustomWordForm = false;
 
           if (mode === 'online') {
             if (socket && socket.readyState === WebSocket.OPEN) {
-              socket.send(JSON.stringify({ type: 'MOVE', action: 'SET_CUSTOM', word: rawWord, emoji, hint }));
+              socket.send(JSON.stringify({ type: 'MOVE', action: 'SET_CUSTOM', lang, word: cleanWord, emoji, hint }));
             }
           } else {
             const nextGuesser = state.guesser === 1 ? 2 : 1;
             state = {
-              _secretWord: rawWord,
-              maskedChars: Array(rawWord.length).fill('_'),
-              wordLength: rawWord.length,
+              lang,
+              _secretWord: cleanWord,
+              maskedChars: Array(cleanWord.length).fill('_'),
+              wordLength: cleanWord.length,
               emoji,
               hint,
               guessed: [],
@@ -2064,6 +2002,19 @@
             renderAll();
           }
         });
+      }
+    }
+
+    function switchHangmanLang(targetLang) {
+      if ((state.lang || 'en') === targetLang) return;
+      showCustomWordForm = false;
+      if (mode === 'online') {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', action: 'SWITCH_LANG', lang: targetLang }));
+        }
+      } else {
+        state = createLocalState('hangman', state.guesser || 1, { lang: targetLang });
+        renderAll();
       }
     }
 
@@ -2100,7 +2051,7 @@
       renderAll();
     }
 
-    // --- 7. CHECKERS (DRAUGHTS) ---
+    // --- 6. CHECKERS (DRAUGHTS) ---
     function ownerOfCheckerLocal(piece) {
       if (piece === 1 || piece === 3) return 1;
       if (piece === 2 || piece === 4) return 2;
@@ -2264,99 +2215,7 @@
       }
     }
 
-    // --- 8. BATTLESHIP (MINI SEA BATTLE) ---
-    function renderBattleship() {
-      updateTurnBannerStandard();
-      const viewer = mode === 'online' ? myPlayer : state.currentTurn;
-      const myFleet = mode === 'online' ? state.myFleet : state._fleets[viewer];
-      const targetShots = mode === 'online' ? state.myShots : state.shots[viewer];
-      const incomingShots = mode === 'online' ? state.oppShots : state.shots[viewer === 1 ? 2 : 1];
-
-      gameBoardContainer.innerHTML = `
-        <div class="bs-container">
-          <div class="bs-status">${state.lastShotText || 'Tap Enemy Waters to fire!'}</div>
-          <div class="bs-grids-wrap">
-            <div>
-              <div class="bs-panel-title">🎯 ENEMY WATERS (Tap to Fire!)</div>
-              <div class="bs-grid" id="bsTargetGrid"></div>
-            </div>
-            <div>
-              <div class="bs-panel-title">🚢 YOUR FLEET (${state.hits[viewer]}/${state.totalShipCells} hits)</div>
-              <div class="bs-grid" id="bsOwnGrid"></div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const targetGrid = document.getElementById('bsTargetGrid');
-      const ownGrid = document.getElementById('bsOwnGrid');
-
-      for (let r = 0; r < 6; r++) {
-        for (let c = 0; c < 6; c++) {
-          // Enemy Grid
-          const tCell = document.createElement('div');
-          tCell.className = 'bs-cell';
-          const shotVal = targetShots[r][c];
-          if (shotVal === 2) { tCell.classList.add('hit'); tCell.textContent = '💥'; }
-          else if (shotVal === 1) { tCell.classList.add('miss'); tCell.textContent = '💦'; }
-          else if (state.gameOver && mode === 'online' && state.oppFleet && state.oppFleet[r][c] === 1) {
-            tCell.textContent = '🚢';
-          }
-          tCell.addEventListener('click', () => handleBattleshipFire(r, c));
-          targetGrid.appendChild(tCell);
-
-          // Own Fleet Grid
-          const oCell = document.createElement('div');
-          oCell.className = 'bs-cell';
-          const hasShip = myFleet && myFleet[r][c] === 1;
-          const oppShot = incomingShots[r][c];
-          if (hasShip) oCell.classList.add('own-ship');
-          if (oppShot === 2) { oCell.classList.add('hit'); oCell.textContent = '💥'; }
-          else if (oppShot === 1) { oCell.classList.add('miss'); oCell.textContent = '💦'; }
-          else if (hasShip) { oCell.textContent = '🚢'; }
-          ownGrid.appendChild(oCell);
-        }
-      }
-    }
-
-    function handleBattleshipFire(r, c) {
-      if (state.gameOver) return;
-      if (mode === 'online') {
-        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
-        if (state.myShots[r][c] !== 0) return;
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', r, c }));
-        }
-        return;
-      }
-
-      const p = state.currentTurn;
-      const opp = p === 1 ? 2 : 1;
-      if (state.shots[p][r][c] !== 0) return;
-      const shooterName = p === 1 ? p1Name : p2Name;
-      const coordLabel = `${String.fromCharCode(65 + c)}${r + 1}`;
-
-      if (state._fleets[opp][r][c] === 1) {
-        state.shots[p][r][c] = 2;
-        state.hits[p]++;
-        state.lastShotText = `💥 ${shooterName} fired at ${coordLabel} — HIT!`;
-        if (state.hits[p] >= state.totalShipCells) {
-          state.gameOver = true;
-          state.winner = p;
-          scores.battleship[p]++;
-          launchCelebration();
-        } else {
-          state.currentTurn = opp;
-        }
-      } else {
-        state.shots[p][r][c] = 1;
-        state.lastShotText = `💦 ${shooterName} fired at ${coordLabel} — Splash!`;
-        state.currentTurn = opp;
-      }
-      renderAll();
-    }
-
-    // --- 9. SNAKES & LADDERS ---
+    // --- 7. SNAKES & LADDERS ---
     const DICE_FACES = ['🎲', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 
     function renderSnakes() {
@@ -2376,9 +2235,8 @@
       `;
 
       const boardEl = document.getElementById('slBoard');
-      // Boustrophedon (zig-zag) numbering from row 5 (bottom: 1..6) up to row 0 (top: 36..31)
       for (let visualRow = 0; visualRow < 6; visualRow++) {
-        const boardRow = 5 - visualRow; // 5 at bottom, 0 at top
+        const boardRow = 5 - visualRow;
         for (let col = 0; col < 6; col++) {
           const actualCol = boardRow % 2 === 0 ? col : (5 - col);
           const num = boardRow * 6 + actualCol + 1;
@@ -2456,6 +2314,231 @@
         state.currentTurn = p === 1 ? 2 : 1;
       }
       renderAll();
+    }
+
+    // --- 8. DRAW & GUESS (ENGLISH & HEBREW) ---
+    function renderDrawing() {
+      const lang = state.lang === 'he' ? 'he' : 'en';
+      const isHeb = lang === 'he';
+      const drawerName = state.drawer === 1 ? p1Name : p2Name;
+      const guesserName = state.guesser === 1 ? p1Name : p2Name;
+      const isDrawer = mode === 'local' || myPlayer === state.drawer;
+
+      if (state.gameOver) {
+        turnBanner.textContent = isHeb
+          ? `🎉 ${guesserName} ניחש/ה את הציור (${state.secretWord})!`
+          : `🎉 ${guesserName} Guessed "${state.secretWord}"!`;
+      } else if (mode === 'local') {
+        turnBanner.textContent = isHeb
+          ? `🎨 ${drawerName} מצייר/ת — ${guesserName} מנחש/ת!`
+          : `🎨 ${drawerName} is drawing — ${guesserName} guesses!`;
+      } else {
+        if (myPlayer === state.drawer) {
+          turnBanner.textContent = isHeb
+            ? `🎨 תורך לצייר: "${state.secretWord}" ${state.emoji}`
+            : `🎨 Your Turn to Draw: "${state.secretWord}" ${state.emoji}`;
+        } else {
+          turnBanner.textContent = isHeb
+            ? `👀 ${drawerName} מצייר/ת — נחש/י מה זה!`
+            : `👀 ${drawerName} is drawing — guess what it is!`;
+        }
+      }
+
+      const promptBoxHtml = isDrawer
+        ? `<div class="drw-prompt-banner" dir="${isHeb ? 'rtl' : 'ltr'}">
+             ${isHeb
+               ? `✏️ לצייר: <strong>${state.secretWord}</strong> ${state.emoji} (רמז: ${state.hint})`
+               : `✏️ Draw: <strong>${state.secretWord}</strong> ${state.emoji} (Clue: ${state.hint})`}
+           </div>`
+        : `<div class="drw-prompt-banner" dir="${isHeb ? 'rtl' : 'ltr'}">
+             ${isHeb
+               ? `💡 רמז אימוג׳י: ${state.emoji} — ${state.hint}`
+               : `💡 Emoji Clue: ${state.emoji} — ${state.hint}`}
+           </div>`;
+
+      const colors = ['#102a43', '#e12d39', '#1d4ed8', '#16a34a', '#de911d'];
+      const swatchesHtml = colors.map(col =>
+        `<button class="color-swatch ${drawColor === col ? 'active' : ''}" data-color="${col}" style="background:${col};"></button>`
+      ).join('');
+
+      gameBoardContainer.innerHTML = `
+        <div class="drw-container">
+          <div class="lang-toggle-bar">
+            <button class="lang-pill-btn ${!isHeb ? 'active' : ''}" id="drwLangEnBtn">🇺🇸 English</button>
+            <button class="lang-pill-btn ${isHeb ? 'active' : ''}" id="drwLangHeBtn">🇮🇱 עברית (Hebrew)</button>
+          </div>
+          ${promptBoxHtml}
+          <div class="drw-canvas-wrap">
+            <canvas id="drawCanvas" width="440" height="260"></canvas>
+          </div>
+          <div class="drw-tools">
+            ${swatchesHtml}
+            <button id="clearCanvasBtn" class="btn btn-gray btn-sm">${isHeb ? '🧹 נקה' : '🧹 Clear'}</button>
+            <button id="nextPromptBtn" class="btn btn-blue btn-sm">${isHeb ? '🎲 ציור חדש' : '🎲 Next Drawing'}</button>
+          </div>
+          <div class="input-row" dir="${isHeb ? 'rtl' : 'ltr'}">
+            <input id="guessDrawingInput" type="text" dir="${isHeb ? 'rtl' : 'ltr'}"
+              placeholder="${isHeb ? 'כתבו ניחוש בעברית ולחצו לנחש...' : 'Type your guess and tap Guess...'}"
+              ${state.gameOver ? 'disabled' : ''} />
+            <button id="submitGuessDrawingBtn" class="btn btn-teal btn-sm" ${state.gameOver ? 'disabled' : ''}>
+              ${isHeb ? '✅ נחש' : '✅ Guess'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('drawCanvas');
+      const ctx = canvas.getContext('2d');
+      redrawCanvasStrokes(ctx, canvas, state.strokes || []);
+
+      let drawing = false;
+      let lastPt = null;
+
+      function getCanvasPoint(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        return { x, y };
+      }
+
+      function emitStroke(x1, y1, x2, y2) {
+        const seg = { color: drawColor, size: drawSize, x1, y1, x2, y2 };
+        if (!Array.isArray(state.strokes)) state.strokes = [];
+        state.strokes.push(seg);
+        drawSegment(ctx, seg);
+
+        if (mode === 'online' && socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', action: 'STROKE', ...seg }));
+        }
+      }
+
+      function onPointerDown(evt) {
+        if (state.gameOver) return;
+        if (mode === 'online' && myPlayer !== state.drawer) {
+          showToast("Only the drawer can draw right now!");
+          return;
+        }
+        evt.preventDefault();
+        drawing = true;
+        lastPt = getCanvasPoint(evt);
+      }
+
+      function onPointerMove(evt) {
+        if (!drawing || !lastPt) return;
+        evt.preventDefault();
+        const pt = getCanvasPoint(evt);
+        emitStroke(lastPt.x, lastPt.y, pt.x, pt.y);
+        lastPt = pt;
+      }
+
+      function onPointerUp() {
+        drawing = false;
+        lastPt = null;
+      }
+
+      canvas.addEventListener('mousedown', onPointerDown);
+      canvas.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+      canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+      canvas.addEventListener('touchmove', onPointerMove, { passive: false });
+      window.addEventListener('touchend', onPointerUp);
+
+      gameBoardContainer.querySelectorAll('.color-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          drawColor = sw.dataset.color;
+          renderDrawing();
+        });
+      });
+
+      document.getElementById('clearCanvasBtn').addEventListener('click', () => {
+        if (mode === 'online' && myPlayer !== state.drawer) {
+          showToast("Only the drawer can clear the canvas!");
+          return;
+        }
+        state.strokes = [];
+        redrawCanvasStrokes(ctx, canvas, []);
+        if (mode === 'online' && socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', action: 'CLEAR' }));
+        }
+      });
+
+      document.getElementById('nextPromptBtn').addEventListener('click', () => {
+        if (mode === 'online') {
+          if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: 'MOVE', action: 'NEW_PROMPT' }));
+          }
+        } else {
+          const nextDrawer = state.drawer === 1 ? 2 : 1;
+          state = createLocalState('drawing', nextDrawer, { lang });
+          renderAll();
+        }
+      });
+
+      document.getElementById('drwLangEnBtn').addEventListener('click', () => switchDrawingLang('en'));
+      document.getElementById('drwLangHeBtn').addEventListener('click', () => switchDrawingLang('he'));
+
+      document.getElementById('submitGuessDrawingBtn').addEventListener('click', () => {
+        const rawGuess = document.getElementById('guessDrawingInput').value;
+        if (!rawGuess.trim()) return;
+
+        if (mode === 'online') {
+          if (myPlayer !== state.guesser) {
+            showToast("Only the guesser submits guesses!");
+            return;
+          }
+          if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: 'MOVE', action: 'GUESS_WORD', guess: rawGuess }));
+          }
+          return;
+        }
+
+        const cleanG = isHeb
+          ? normalizeHebrewWordLocal(rawGuess)
+          : rawGuess.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
+        const cleanT = isHeb
+          ? normalizeHebrewWordLocal(state.secretWord)
+          : state.secretWord.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
+
+        if (cleanG === cleanT) {
+          state.gameOver = true;
+          state.winner = state.guesser;
+          scores.drawing[state.guesser]++;
+          launchCelebration();
+          renderAll();
+        } else {
+          showToast(isHeb ? 'לא בדיוק — נסו שוב!' : 'Not quite — try again!');
+        }
+      });
+    }
+
+    function drawSegment(ctx, seg) {
+      ctx.strokeStyle = seg.color || '#102a43';
+      ctx.lineWidth = seg.size || 5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(seg.x1, seg.y1);
+      ctx.lineTo(seg.x2, seg.y2);
+      ctx.stroke();
+    }
+
+    function redrawCanvasStrokes(ctx, canvas, strokes) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      (strokes || []).forEach(seg => drawSegment(ctx, seg));
+    }
+
+    function switchDrawingLang(targetLang) {
+      if ((state.lang || 'en') === targetLang) return;
+      if (mode === 'online') {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: 'MOVE', action: 'SWITCH_LANG', lang: targetLang }));
+        }
+      } else {
+        state = createLocalState('drawing', state.drawer || 1, { lang: targetLang });
+        renderAll();
+      }
     }
 
     // --- WEBSOCKET CONNECTION ---
@@ -2537,7 +2620,7 @@
       showScreen(waitingScreen);
 
       connectWebSocket(() => {
-        socket.send(JSON.stringify({ type: 'CREATE', name: p1Name, gameType: selectedLobbyGame }));
+        socket.send(JSON.stringify({ type: 'CREATE', name: p1Name, gameType: selectedLobbyGame, lang: 'en' }));
       });
     });
 
@@ -2571,7 +2654,7 @@
       p1Name = p1NameInput.value.trim() || 'סבא';
       p2Name = kidNameInput.value.trim() || 'Grandchild';
       currentGame = selectedLobbyGame;
-      state = createLocalState(currentGame, 1);
+      state = createLocalState(currentGame, 1, { lang: 'en' });
       showScreen(gameScreen);
       renderAll();
     });
@@ -2600,7 +2683,8 @@
       } else {
         clearTimeout(localMemoryTimer);
         const nextStarter = (state && state.roundStarter === 1) ? 2 : 1;
-        state = createLocalState(currentGame, nextStarter);
+        const keepLang = (state && state.lang) ? state.lang : 'en';
+        state = createLocalState(currentGame, nextStarter, { lang: keepLang });
         renderAll();
       }
     });

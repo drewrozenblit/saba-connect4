@@ -1,7 +1,7 @@
 {
   "name": "saba-game-arcade",
-  "version": "4.0.0",
-  "description": "9-in-1 Multi-game online arcade for Grandpa and Grandchild across countries",
+  "version": "6.0.0",
+  "description": "8-in-1 Multi-game online arcade for Grandpa and Grandchild (English & Hebrew Word Guess + Draw & Guess)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
