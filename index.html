@@ -2096,7 +2096,7 @@
 
     function renderCheckers() {
       updateTurnBannerStandard();
-      gameBoardContainer.innerHTML = '<div class="chk-board" id="chkBoard"></div><p style="text-align:center;font-size:0.82rem;color:#486581;margin-top:8px;">Tap a piece, then tap a dark square to move.</p>';
+      gameBoardContainer.innerHTML = '<div class="chk-board" id="chkBoard"></div><p style="text-align:center;font-size:0.82rem;color:#486581;margin-top:8px;">Tap a piece, then tap a dark square to move or jump.</p>';
       const boardEl = document.getElementById('chkBoard');
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
@@ -2112,23 +2112,55 @@
             sq.appendChild(pEl);
           }
           sq.addEventListener('click', () => {
-            if (!isDark) return;
-            if (piece && piece.p === state.currentTurn) {
+            if (state.gameOver || !isDark) return;
+
+            if (onlineMode && state.currentTurn !== myPlayer) {
+              showToast("Wait for the other player's turn!");
+              return;
+            }
+
+            const activeMover = onlineMode ? myPlayer : state.currentTurn;
+            if (piece && piece.p === activeMover) {
               selectedChecker = { r, c };
               renderCheckers();
               return;
             }
+
             if (selectedChecker && !piece) {
-              const dr = r - selectedChecker.r;
-              const dc = Math.abs(c - selectedChecker.c);
+              const fromR = selectedChecker.r;
+              const fromC = selectedChecker.c;
+              const dr = r - fromR;
+              const dc = Math.abs(c - fromC);
+
+              if (onlineMode) {
+                selectedChecker = null;
+                sendOnlineMove({ fromR, fromC, toR: r, toC: c });
+                return;
+              }
+
               if (Math.abs(dr) === 1 && dc === 1) {
-                const moving = state.board[selectedChecker.r][selectedChecker.c];
+                const moving = state.board[fromR][fromC];
                 state.board[r][c] = moving;
-                state.board[selectedChecker.r][selectedChecker.c] = null;
+                state.board[fromR][fromC] = null;
                 if ((moving.p === 1 && r === 0) || (moving.p === 2 && r === 7)) moving.king = true;
                 selectedChecker = null;
                 state.currentTurn = state.currentTurn === 1 ? 2 : 1;
                 renderAll();
+              } else if (Math.abs(dr) === 2 && dc === 2) {
+                const midR = (fromR + r) / 2;
+                const midC = (fromC + c) / 2;
+                const jumped = state.board[midR][midC];
+                const moving = state.board[fromR][fromC];
+                if (jumped && jumped.p !== moving.p) {
+                  state.board[r][c] = moving;
+                  state.board[fromR][fromC] = null;
+                  state.board[midR][midC] = null;
+                  if ((moving.p === 1 && r === 0) || (moving.p === 2 && r === 7)) moving.king = true;
+                  scores.checkers[state.currentTurn]++;
+                  selectedChecker = null;
+                  state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+                  renderAll();
+                }
               }
             }
           });

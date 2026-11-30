@@ -1188,6 +1188,62 @@ wss.on('connection', (ws) => {
         return;
       }
 
+      if (room.gameType === 'checkers' && !st.gameOver && p === st.currentTurn) {
+        const fromR = Number(msg.fromR);
+        const fromC = Number(msg.fromC);
+        const toR = Number(msg.toR);
+        const toC = Number(msg.toC);
+        if (
+          !Number.isInteger(fromR) || !Number.isInteger(fromC) ||
+          !Number.isInteger(toR) || !Number.isInteger(toC) ||
+          fromR < 0 || fromR >= 8 || fromC < 0 || fromC >= 8 ||
+          toR < 0 || toR >= 8 || toC < 0 || toC >= 8
+        ) return;
+
+        const piece = st.board[fromR][fromC];
+        const target = st.board[toR][toC];
+        if (!piece || piece.p !== p || target !== null) return;
+
+        const dr = toR - fromR;
+        const dc = toC - fromC;
+        const absDr = Math.abs(dr);
+        const absDc = Math.abs(dc);
+
+        if (absDr === 1 && absDc === 1) {
+          if (!piece.king) {
+            if (p === 1 && dr !== -1) return;
+            if (p === 2 && dr !== 1) return;
+          }
+          st.board[toR][toC] = piece;
+          st.board[fromR][fromC] = null;
+          if ((p === 1 && toR === 0) || (p === 2 && toR === 7)) piece.king = true;
+          st.currentTurn = p === 1 ? 2 : 1;
+          broadcastState(room);
+          return;
+        }
+
+        if (absDr === 2 && absDc === 2) {
+          if (!piece.king) {
+            if (p === 1 && dr !== -2) return;
+            if (p === 2 && dr !== 2) return;
+          }
+          const midR = (fromR + toR) / 2;
+          const midC = (fromC + toC) / 2;
+          const jumped = st.board[midR][midC];
+          if (!jumped || jumped.p === p) return;
+
+          st.board[toR][toC] = piece;
+          st.board[fromR][fromC] = null;
+          st.board[midR][midC] = null;
+          if ((p === 1 && toR === 0) || (p === 2 && toR === 7)) piece.king = true;
+          room.scores.checkers[p]++;
+          st.currentTurn = p === 1 ? 2 : 1;
+          broadcastState(room);
+          return;
+        }
+        return;
+      }
+
       if (room.gameType === 'spotdiff' && !st.gameOver) {
         const idx = Number(msg.idx);
         if (st.diffIdx.includes(idx) && !st.found.includes(idx)) {
