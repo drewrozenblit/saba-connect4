@@ -583,7 +583,7 @@
             <div style="font-size:2.3rem;">${state.emoji || '🔤'}</div>
             <div style="font-size:0.9rem;font-weight:700;color:#186faf;margin:4px 0 10px;">${state.hint || ''}</div>
             <div style="margin-bottom:12px;" dir="${lang === 'he' ? 'rtl' : 'ltr'}">${slots}</div>
-            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;" id="hmKeys"></div>
+            <div dir="rtl" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;" id="hmKeys"></div>
           </div>
         `;
         document.getElementById('langEnBtn').onclick = () => sendMove({ action: 'SWITCH_LANG', lang: 'en' });
@@ -636,16 +636,22 @@
         banner.textContent = state.gameOver
           ? `🎉 ${state.winner === 1 ? p1Name : p2Name} spelled ${state.secretWord}!`
           : `⚡ Wordrace (עברית) — ${state.lastStatus || ''}`;
-        const pickedWord = (state.pickedIndices || []).map(id => {
+        const wordLen = (state.secretWord && state.secretWord.length) || (state.pickedIndices ? state.pickedIndices.length : 4);
+        const pickedLetters = (state.pickedIndices || []).map(id => {
           const t = (state.tiles || []).find(x => x.id === id);
           return t ? t.letter : '';
+        });
+        const slotCount = Math.max(wordLen, pickedLetters.length);
+        const slotsHtml = Array.from({ length: slotCount }, (_, i) => {
+          const ch = pickedLetters[i] || '';
+          return `<span style="display:inline-flex;width:36px;height:44px;border-bottom:4px solid #1e3a8a;background:#f0f9ff;border-radius:8px 8px 0 0;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;margin:0 4px;">${ch}</span>`;
         }).join('');
         boardBox.innerHTML = `
           <div style="text-align:center;">
             <div style="font-size:2.4rem;">${state.emoji || '⚡'}</div>
             <div style="font-size:0.9rem;font-weight:700;color:#186faf;margin:4px 0 8px;">${state.hint || ''}</div>
-            <div dir="rtl" style="font-size:1.6rem;font-weight:900;min-height:42px;background:#f0f9ff;border:2px solid #93c5fd;border-radius:12px;padding:6px 12px;margin-bottom:10px;">${pickedWord || '...'}</div>
-            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;" id="wrTiles"></div>
+            <div dir="rtl" style="display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${slotsHtml}</div>
+            <div dir="rtl" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;" id="wrTiles"></div>
             <div style="display:flex;justify-content:center;gap:8px;">
               <button id="wrClearBtn" class="btn btn-gray btn-sm">🧹 נקה</button>
               <button id="wrNextBtn" class="btn btn-blue btn-sm">➡️ מילה הבאה</button>
