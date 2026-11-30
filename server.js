@@ -637,6 +637,121 @@ function shuffleArray(arr) {
   return copy;
 }
 
+
+function randMathInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function generateMathProblem(room, opMode = '+-', level = 'easy') {
+  const activeOp = opMode === 'all' ? ['+-', '*', '/', '%'][randMathInt(0, 3)] : opMode;
+  let a = 0, b = 0, op = '+', answer = 0;
+
+  if (activeOp === '+-') {
+    if (Math.random() < 0.55) {
+      op = '+';
+      if (level === 'easy') {
+        if (Math.random() < 0.4) { a = 10; b = 10; }
+        else { a = randMathInt(1, 12); b = randMathInt(1, 12); }
+      } else if (level === 'medium') {
+        a = randMathInt(10, 40); b = randMathInt(10, 30);
+      } else {
+        a = randMathInt(35, 120); b = randMathInt(20, 95);
+      }
+      answer = a + b;
+    } else {
+      op = '-';
+      if (level === 'easy') {
+        a = randMathInt(5, 20); b = randMathInt(1, a);
+      } else if (level === 'medium') {
+        a = randMathInt(20, 60); b = randMathInt(5, Math.min(25, a));
+      } else {
+        a = randMathInt(50, 150); b = randMathInt(15, Math.min(75, a));
+      }
+      answer = a - b;
+    }
+  } else if (activeOp === '*') {
+    op = '×';
+    if (level === 'easy') {
+      a = randMathInt(2, 6); b = randMathInt(2, 6);
+    } else if (level === 'medium') {
+      if (Math.random() < 0.35) { a = 10; b = 20; }
+      else { a = randMathInt(3, 12); b = randMathInt(3, 12); }
+    } else {
+      if (Math.random() < 0.35) { a = 10; b = 20; }
+      else { a = randMathInt(6, 20); b = randMathInt(5, 18); }
+    }
+    answer = a * b;
+  } else if (activeOp === '/') {
+    op = '÷';
+    if (level === 'easy') {
+      b = randMathInt(2, 5); answer = randMathInt(1, 6); a = b * answer;
+    } else if (level === 'medium') {
+      b = randMathInt(3, 10); answer = randMathInt(2, 10); a = b * answer;
+    } else {
+      b = randMathInt(5, 12); answer = randMathInt(4, 15); a = b * answer;
+    }
+  } else {
+    op = '%';
+    if (level === 'easy') {
+      b = randMathInt(2, 5); a = randMathInt(b + 1, 15);
+    } else if (level === 'medium') {
+      b = randMathInt(3, 9); a = randMathInt(b + 2, 35);
+    } else {
+      b = randMathInt(4, 12); a = randMathInt(b + 5, 75);
+    }
+    answer = a % b;
+  }
+
+  let candidate = { question: `${a} ${op} ${b} = ?`, answer };
+  const blocked = new Set((room && room.recentMathQuestions ? room.recentMathQuestions : []).slice(-12));
+  if (blocked.has(candidate.question)) {
+    const altB = b + 1;
+    let altAns = answer;
+    if (op === '+') altAns = a + altB;
+    else if (op === '-') altAns = Math.max(0, a - altB);
+    else if (op === '×') altAns = a * altB;
+    else if (op === '÷') { a = b * (answer + 1); altAns = answer + 1; }
+    else if (op === '%') altAns = a % altB;
+    candidate = { question: `${a} ${op} ${altB} = ?`, answer: altAns };
+  }
+
+  if (room) {
+    room.recentMathQuestions = [...(room.recentMathQuestions || []), candidate.question].slice(-30);
+  }
+
+  const choicesSet = new Set([candidate.answer]);
+  while (choicesSet.size < 4) {
+    const delta = randMathInt(1, Math.max(4, Math.min(12, Math.floor(Math.abs(candidate.answer) * 0.4) + 2))) * (Math.random() < 0.5 ? -1 : 1);
+    choicesSet.add(Math.max(0, candidate.answer + delta));
+  }
+
+  return {
+    question: candidate.question,
+    answer: candidate.answer,
+    options: shuffleArray(Array.from(choicesSet))
+  };
+}
+
+function createMathGameState(starter = 1, room = null) {
+  const opMode = (room && room.mathOpMode) || '+-';
+  const level = (room && room.mathLevel) || 'easy';
+  const prob = generateMathProblem(room, opMode, level);
+  return {
+    opMode,
+    level,
+    question: prob.question,
+    answer: prob.answer,
+    options: prob.options,
+    streak: { 1: 0, 2: 0 },
+    targetWins: 5,
+    feedback: 'Pick the right answer!',
+    currentTurn: starter,
+    roundStarter: starter,
+    gameOver: false,
+    winner: 0
+  };
+}
+
 const rooms = new Map();
 
 function generateCode() {
@@ -897,21 +1012,8 @@ function createFreshGameState(gameType, starter = 1, extra = {}) {
       winner: 0
     };
   }
-  if (gameType === 'drawing') {
-    const lang = extra.lang === 'he' ? 'he' : 'en';
-    const prompt = pickRandomPictionaryPrompt(lang);
-    return {
-      lang,
-      drawer: starter,
-      guesser: starter === 1 ? 2 : 1,
-      secretWord: prompt.word,
-      emoji: prompt.emoji,
-      hint: prompt.hint,
-      strokes: [],
-      roundStarter: starter,
-      gameOver: false,
-      winner: 0
-    };
+  if (gameType === 'math') {
+    return createMathGameState(starter, extra.room || null);
   }
   if (gameType === 'spotdiff') {
     return createSpotDiffState(starter, extra.roundIndex || 0);
@@ -937,7 +1039,7 @@ function sanitizeGameType(raw) {
     'dots',
     'hangman',
     'checkers',
-    'drawing',
+    'math',
     'spotdiff',
     'wordrace'
   ];
@@ -1015,9 +1117,10 @@ function broadcastState(room) {
     return;
   }
 
-  if (room.gameType === 'drawing') {
-    sendJSON(room.p1, { ...basePayload, state: sanitizeDrawingStateForPlayer(room.state, 1) });
-    sendJSON(room.p2, { ...basePayload, state: sanitizeDrawingStateForPlayer(room.state, 2) });
+  if (room.gameType === 'math' && room.state) {
+    const { answer, ...publicMath } = room.state;
+    sendJSON(room.p1, { ...basePayload, state: publicMath });
+    sendJSON(room.p2, { ...basePayload, state: publicMath });
     return;
   }
 
@@ -1085,6 +1188,9 @@ wss.on('connection', (ws) => {
         p1Name: (msg.name || '').trim().slice(0, 16) || 'סבא',
         p2Name: 'Grandchild',
         gameType,
+        mathOpMode: '+-',
+        mathLevel: 'easy',
+        recentMathQuestions: [],
         scores: {
           connect4: { 1: 0, 2: 0 },
           tictactoe: { 1: 0, 2: 0 },
@@ -1092,13 +1198,14 @@ wss.on('connection', (ws) => {
           dots: { 1: 0, 2: 0 },
           hangman: { 1: 0, 2: 0 },
           checkers: { 1: 0, 2: 0 },
-          drawing: { 1: 0, 2: 0 },
+          math: { 1: 0, 2: 0 },
           spotdiff: { 1: 0, 2: 0 },
           wordrace: { 1: 0, 2: 0 }
         },
-        state: createFreshGameState(gameType, 1, { lang: msg.lang }),
+        state: null,
         memoryTimer: null
       };
+      room.state = createFreshGameState(gameType, 1, { lang: msg.lang, room });
       rooms.set(code, room);
       ws.roomCode = code;
       ws.playerNum = 1;
@@ -1133,7 +1240,7 @@ wss.on('connection', (ws) => {
       clearMemoryTimer(room);
       const nextGame = sanitizeGameType(msg.gameType);
       room.gameType = nextGame;
-      room.state = createFreshGameState(nextGame, 1, { lang: msg.lang || 'en' });
+      room.state = createFreshGameState(nextGame, 1, { lang: msg.lang || 'en', room });
       broadcastState(room);
       return;
     }
@@ -1144,7 +1251,7 @@ wss.on('connection', (ws) => {
       const nextStarter = prevStarter === 1 ? 2 : 1;
       const keepLang = room.state.lang || 'en';
       const nextRoundIdx = room.gameType === 'spotdiff' ? ((room.state.roundIndex || 0) + 1) : 0;
-      room.state = createFreshGameState(room.gameType, nextStarter, { lang: keepLang, roundIndex: nextRoundIdx });
+      room.state = createFreshGameState(room.gameType, nextStarter, { lang: keepLang, roundIndex: nextRoundIdx, room });
       broadcastState(room);
       return;
     }
@@ -1473,80 +1580,44 @@ wss.on('connection', (ws) => {
         return;
       }
 
-      if (room.gameType === 'drawing') {
-        if (msg.action === 'SWITCH_LANG') {
-          const nextLang = msg.lang === 'he' ? 'he' : 'en';
-          const prompt = pickRandomPictionaryPrompt(nextLang);
-          st.lang = nextLang;
-          st.secretWord = prompt.word;
-          st.emoji = prompt.emoji;
-          st.hint = prompt.hint;
-          st.strokes = [];
-          st.gameOver = false;
-          st.winner = 0;
+      if (room.gameType === 'math') {
+        if (!st) return;
+        if (msg.action === 'SET_OP' && ['+-', '*', '/', '%', 'all'].includes(msg.opMode)) {
+          room.mathOpMode = msg.opMode;
+          room.state = createMathGameState(st.currentTurn || 1, room);
           broadcastState(room);
           return;
         }
-
-        if (msg.action === 'STROKE') {
-          if (st.gameOver || p !== st.drawer) return;
-          if (!Array.isArray(st.strokes)) st.strokes = [];
-          if (st.strokes.length > 600) st.strokes.shift();
-          st.strokes.push({
-            color: String(msg.color || '#102a43').slice(0, 12),
-            size: Math.max(2, Math.min(18, Number(msg.size) || 5)),
-            x1: Number(msg.x1),
-            y1: Number(msg.y1),
-            x2: Number(msg.x2),
-            y2: Number(msg.y2)
-          });
+        if (msg.action === 'SET_LEVEL' && ['easy', 'medium', 'hard'].includes(msg.level)) {
+          room.mathLevel = msg.level;
+          room.state = createMathGameState(st.currentTurn || 1, room);
           broadcastState(room);
           return;
         }
-
-        if (msg.action === 'CLEAR') {
-          if (p !== st.drawer) return;
-          st.strokes = [];
-          broadcastState(room);
-          return;
-        }
-
-        if (msg.action === 'GUESS_WORD') {
-          if (st.gameOver || p !== st.guesser) return;
-          const curLang = st.lang || 'en';
-          const cleanGuess = curLang === 'he'
-            ? cleanHebrewInput(msg.guess)
-            : String(msg.guess || '').toUpperCase().replace(/[^A-Z\s]/g, '').trim();
-          const targetClean = curLang === 'he'
-            ? cleanHebrewInput(st.secretWord)
-            : st.secretWord.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
-
-          if (!cleanGuess) return;
-          if (cleanGuess === targetClean) {
-            st.gameOver = true;
-            st.winner = st.guesser;
-            room.scores.drawing[st.guesser]++;
+        if (msg.action === 'ANSWER' && !st.gameOver && p === st.currentTurn) {
+          const chosen = Number(msg.value);
+          const pName = p === 1 ? room.p1Name : room.p2Name;
+          if (chosen === Number(st.answer)) {
+            st.streak[p]++;
+            st.feedback = `✅ ${pName} got it right! (${st.question.replace('= ?', `= ${st.answer}`)})`;
+            if (st.streak[p] >= st.targetWins) {
+              st.gameOver = true;
+              st.winner = p;
+              room.scores.math[p]++;
+              broadcastState(room);
+              return;
+            }
+          } else {
+            st.feedback = `❌ Not ${chosen} — ${st.question.replace('= ?', `= ${st.answer}`)}`;
           }
+          const nextProb = generateMathProblem(room, room.mathOpMode, room.mathLevel);
+          st.question = nextProb.question;
+          st.answer = nextProb.answer;
+          st.options = nextProb.options;
+          st.currentTurn = p === 1 ? 2 : 1;
           broadcastState(room);
-          return;
         }
-
-        if (msg.action === 'NEW_PROMPT') {
-          const curLang = st.lang || 'en';
-          const nextDrawer = st.drawer === 1 ? 2 : 1;
-          const prompt = pickRandomPictionaryPrompt(curLang);
-          st.drawer = nextDrawer;
-          st.guesser = nextDrawer === 1 ? 2 : 1;
-          st.roundStarter = nextDrawer;
-          st.secretWord = prompt.word;
-          st.emoji = prompt.emoji;
-          st.hint = prompt.hint;
-          st.strokes = [];
-          st.gameOver = false;
-          st.winner = 0;
-          broadcastState(room);
-          return;
-        }
+        return;
       }
 
       if (room.gameType === 'spotdiff') {
