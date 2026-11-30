@@ -301,6 +301,219 @@
       });
     }
 
+    let selectedChecker = null;
+
+    function renderAllGamesOnline() {
+      const banner = document.getElementById('turnBanner');
+      const boardBox = document.getElementById('gameBoardContainer');
+      if (!state) { banner.textContent = 'Syncing...'; return; }
+
+      if (currentGame === 'math') {
+        banner.textContent = state.gameOver
+          ? `🎉 ${state.winner === 1 ? p1Name : p2Name} Wins Math!`
+          : `${state.currentTurn === 1 ? '🔴' : '🟡'} ${state.currentTurn === 1 ? p1Name : p2Name}'s Turn`;
+        const opMode = state.opMode || '+-';
+        const lvl = state.level || 'easy';
+        boardBox.innerHTML = `
+          <div class="math-wrap">
+            <div class="math-label">Operation</div>
+            <div class="math-bar">
+              <button class="math-chip ${opMode === '+-' ? 'active' : ''}" data-op="+-">+ / -</button>
+              <button class="math-chip ${opMode === '*' ? 'active' : ''}" data-op="*">×</button>
+              <button class="math-chip ${opMode === '/' ? 'active' : ''}" data-op="/">÷</button>
+              <button class="math-chip ${opMode === '%' ? 'active' : ''}" data-op="%">%</button>
+              <button class="math-chip ${opMode === 'all' ? 'active' : ''}" data-op="all">🎲 All</button>
+            </div>
+            <div class="math-label">Level</div>
+            <div class="math-bar">
+              <button class="math-chip ${lvl === 'easy' ? 'active' : ''}" data-lvl="easy">🌱 Easy</button>
+              <button class="math-chip ${lvl === 'medium' ? 'active' : ''}" data-lvl="medium">⚡ Medium</button>
+              <button class="math-chip ${lvl === 'hard' ? 'active' : ''}" data-lvl="hard">🚀 Hard</button>
+            </div>
+            <div style="font-size:0.84rem;font-weight:800;color:#486581;margin-bottom:6px;">First to ${state.targetWins}: 🔴 ${(state.streak && state.streak[1]) || 0} — 🟡 ${(state.streak && state.streak[2]) || 0}</div>
+            <div class="math-q">${state.question || ''}</div>
+            <div class="math-opts" id="mathOpts"></div>
+            <div style="font-size:0.88rem;font-weight:700;color:#1e3a8a;">${state.feedback || ''}</div>
+          </div>
+        `;
+        boardBox.querySelectorAll('[data-op]').forEach(btn => {
+          btn.onclick = () => sendMove({ action: 'SET_OP', opMode: btn.dataset.op });
+        });
+        boardBox.querySelectorAll('[data-lvl]').forEach(btn => {
+          btn.onclick = () => sendMove({ action: 'SET_LEVEL', level: btn.dataset.lvl });
+        });
+        const optsEl = document.getElementById('mathOpts');
+        (state.options || []).forEach(v => {
+          const b = document.createElement('button');
+          b.className = 'math-opt';
+          b.textContent = v;
+          b.disabled = Boolean(state.gameOver);
+          b.onclick = () => {
+            if (state.currentTurn !== myPlayerNum) { showToast("Wait for the other player's turn!"); return; }
+            sendMove({ action: 'ANSWER', value: v });
+          };
+          optsEl.appendChild(b);
+        });
+        return;
+      }
+
+      if (currentGame === 'connect4') {
+        banner.textContent = state.gameOver
+          ? (state.winner ? `🎉 ${state.winner === 1 ? p1Name : p2Name} Wins!` : "🤝 Tie!")
+          : `${state.currentTurn === 1 ? '🔴' : '🟡'} ${state.currentTurn === 1 ? p1Name : p2Name}'s Turn`;
+        boardBox.innerHTML = '<div class="c4-wrapper"><div class="c4-grid" id="c4g"></div></div>';
+        const g = document.getElementById('c4g');
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 7; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'c4-cell';
+            const val = state.board && state.board[r] ? state.board[r][c] : 0;
+            if (val === 1) cell.classList.add('red');
+            if (val === 2) cell.classList.add('yellow');
+            cell.onclick = () => {
+              if (state.gameOver) return;
+              if (state.currentTurn !== myPlayerNum) { showToast("Wait for the other player's turn!"); return; }
+              sendMove({ col: c });
+            };
+            g.appendChild(cell);
+          }
+        }
+        return;
+      }
+
+      if (currentGame === 'tictactoe') {
+        banner.textContent = state.gameOver
+          ? (state.winner ? `🎉 ${state.winner === 1 ? p1Name : p2Name} Wins!` : "🤝 Tie!")
+          : `${state.currentTurn === 1 ? '🔴' : '🟡'} ${state.currentTurn === 1 ? p1Name : p2Name}'s Turn`;
+        boardBox.innerHTML = '<div class="ttt-grid" id="tttg"></div>';
+        const g = document.getElementById('tttg');
+        (state.board || Array(9).fill(0)).forEach((val, idx) => {
+          const cell = document.createElement('div');
+          cell.className = 'ttt-cell';
+          if (val === 1) cell.textContent = 'X';
+          if (val === 2) cell.textContent = 'O';
+          cell.onclick = () => {
+            if (state.gameOver || val !== 0) return;
+            if (state.currentTurn !== myPlayerNum) { showToast("Wait for the other player's turn!"); return; }
+            sendMove({ index: idx });
+          };
+          g.appendChild(cell);
+        });
+        return;
+      }
+
+      if (currentGame === 'memory') {
+        banner.textContent = state.gameOver
+          ? (state.winner ? `🎉 ${state.winner === 1 ? p1Name : p2Name} Wins!` : "🤝 Tie!")
+          : `${state.currentTurn === 1 ? '🔴' : '🟡'} ${state.currentTurn === 1 ? p1Name : p2Name}'s Turn`;
+        boardBox.innerHTML = `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="memG"></div>`;
+        const g = document.getElementById('memG');
+        (state.cards || []).forEach((card, idx) => {
+          const el = document.createElement('button');
+          el.className = 'math-opt';
+          el.style.aspectRatio = '1/1';
+          el.textContent = (card.flipped || card.matchedBy) ? card.icon : '❓';
+          el.onclick = () => {
+            if (state.gameOver || state.lockBoard || card.flipped || card.matchedBy) return;
+            if (state.currentTurn !== myPlayerNum) { showToast("Wait for the other player's turn!"); return; }
+            sendMove({ index: idx });
+          };
+          g.appendChild(el);
+        });
+        return;
+      }
+
+      if (currentGame === 'checkers') {
+        banner.textContent = state.gameOver
+          ? `🎉 ${state.winner === 1 ? p1Name : p2Name} Wins Checkers!`
+          : `${state.currentTurn === 1 ? '🔴' : '🟡'} ${state.currentTurn === 1 ? p1Name : p2Name}'s Turn`;
+        boardBox.innerHTML = `<div style="display:grid;grid-template-columns:repeat(8,1fr);max-width:360px;margin:0 auto;border:3px solid #1e3a8a;border-radius:10px;overflow:hidden;" id="chkG"></div>`;
+        const g = document.getElementById('chkG');
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const isDark = (r + c) % 2 === 1;
+            const pVal = state.board && state.board[r] ? state.board[r][c] : 0;
+            const owner = (pVal === 1 || pVal === 3) ? 1 : ((pVal === 2 || pVal === 4) ? 2 : 0);
+            const isKing = pVal === 3 || pVal === 4;
+            const sq = document.createElement('div');
+            sq.style.aspectRatio = '1/1';
+            sq.style.display = 'flex';
+            sq.style.alignItems = 'center';
+            sq.style.justifyContent = 'center';
+            sq.style.background = isDark ? '#64748b' : '#f1f5f9';
+            sq.style.cursor = isDark ? 'pointer' : 'default';
+            if (selectedChecker && selectedChecker.r === r && selectedChecker.c === c) {
+              sq.style.outline = '3px solid #f7c948';
+              sq.style.outlineOffset = '-3px';
+            }
+            if (owner) {
+              const disc = document.createElement('div');
+              disc.style.width = '74%';
+              disc.style.height = '74%';
+              disc.style.borderRadius = '50%';
+              disc.style.background = owner === 1 ? '#dc2626' : '#eab308';
+              disc.style.border = owner === 1 ? '2px solid #fff' : '2px solid #1e293b';
+              disc.style.display = 'flex';
+              disc.style.alignItems = 'center';
+              disc.style.justifyContent = 'center';
+              if (isKing) disc.textContent = '👑';
+              sq.appendChild(disc);
+            }
+            sq.onclick = () => {
+              if (state.gameOver || !isDark) return;
+              if (state.currentTurn !== myPlayerNum) { showToast("Wait for the other player's turn!"); return; }
+              if (owner === myPlayerNum) {
+                selectedChecker = { r, c };
+                renderAllGamesOnline();
+                return;
+              }
+              if (selectedChecker && owner === 0) {
+                const move = { fromR: selectedChecker.r, fromC: selectedChecker.c, toR: r, toC: c };
+                selectedChecker = null;
+                sendMove(move);
+              }
+            };
+            g.appendChild(sq);
+          }
+        }
+        return;
+      }
+
+      if (currentGame === 'hangman' || currentGame === 'wordrace') {
+        const isGuessTurn = currentGame === 'hangman' ? (state.guesser === myPlayerNum) : true;
+        banner.textContent = state.gameOver
+          ? `🎉 Word: ${state.maskedChars ? state.maskedChars.join('') : ''}`
+          : `${currentGame === 'wordrace' ? '⚡ Wordrace' : '🔤 Word Guess'} — ${isGuessTurn ? 'Your turn to tap a letter' : 'Waiting for other player'}`;
+        const slots = (state.maskedChars || []).map(ch => `<span style="display:inline-flex;width:30px;height:36px;border-bottom:3px solid #1e3a8a;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;margin:0 3px;">${ch === '_' ? '' : ch}</span>`).join('');
+        const letters = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ך','ל','מ','ם','נ','ן','ס','ע','פ','ף','צ','ץ','ק','ר','ש','ת'];
+        boardBox.innerHTML = `
+          <div style="text-align:center;">
+            <div style="font-size:2.3rem;">${state.emoji || '🔤'}</div>
+            <div style="font-size:0.9rem;font-weight:700;color:#186faf;margin:4px 0 10px;">${state.hint || ''}</div>
+            <div style="margin-bottom:12px;" dir="rtl">${slots}</div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;" id="heKeys"></div>
+          </div>
+        `;
+        const keysEl = document.getElementById('heKeys');
+        letters.forEach(l => {
+          const used = (state.guessed || []).includes(l);
+          const b = document.createElement('button');
+          b.className = 'math-chip';
+          b.textContent = l;
+          b.disabled = used || Boolean(state.gameOver);
+          b.onclick = () => {
+            if (currentGame === 'hangman') sendMove({ action: 'GUESS', letter: l });
+            else sendMove({ letter: l });
+          };
+          keysEl.appendChild(b);
+        });
+        return;
+      }
+
+      banner.textContent = `🎮 ${currentGame} — Turn ${state.currentTurn || 1}`;
+      boardBox.innerHTML = `<div style="text-align:center;padding:12px;font-weight:700;">Game active (${currentGame}). Use the top switcher to pick any game including <b>Math</b>.</div>`;
+    }
+
     function renderScreen() {
       document.querySelectorAll('#inGameSwitcher .switch-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.game === currentGame);
@@ -409,8 +622,7 @@
         return;
       }
 
-      banner.textContent = `🎮 ${currentGame} — Turn ${state.currentTurn || 1}`;
-      boardBox.innerHTML = `<div style="text-align:center;padding:12px;font-weight:700;">Use the top bar to switch games anytime (including <b>Math</b>).</div>`;
+      renderAllGamesOnline();
     }
 
     document.querySelectorAll('#lobbyGameGrid .game-card').forEach(card => {
