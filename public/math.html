@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>סבא &amp; אני — Math Quiz</title>
+  <style>
+    :root {
+      --bg-top: #eef4fb;
+      --bg-bottom: #d9e6f5;
+      --card-bg: #ffffff;
+      --text-main: #102a43;
+      --text-muted: #486581;
+      --border: #bcccdc;
+      --red: #dc2626;
+      --yellow: #eab308;
+      --blue: #2680c2;
+      --blue-dark: #186faf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 4px 0;
+    }
+
+    .title {
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(16, 42, 67, 0.09);
+      border: 1px solid rgba(188, 204, 220, 0.65);
+      width: 100%;
+    }
+
+    .section-box {
+      border: 1px solid #d9e2ec;
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #fff;
+      text-align: center;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-red { background: linear-gradient(180deg, #ef4e4e 0%, #991b1b 100%); }
+    .btn-blue { background: linear-gradient(180deg, #4098d7 0%, var(--blue-dark) 100%); }
+    .btn-gray { background: #e4e7eb; color: var(--text-main); }
+    .btn-sm { width: auto; padding: 8px 12px; font-size: 0.86rem; }
+    .hidden { display: none !important; }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 16px;
+    }
+
+    .player-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+    }
+
+    .player-badge.active {
+      background: #f0f4f8;
+      border-color: var(--blue);
+    }
+
+    .player-badge.p2 {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.red { background: var(--red); border: 1.5px solid #7f1d1d; }
+    .dot.yellow { background: var(--yellow); border: 1.5px solid #78350f; }
+
+    .player-name { font-weight: 800; font-size: 0.92rem; }
+    .score-num { font-size: 1.25rem; font-weight: 900; }
+
+    .turn-banner {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .math-wrap { text-align: center; }
+    .math-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .math-bar {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .math-chip {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .math-chip.active {
+      background: #dbeafe;
+      border-color: var(--blue);
+      color: #1e3a8a;
+    }
+
+    .math-q {
+      background: #f0f9ff;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 18px 12px;
+      font-size: 2.15rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .math-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto 12px;
+    }
+
+    .math-opt {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 8px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .math-opt:hover { border-color: var(--blue); background: #eff6ff; }
+    .controls-row { display: flex; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: #102a43;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 1000;
+      transition: transform 0.25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Ready!</div>
+  <div class="container">
+    <div class="header">
+      <div class="title">🔢 סבא &amp; אני — Math Quiz ➕</div>
+      <div class="subtitle">Separate Math Index — Same Room &amp; WebSocket Setup</div>
+    </div>
+
+    <div id="lobbyCard" class="card">
+      <div class="section-box">
+        <h2>1. Create Math Room</h2>
+        <div class="input-row">
+          <input id="p1NameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: סבא)" />
+        </div>
+        <button id="createBtn" class="btn btn-red">✨ Create Online Room</button>
+      </div>
+
+      <div class="section-box">
+        <h2>2. Join Math Room</h2>
+        <div class="input-row">
+          <input id="joinNameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: Grandchild)" />
+          <input id="joinCodeInput" type="text" maxlength="4" placeholder="CODE" style="text-transform:uppercase;letter-spacing:0.2em;font-weight:900;" />
+        </div>
+        <button id="joinBtn" class="btn btn-blue">🚀 Join Room</button>
+      </div>
+
+      <div id="waitBox" class="section-box hidden" style="background:#fffbeb;border-color:#f59e0b;">
+        <h2>Waiting for second player...</h2>
+        <div id="codeDisplay" style="font-size:2rem;font-weight:900;letter-spacing:0.25em;color:#1e3a8a;margin:8px 0;">----</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button id="copyCodeBtn" class="btn btn-gray btn-sm">📋 Copy Code</button>
+          <button id="copyLinkBtn" class="btn btn-blue btn-sm">🔗 Copy Link</button>
+          <button id="cancelBtn" class="btn btn-gray btn-sm">↩ Back</button>
+        </div>
+        <div id="waitText" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:#486581;">Connecting...</div>
+      </div>
+    </div>
+
+    <div id="playCard" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="scoreboard">
+        <div id="badgeP1" class="player-badge p1 active">
+          <span class="dot red"></span>
+          <span id="labelP1" class="player-name" dir="auto">סבא</span>
+        </div>
+        <div class="score-num"><span id="scoreP1">0</span> - <span id="scoreP2">0</span></div>
+        <div id="badgeP2" class="player-badge p2">
+          <span id="labelP2" class="player-name" dir="auto">Grandchild</span>
+          <span class="dot yellow"></span>
+        </div>
+      </div>
+
+      <div id="turnBanner" class="turn-banner">Waiting...</div>
+      <div class="card" id="mathBoard"></div>
+
+      <div class="controls-row">
+        <button id="newRoundBtn" class="btn btn-blue">🔄 New Round</button>
+        <button id="homeBtn" class="btn btn-gray">🏠 Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let ws = null;
+    let myPlayerNum = 1;
+    let roomCode = '';
+    let p1Name = 'סבא';
+    let p2Name = 'Grandchild';
+    let scores = { 1: 0, 2: 0 };
+    let mathState = null;
+
+    const lobbyCard = document.getElementById('lobbyCard');
+    const playCard = document.getElementById('playCard');
+    const waitBox = document.getElementById('waitBox');
+    const codeDisplay = document.getElementById('codeDisplay');
+    const waitText = document.getElementById('waitText');
+    const joinCodeInput = document.getElementById('joinCodeInput');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function sendMove(payload) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'MOVE', ...payload }));
+      }
+    }
+
+    function connectWS(onOpen) {
+      if (ws) { try { ws.close(); } catch (e) {} }
+      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      ws = new WebSocket(`${proto}//${window.location.host}`);
+      ws.addEventListener('open', onOpen);
+      ws.addEventListener('message', (ev) => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch { return; }
+        if (msg.type === 'CREATED') {
+          myPlayerNum = 1;
+          roomCode = msg.roomCode;
+          codeDisplay.textContent = roomCode;
+          waitText.textContent = `Room ready! Share code ${roomCode}`;
+        } else if (msg.type === 'JOINED') {
+          myPlayerNum = Number(msg.playerNum) || 2;
+          roomCode = msg.roomCode || roomCode;
+          lobbyCard.classList.add('hidden');
+          playCard.classList.remove('hidden');
+        } else if (msg.type === 'STATE') {
+          p1Name = msg.p1Name || p1Name;
+          p2Name = msg.p2Name || p2Name;
+          if (msg.scores && msg.scores.math) scores = msg.scores.math;
+          if (msg.gameType !== 'math' && ws && ws.readyState === WebSocket.OPEN && myPlayerNum === 1) {
+            ws.send(JSON.stringify({ type: 'SWITCH_GAME', gameType: 'math' }));
+          }
+          mathState = msg.state;
+          if (msg.p2Connected) {
+            lobbyCard.classList.add('hidden');
+            playCard.classList.remove('hidden');
+          }
+          renderMathView();
+        } else if (msg.type === 'PEER_LEFT') {
+          showToast(msg.message);
+        } else if (msg.type === 'ERROR') {
+          showToast(msg.message);
+        }
+      });
+    }
+
+    function renderMathView() {
+      document.getElementById('labelP1').textContent = p1Name;
+      document.getElementById('labelP2').textContent = p2Name;
+      document.getElementById('scoreP1').textContent = scores[1] || 0;
+      document.getElementById('scoreP2').textContent = scores[2] || 0;
+
+      const banner = document.getElementById('turnBanner');
+      const board = document.getElementById('mathBoard');
+      if (!mathState) { banner.textContent = 'Syncing...'; return; }
+
+      const turn = mathState.currentTurn || 1;
+      document.getElementById('badgeP1').classList.toggle('active', !mathState.gameOver && turn === 1);
+      document.getElementById('badgeP2').classList.toggle('active', !mathState.gameOver && turn === 2);
+
+      banner.textContent = mathState.gameOver
+        ? `🎉 ${mathState.winner === 1 ? p1Name : p2Name} Wins Math!`
+        : `${turn === 1 ? '🔴' : '🟡'} ${turn === 1 ? p1Name : p2Name}'s Turn`;
+
+      const opMode = mathState.opMode || '+-';
+      const lvl = mathState.level || 'easy';
+
+      board.innerHTML = `
+        <div class="math-wrap">
+          <div class="math-label">Operation</div>
+          <div class="math-bar">
+            <button class="math-chip ${opMode === '+-' ? 'active' : ''}" data-op="+-">+ / -</button>
+            <button class="math-chip ${opMode === '*' ? 'active' : ''}" data-op="*">×</button>
+            <button class="math-chip ${opMode === '/' ? 'active' : ''}" data-op="/">÷</button>
+            <button class="math-chip ${opMode === '%' ? 'active' : ''}" data-op="%">%</button>
+            <button class="math-chip ${opMode === 'all' ? 'active' : ''}" data-op="all">🎲 All</button>
+          </div>
+
+          <div class="math-label">Level</div>
+          <div class="math-bar">
+            <button class="math-chip ${lvl === 'easy' ? 'active' : ''}" data-lvl="easy">🌱 Easy</button>
+            <button class="math-chip ${lvl === 'medium' ? 'active' : ''}" data-lvl="medium">⚡ Medium</button>
+            <button class="math-chip ${lvl === 'hard' ? 'active' : ''}" data-lvl="hard">🚀 Hard</button>
+          </div>
+
+          <div style="font-size:0.84rem;font-weight:800;color:#486581;margin-bottom:6px;">
+            First to ${mathState.targetWins || 5}: 🔴 ${(mathState.streak && mathState.streak[1]) || 0} — 🟡 ${(mathState.streak && mathState.streak[2]) || 0}
+          </div>
+          <div class="math-q">${mathState.question || ''}</div>
+          <div class="math-opts" id="mathOpts"></div>
+          <div style="font-size:0.88rem;font-weight:700;color:#1e3a8a;">${mathState.feedback || ''}</div>
+        </div>
+      `;
+
+      board.querySelectorAll('[data-op]').forEach(btn => {
+        btn.onclick = () => sendMove({ action: 'SET_OP', opMode: btn.dataset.op });
+      });
+      board.querySelectorAll('[data-lvl]').forEach(btn => {
+        btn.onclick = () => sendMove({ action: 'SET_LEVEL', level: btn.dataset.lvl });
+      });
+
+      const optsEl = document.getElementById('mathOpts');
+      (mathState.options || []).forEach(v => {
+        const b = document.createElement('button');
+        b.className = 'math-opt';
+        b.textContent = v;
+        b.disabled = Boolean(mathState.gameOver);
+        b.onclick = () => {
+          if (turn !== myPlayerNum) { showToast("Wait for the other player's turn!"); return; }
+          sendMove({ action: 'ANSWER', value: v });
+        };
+        optsEl.appendChild(b);
+      });
+    }
+
+    document.getElementById('createBtn').onclick = () => {
+      p1Name = document.getElementById('p1NameInput').value.trim() || 'סבא';
+      waitBox.classList.remove('hidden');
+      codeDisplay.textContent = '----';
+      waitText.textContent = 'Connecting...';
+      connectWS(() => ws.send(JSON.stringify({ type: 'CREATE', name: p1Name, gameType: 'math' })));
+    };
+
+    document.getElementById('joinBtn').onclick = () => {
+      const code = (joinCodeInput.value || '').trim().toUpperCase();
+      if (code.length !== 4) { showToast('Enter 4-letter room code'); return; }
+      p2Name = document.getElementById('joinNameInput').value.trim() || 'Grandchild';
+      roomCode = code;
+      connectWS(() => ws.send(JSON.stringify({ type: 'JOIN', roomCode: code, name: p2Name })));
+    };
+
+    document.getElementById('copyCodeBtn').onclick = () => {
+      if (roomCode && navigator.clipboard) navigator.clipboard.writeText(roomCode).then(() => showToast('Copied: ' + roomCode));
+    };
+
+    document.getElementById('copyLinkBtn').onclick = () => {
+      if (roomCode && navigator.clipboard) {
+        const u = `${window.location.origin}/math.html?room=${roomCode}`;
+        navigator.clipboard.writeText(u).then(() => showToast('Link copied!'));
+      }
+    };
+
+    document.getElementById('cancelBtn').onclick = () => {
+      if (ws) { try { ws.close(); } catch (e) {} }
+      waitBox.classList.add('hidden');
+    };
+
+    document.getElementById('newRoundBtn').onclick = () => {
+      if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'RESET' }));
+    };
+
+    document.getElementById('homeBtn').onclick = () => {
+      if (ws) { try { ws.close(); } catch (e) {} }
+      playCard.classList.add('hidden');
+      lobbyCard.classList.remove('hidden');
+      waitBox.classList.add('hidden');
+    };
+
+    const qpRoom = new URLSearchParams(window.location.search).get('room');
+    if (qpRoom && joinCodeInput) joinCodeInput.value = qpRoom.toUpperCase().slice(0, 4);
+  </script>
+</body>
+</html>
