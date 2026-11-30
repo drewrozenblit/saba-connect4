@@ -1,15 +1,12 @@
 {
-  "name": "saba-game-arcade-online",
-  "version": "5.0.0",
-  "description": "10-in-1 Online Game Arcade for Grandpa and Grandchild with Split Math Quiz",
+  "name": "saba-grandchild-checkers-online",
+  "version": "1.0.0",
+  "description": "Online Checkers for Saba & Grandchild with high-contrast pieces and reliable WebSocket sync",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
     "ws": "^8.18.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
   }
 }
