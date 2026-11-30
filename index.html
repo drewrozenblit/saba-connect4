@@ -2729,6 +2729,33 @@
       joinCodeInput.value = urlRoomParam.toUpperCase().slice(0, 4);
     }
 
+
+    const _baseRenderDraw = renderDraw;
+    let _lastSeenClearSeq = 0;
+    renderDraw = function() {
+      _baseRenderDraw();
+      if (!onlineMode) return;
+      if (state && typeof state.clearSeq === 'number' && state.clearSeq !== _lastSeenClearSeq) {
+        _lastSeenClearSeq = state.clearSeq;
+        const cnv = document.getElementById('drawCanvas');
+        if (cnv) cnv.getContext('2d').clearRect(0, 0, cnv.width, cnv.height);
+      }
+      const clearBtn = document.getElementById('clearDrawBtn');
+      const awardBtn = document.getElementById('awardDrawBtn');
+      if (clearBtn) {
+        clearBtn.onclick = () => {
+          const cnv = document.getElementById('drawCanvas');
+          if (cnv) cnv.getContext('2d').clearRect(0, 0, cnv.width, cnv.height);
+          sendOnlineMove({ action: 'CLEAR' });
+        };
+      }
+      if (awardBtn) {
+        awardBtn.onclick = () => {
+          sendOnlineMove({ action: 'AWARD' });
+        };
+      }
+    };
+
   </script>
 </body>
 </html>

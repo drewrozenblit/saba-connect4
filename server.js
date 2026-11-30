@@ -592,6 +592,22 @@ wss.on('connection', (ws) => {
         return;
       }
 
+      if (room.gameType === 'draw') {
+        if (msg.action === 'AWARD' && !st.gameOver) {
+          const pName = p === 1 ? room.p1Name : room.p2Name;
+          room.scores.draw[p] = (room.scores.draw[p] || 0) + 1;
+          st.currentTurn = p === 1 ? 2 : 1;
+          st.lastAction = `${pName} scored a point!`;
+          broadcastState(room);
+          return;
+        }
+        if (msg.action === 'CLEAR') {
+          st.clearSeq = (st.clearSeq || 0) + 1;
+          broadcastState(room);
+          return;
+        }
+      }
+
       if (room.gameType === 'spotdiff' && !st.gameOver) {
         const idx = Number(msg.idx);
         if (st.diffIdx.includes(idx) && !st.found.includes(idx)) {
