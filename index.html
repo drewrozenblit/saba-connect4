@@ -2114,12 +2114,12 @@
           sq.addEventListener('click', () => {
             if (state.gameOver || !isDark) return;
 
-            if (onlineMode && state.currentTurn !== myPlayer) {
+            if (onlineMode && state.currentTurn !== myPlayerNum) {
               showToast("Wait for the other player's turn!");
               return;
             }
 
-            const activeMover = onlineMode ? myPlayer : state.currentTurn;
+            const activeMover = onlineMode ? myPlayerNum : state.currentTurn;
             if (piece && piece.p === activeMover) {
               selectedChecker = { r, c };
               renderCheckers();
@@ -2442,6 +2442,8 @@
     function sendOnlineMove(payload) {
       if (wsClient && wsClient.readyState === WebSocket.OPEN) {
         wsClient.send(JSON.stringify({ type: 'MOVE', ...payload }));
+      } else {
+        showToast('Reconnecting to game server...');
       }
     }
 
@@ -2454,22 +2456,27 @@
         let msg;
         try { msg = JSON.parse(ev.data); } catch { return; }
         if (msg.type === 'CREATED') {
+          onlineMode = true;
+          myPlayerNum = 1;
           activeRoomCode = msg.roomCode;
           roomCodeDisplay.textContent = activeRoomCode;
           waitStatusText.textContent = `Room ready! Share code ${activeRoomCode}`;
         } else if (msg.type === 'JOINED') {
-          myPlayerNum = msg.playerNum;
+          onlineMode = true;
+          myPlayerNum = Number(msg.playerNum) || 2;
+          activeRoomCode = msg.roomCode || activeRoomCode;
           lobbyScreen.classList.add('hidden');
           gameScreen.classList.remove('hidden');
           showToast('Connected!');
         } else if (msg.type === 'STATE') {
+          onlineMode = true;
           const prevOver = state ? state.gameOver : false;
           const prevGame = currentGame;
-          p1Name = msg.p1Name;
-          p2Name = msg.p2Name;
-          currentGame = msg.gameType;
-          scores = msg.scores || scores;
-          state = msg.state;
+          p1Name = msg.p1Name || p1Name;
+          p2Name = msg.p2Name || p2Name;
+          if (msg.gameType) currentGame = msg.gameType;
+          if (msg.scores) scores = msg.scores;
+          if (msg.state) state = msg.state;
           if (msg.p2Connected) {
             lobbyScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
@@ -2488,7 +2495,166 @@
       });
     }
 
-    // Override Math & Switcher & Create/Join handlers when running on the live WebSocket server
+    // In onlineMode, all board/game moves route through the WebSocket server and broadcast to both players
+    const _baseRenderConnect4 = renderConnect4;
+    renderConnect4 = function() {
+      _baseRenderConnect4();
+      if (!onlineMode) return;
+      const cells = gameBoardContainer.querySelectorAll('.c4-cell');
+      cells.forEach((cell, flatIdx) => {
+        const col = flatIdx % 7;
+        cell.onclick = () => {
+          if (!state || state.gameOver) return;
+          if (state.currentTurn !== myPlayerNum) {
+            showToast("Wait for the other player's turn!");
+            return;
+          }
+          sendOnlineMove({ col });
+        };
+      });
+    };
+
+    const _baseRenderTicTacToe = renderTicTacToe;
+    renderTicTacToe = function() {
+      _baseRenderTicTacToe();
+      if (!onlineMode) return;
+      const cells = gameBoardContainer.querySelectorAll('.ttt-cell');
+      cells.forEach((cell, idx) => {
+        cell.onclick = () => {
+          if (!state || state.gameOver || state.board[idx] !== 0) return;
+          if (state.currentTurn !== myPlayerNum) {
+            showToast("Wait for the other player's turn!");
+            return;
+          }
+          sendOnlineMove({ index: idx });
+        };
+      });
+    };
+
+    const _baseRenderMemory = renderMemory;
+    renderMemory = function() {
+      _baseRenderMemory();
+      if (!onlineMode) return;
+      const cards = gameBoardContainer.querySelectorAll('.mem-card');
+      cards.forEach((el, idx) => {
+        el.onclick = () => {
+          if (!state || state.gameOver || state.lockBoard) return;
+          if (state.currentTurn !== myPlayerNum) {
+            showToast("Wait for the other player's turn!");
+            return;
+          }
+          sendOnlineMove({ index: idx });
+        };
+      });
+    };
+
+    const _baseRenderDotsAndBoxes = renderDotsAndBoxes;
+    renderDotsAndBoxes = function() {
+      _baseRenderDotsAndBoxes();
+      if (!onlineMode) return;
+      const dots = 5;
+      const boardEl = document.getElementById('dabBoard');
+      if (!boardEl) return;
+      boardEl.innerHTML = '';
+      for (let gr = 0; gr < dots * 2 - 1; gr++) {
+        for (let gc = 0; gc < dots * 2 - 1; gc++) {
+          const isDotRow = gr % 2 === 0;
+          const isDotCol = gc % 2 === 0;
+          if (isDotRow && isDotCol) {
+            const dot = document.createElement('div');
+            dot.className = 'dab-dot';
+            boardEl.appendChild(dot);
+          } else if (isDotRow && !isDotCol) {
+            const r = gr / 2, c = (gc - 1) / 2;
+            const owner = state.hEdges[r][c];
+            const edge = document.createElement('div');
+            edge.className = 'dab-hedge';
+            if (owner === 1) edge.classList.add('p1');
+            if (owner === 2) edge.classList.add('p2');
+            edge.onclick = () => {
+              if (!state || state.gameOver || state.hEdges[r][c] !== 0) return;
+              if (state.currentTurn !== myPlayerNum) {
+                showToast("Wait for the other player's turn!");
+                return;
+              }
+              sendOnlineMove({ orientation: 'h', r, c });
+            };
+            boardEl.appendChild(edge);
+          } else if (!isDotRow && isDotCol) {
+            const r = (gr - 1) / 2, c = gc / 2;
+            const owner = state.vEdges[r][c];
+            const edge = document.createElement('div');
+            edge.className = 'dab-vedge';
+            if (owner === 1) edge.classList.add('p1');
+            if (owner === 2) edge.classList.add('p2');
+            edge.onclick = () => {
+              if (!state || state.gameOver || state.vEdges[r][c] !== 0) return;
+              if (state.currentTurn !== myPlayerNum) {
+                showToast("Wait for the other player's turn!");
+                return;
+              }
+              sendOnlineMove({ orientation: 'v', r, c });
+            };
+            boardEl.appendChild(edge);
+          } else {
+            const br = (gr - 1) / 2, bc = (gc - 1) / 2;
+            const owner = state.boxes[br][bc];
+            const box = document.createElement('div');
+            box.className = 'dab-box';
+            if (owner === 1) { box.classList.add('p1'); box.textContent = p1Name[0] || '1'; }
+            else if (owner === 2) { box.classList.add('p2'); box.textContent = p2Name[0] || '2'; }
+            boardEl.appendChild(box);
+          }
+        }
+      }
+    };
+
+    const _baseRenderHangman = renderHangman;
+    renderHangman = function() {
+      _baseRenderHangman();
+      if (!onlineMode) return;
+      gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
+        btn.onclick = () => {
+          const letter = btn.dataset.l;
+          if (!state || state.gameOver || state.guessed.includes(letter)) return;
+          if (state.guesser !== myPlayerNum) {
+            showToast("Wait for the guesser's turn!");
+            return;
+          }
+          sendOnlineMove({ letter });
+        };
+      });
+    };
+
+    const _baseRenderWordraceHe = renderWordraceHe;
+    renderWordraceHe = function() {
+      _baseRenderWordraceHe();
+      if (!onlineMode) return;
+      gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
+        btn.onclick = () => {
+          const letter = btn.dataset.l;
+          if (!state || state.gameOver || state.guessed.includes(letter)) return;
+          if (state.currentTurn !== myPlayerNum) {
+            showToast("Wait for the other player's turn!");
+            return;
+          }
+          sendOnlineMove({ letter });
+        };
+      });
+    };
+
+    const _baseRenderSpotDiff = renderSpotDiff;
+    renderSpotDiff = function() {
+      _baseRenderSpotDiff();
+      if (!onlineMode) return;
+      gameBoardContainer.querySelectorAll('.sd-item[data-idx]').forEach(el => {
+        el.onclick = () => {
+          const idx = Number(el.dataset.idx);
+          sendOnlineMove({ idx });
+        };
+      });
+    };
+
     const origHandleMathAnswer = handleMathAnswer;
     handleMathAnswer = function(chosenVal) {
       if (!onlineMode) return origHandleMathAnswer(chosenVal);
@@ -2598,7 +2764,6 @@
     if (urlRoomParam && joinCodeInput) {
       joinCodeInput.value = urlRoomParam.toUpperCase().slice(0, 4);
     }
-
 
     let customMathList = [];
 
