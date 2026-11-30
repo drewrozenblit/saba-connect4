@@ -1,7 +1,7 @@
 {
-  "name": "saba-game-arcade-online",
-  "version": "5.0.0",
-  "description": "10-in-1 Online Game Arcade for Grandpa and Grandchild with Split Math Quiz",
+  "name": "saba-game-arcade",
+  "version": "9.0.0",
+  "description": "9-in-1 Multi-game online arcade with 8 Ball Pool and Smash Karts removed",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
