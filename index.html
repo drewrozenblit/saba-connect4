@@ -717,7 +717,7 @@
   <div class="container">
     <div class="header">
       <div class="title-row"><span>🎮 סבא &amp; אני 🎮</span></div>
-      <div class="subtitle">10-in-1 Online Game Arcade — Play Together on Separate Screens</div>
+      <div class="subtitle">10-in-1 Online Game Arcade — Play Together Anywhere</div>
     </div>
 
     <!-- LOBBY SCREEN -->
@@ -778,7 +778,7 @@
 
       <div class="section-box">
         <h2>2. Start Room — סבא</h2>
-        <p>Create an online room and share the 4-letter code or invite link so you and your child can tap your own moves from anywhere!</p>
+        <p>Create an online room and share the 4-letter code or link so your grandson can tap his own buttons from anywhere!</p>
         <div class="input-row">
           <input id="p1NameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: סבא)" />
           <input id="kidNameInput" type="text" dir="auto" maxlength="16" placeholder="Second Player (default: Grandchild)" />
@@ -790,7 +790,7 @@
         <h2>Join Online Game</h2>
         <p>Enter your name and the 4-letter room code.</p>
         <div class="input-row">
-          <input id="joinNameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: Child)" />
+          <input id="joinNameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: Grandchild)" />
           <input id="joinCodeInput" type="text" maxlength="4" placeholder="CODE" style="text-transform:uppercase;letter-spacing:0.2em;font-weight:900;" />
         </div>
         <button id="joinRoomBtn" class="btn btn-blue">🚀 Join Room</button>
@@ -2410,8 +2410,6 @@
     function sendOnlineMove(payload) {
       if (wsClient && wsClient.readyState === WebSocket.OPEN) {
         wsClient.send(JSON.stringify({ type: 'MOVE', ...payload }));
-      } else {
-        showToast('Reconnecting to game server...');
       }
     }
 
@@ -2424,27 +2422,22 @@
         let msg;
         try { msg = JSON.parse(ev.data); } catch { return; }
         if (msg.type === 'CREATED') {
-          onlineMode = true;
-          myPlayerNum = 1;
           activeRoomCode = msg.roomCode;
           roomCodeDisplay.textContent = activeRoomCode;
           waitStatusText.textContent = `Room ready! Share code ${activeRoomCode}`;
         } else if (msg.type === 'JOINED') {
-          onlineMode = true;
-          myPlayerNum = Number(msg.playerNum) || 2;
-          activeRoomCode = msg.roomCode || activeRoomCode;
+          myPlayerNum = msg.playerNum;
           lobbyScreen.classList.add('hidden');
           gameScreen.classList.remove('hidden');
           showToast('Connected!');
         } else if (msg.type === 'STATE') {
-          onlineMode = true;
           const prevOver = state ? state.gameOver : false;
           const prevGame = currentGame;
-          p1Name = msg.p1Name || p1Name;
-          p2Name = msg.p2Name || p2Name;
-          if (msg.gameType) currentGame = msg.gameType;
-          if (msg.scores) scores = msg.scores;
-          if (msg.state) state = msg.state;
+          p1Name = msg.p1Name;
+          p2Name = msg.p2Name;
+          currentGame = msg.gameType;
+          scores = msg.scores || scores;
+          state = msg.state;
           if (msg.p2Connected) {
             lobbyScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
@@ -2463,162 +2456,7 @@
       });
     }
 
-    const _baseRenderConnect4 = renderConnect4;
-    renderConnect4 = function() {
-      _baseRenderConnect4();
-      if (!onlineMode) return;
-      gameBoardContainer.querySelectorAll('.c4-cell').forEach((cell, flatIdx) => {
-        const col = flatIdx % 7;
-        cell.onclick = () => {
-          if (!state || state.gameOver) return;
-          if (state.currentTurn !== myPlayerNum) {
-            showToast("Wait for the other player's turn!");
-            return;
-          }
-          sendOnlineMove({ col });
-        };
-      });
-    };
-
-    const _baseRenderTicTacToe = renderTicTacToe;
-    renderTicTacToe = function() {
-      _baseRenderTicTacToe();
-      if (!onlineMode) return;
-      gameBoardContainer.querySelectorAll('.ttt-cell').forEach((cell, idx) => {
-        cell.onclick = () => {
-          if (!state || state.gameOver || state.board[idx] !== 0) return;
-          if (state.currentTurn !== myPlayerNum) {
-            showToast("Wait for the other player's turn!");
-            return;
-          }
-          sendOnlineMove({ index: idx });
-        };
-      });
-    };
-
-    const _baseRenderMemory = renderMemory;
-    renderMemory = function() {
-      _baseRenderMemory();
-      if (!onlineMode) return;
-      gameBoardContainer.querySelectorAll('.mem-card').forEach((el, idx) => {
-        el.onclick = () => {
-          if (!state || state.gameOver || state.lockBoard) return;
-          if (state.currentTurn !== myPlayerNum) {
-            showToast("Wait for the other player's turn!");
-            return;
-          }
-          sendOnlineMove({ index: idx });
-        };
-      });
-    };
-
-    const _baseRenderDotsAndBoxes = renderDotsAndBoxes;
-    renderDotsAndBoxes = function() {
-      _baseRenderDotsAndBoxes();
-      if (!onlineMode) return;
-      const dots = 5;
-      const boardEl = document.getElementById('dabBoard');
-      if (!boardEl) return;
-      boardEl.innerHTML = '';
-      for (let gr = 0; gr < dots * 2 - 1; gr++) {
-        for (let gc = 0; gc < dots * 2 - 1; gc++) {
-          const isDotRow = gr % 2 === 0;
-          const isDotCol = gc % 2 === 0;
-          if (isDotRow && isDotCol) {
-            const dot = document.createElement('div');
-            dot.className = 'dab-dot';
-            boardEl.appendChild(dot);
-          } else if (isDotRow && !isDotCol) {
-            const r = gr / 2, c = (gc - 1) / 2;
-            const owner = state.hEdges[r][c];
-            const edge = document.createElement('div');
-            edge.className = 'dab-hedge';
-            if (owner === 1) edge.classList.add('p1');
-            if (owner === 2) edge.classList.add('p2');
-            edge.onclick = () => {
-              if (!state || state.gameOver || state.hEdges[r][c] !== 0) return;
-              if (state.currentTurn !== myPlayerNum) {
-                showToast("Wait for the other player's turn!");
-                return;
-              }
-              sendOnlineMove({ orientation: 'h', r, c });
-            };
-            boardEl.appendChild(edge);
-          } else if (!isDotRow && isDotCol) {
-            const r = (gr - 1) / 2, c = gc / 2;
-            const owner = state.vEdges[r][c];
-            const edge = document.createElement('div');
-            edge.className = 'dab-vedge';
-            if (owner === 1) edge.classList.add('p1');
-            if (owner === 2) edge.classList.add('p2');
-            edge.onclick = () => {
-              if (!state || state.gameOver || state.vEdges[r][c] !== 0) return;
-              if (state.currentTurn !== myPlayerNum) {
-                showToast("Wait for the other player's turn!");
-                return;
-              }
-              sendOnlineMove({ orientation: 'v', r, c });
-            };
-            boardEl.appendChild(edge);
-          } else {
-            const br = (gr - 1) / 2, bc = (gc - 1) / 2;
-            const owner = state.boxes[br][bc];
-            const box = document.createElement('div');
-            box.className = 'dab-box';
-            if (owner === 1) { box.classList.add('p1'); box.textContent = p1Name[0] || '1'; }
-            else if (owner === 2) { box.classList.add('p2'); box.textContent = p2Name[0] || '2'; }
-            boardEl.appendChild(box);
-          }
-        }
-      }
-    };
-
-    const _baseRenderHangman = renderHangman;
-    renderHangman = function() {
-      _baseRenderHangman();
-      if (!onlineMode) return;
-      gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
-        btn.onclick = () => {
-          const letter = btn.dataset.l;
-          if (!state || state.gameOver || state.guessed.includes(letter)) return;
-          if (state.guesser !== myPlayerNum) {
-            showToast("Wait for the guesser's turn!");
-            return;
-          }
-          sendOnlineMove({ letter });
-        };
-      });
-    };
-
-    const _baseRenderWordraceHe = renderWordraceHe;
-    renderWordraceHe = function() {
-      _baseRenderWordraceHe();
-      if (!onlineMode) return;
-      gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
-        btn.onclick = () => {
-          const letter = btn.dataset.l;
-          if (!state || state.gameOver || state.guessed.includes(letter)) return;
-          if (state.currentTurn !== myPlayerNum) {
-            showToast("Wait for the other player's turn!");
-            return;
-          }
-          sendOnlineMove({ letter });
-        };
-      });
-    };
-
-    const _baseRenderSpotDiff = renderSpotDiff;
-    renderSpotDiff = function() {
-      _baseRenderSpotDiff();
-      if (!onlineMode) return;
-      gameBoardContainer.querySelectorAll('.sd-item[data-idx]').forEach(el => {
-        el.onclick = () => {
-          const idx = Number(el.dataset.idx);
-          sendOnlineMove({ idx });
-        };
-      });
-    };
-
+    // Override Math & Switcher & Create/Join handlers when running on the live WebSocket server
     const origHandleMathAnswer = handleMathAnswer;
     handleMathAnswer = function(chosenVal) {
       if (!onlineMode) return origHandleMathAnswer(chosenVal);
@@ -2662,7 +2500,7 @@
       }
       onlineMode = true;
       myPlayerNum = 2;
-      p2Name = (joinNameInput.value || '').trim() || 'Child';
+      p2Name = (joinNameInput.value || '').trim() || 'Grandchild';
       activeRoomCode = code;
       connectOnlineSocket(() => {
         wsClient.send(JSON.stringify({ type: 'JOIN', roomCode: code, name: p2Name }));
@@ -2730,28 +2568,158 @@
     }
 
 
-    const _baseRenderDraw = renderDraw;
-    let _lastSeenClearSeq = 0;
-    renderDraw = function() {
-      _baseRenderDraw();
-      if (!onlineMode) return;
-      if (state && typeof state.clearSeq === 'number' && state.clearSeq !== _lastSeenClearSeq) {
-        _lastSeenClearSeq = state.clearSeq;
-        const cnv = document.getElementById('drawCanvas');
-        if (cnv) cnv.getContext('2d').clearRect(0, 0, cnv.width, cnv.height);
-      }
-      const clearBtn = document.getElementById('clearDrawBtn');
-      const awardBtn = document.getElementById('awardDrawBtn');
-      if (clearBtn) {
-        clearBtn.onclick = () => {
-          const cnv = document.getElementById('drawCanvas');
-          if (cnv) cnv.getContext('2d').clearRect(0, 0, cnv.width, cnv.height);
-          sendOnlineMove({ action: 'CLEAR' });
+    let customMathList = [];
+
+    function parseCustomMathLines(rawText) {
+      const items = [];
+      String(rawText || '').split(/\r?\n/).forEach((line) => {
+        const clean = line.trim();
+        if (!clean) return;
+        // Supports formats like: "10 + 10 = 20", "10 * 20 = 200", or "12 + 8 | 20"
+        const eqMatch = clean.match(/^(.+?)=\s*(-?\d+(?:\.\d+)?)$/);
+        const pipeMatch = clean.match(/^(.+?)\|\s*(-?\d+(?:\.\d+)?)$/);
+        const m = eqMatch || pipeMatch;
+        if (m) {
+          const promptExpr = m[1].trim().replace(/\s*=\s*\?\s*$/, '');
+          const ansNum = Number(m[2]);
+          if (promptExpr && !Number.isNaN(ansNum)) {
+            const choicesSet = new Set([ansNum]);
+            while (choicesSet.size < 4) {
+              const delta = randInt(1, 8) * (Math.random() < 0.5 ? -1 : 1);
+              choicesSet.add(Math.max(0, Math.round(ansNum + delta)));
+            }
+            items.push({
+              question: `${promptExpr} = ?`,
+              answer: ansNum,
+              options: shuffleLocal(Array.from(choicesSet))
+            });
+          }
+        }
+      });
+      return items;
+    }
+
+    const _baseGenerateMathProblem = generateMathProblem;
+    generateMathProblem = function(opMode = mathOpMode, level = fixedMathLevel) {
+      if (Array.isArray(customMathList) && customMathList.length > 0) {
+        const blocked = new Set(recentMathQuestions.slice(-14));
+        for (let i = 0; i < customMathList.length * 2; i++) {
+          const pick = customMathList[randInt(0, customMathList.length - 1)];
+          if (!blocked.has(pick.question)) {
+            recentMathQuestions.push(pick.question);
+            recentMathQuestions = recentMathQuestions.slice(-40);
+            return {
+              question: pick.question,
+              answer: pick.answer,
+              options: shuffleLocal(pick.options.slice())
+            };
+          }
+        }
+        const fallback = customMathList[0];
+        return {
+          question: fallback.question,
+          answer: fallback.answer,
+          options: shuffleLocal(fallback.options.slice())
         };
       }
-      if (awardBtn) {
-        awardBtn.onclick = () => {
-          sendOnlineMove({ action: 'AWARD' });
+      return _baseGenerateMathProblem(opMode, level);
+    };
+
+    const _baseRenderMathGame = renderMathGame;
+    renderMathGame = function() {
+      _baseRenderMathGame();
+      const wrap = gameBoardContainer.querySelector('.math-wrap');
+      if (!wrap) return;
+
+      const editorDiv = document.createElement('div');
+      editorDiv.style.marginTop = '12px';
+      editorDiv.style.paddingTop = '10px';
+      editorDiv.style.borderTop = '1px dashed #cbd5e1';
+      editorDiv.innerHTML = `
+        <button id="toggleCustomMathBtn" class="btn btn-gray btn-sm" style="font-size:0.8rem;">
+          ✏️ Add / Edit Custom Questions (${customMathList.length})
+        </button>
+        <div id="customMathPanel" class="hidden" style="margin-top:8px; text-align:left; background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px;">
+          <div style="font-size:0.78rem; font-weight:800; color:#486581; margin-bottom:4px;">
+            One per line (example: <code>10 + 10 = 20</code> or <code>10 * 20 = 200</code>):
+          </div>
+          <textarea id="customMathTextarea" rows="4" style="width:100%; padding:8px; border:1px solid #bcccdc; border-radius:8px; font-family:monospace; font-size:0.85rem;">${customMathList.map(x => `${x.question.replace(' = ?', '')} = ${x.answer}`).join('\n')}</textarea>
+          <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <button id="saveCustomMathBtn" class="btn btn-teal btn-sm" style="font-size:0.8rem;">💾 Use Custom List</button>
+            <button id="clearCustomMathBtn" class="btn btn-gray btn-sm" style="font-size:0.8rem;">🗑️ Back to Auto Generator</button>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(editorDiv);
+
+      const toggleBtn = document.getElementById('toggleCustomMathBtn');
+      const panelEl = document.getElementById('customMathPanel');
+      toggleBtn.addEventListener('click', () => {
+        panelEl.classList.toggle('hidden');
+      });
+
+      document.getElementById('saveCustomMathBtn').addEventListener('click', () => {
+        const raw = document.getElementById('customMathTextarea').value;
+        const parsed = parseCustomMathLines(raw);
+        if (parsed.length === 0) {
+          showToast('Enter lines like: 10 + 10 = 20');
+          return;
+        }
+        customMathList = parsed;
+        recentMathQuestions = [];
+        state = createLocalMathState(state.currentTurn || 1, mathOpMode, fixedMathLevel);
+        renderAll();
+        showToast(`Loaded ${parsed.length} custom math questions!`);
+      });
+
+      document.getElementById('clearCustomMathBtn').addEventListener('click', () => {
+        customMathList = [];
+        recentMathQuestions = [];
+        state = createLocalMathState(state.currentTurn || 1, mathOpMode, fixedMathLevel);
+        renderAll();
+        showToast('Switched back to auto math generator');
+      });
+    };
+
+
+    // Ensure waitingBox is immediately visible when Create Online Room is clicked, and shows the generated code + link clearly
+    const origCreateBtn = document.getElementById('createRoomBtn');
+    origCreateBtn.addEventListener('click', () => {
+      waitingBox.classList.remove('hidden');
+      roomCodeDisplay.textContent = 'WAIT';
+      waitStatusText.textContent = 'Generating 4-letter room code from server...';
+      waitingBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, true);
+
+    // Add live room code & invite link bar inside gameScreen when in online mode
+    const _origRenderAllV7 = renderAll;
+    renderAll = function() {
+      _origRenderAllV7();
+      if (onlineMode && activeRoomCode) {
+        let infoBar = document.getElementById('onlineRoomInfoBar');
+        if (!infoBar) {
+          infoBar = document.createElement('div');
+          infoBar.id = 'onlineRoomInfoBar';
+          infoBar.style.cssText = 'background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:0.86rem;font-weight:800;color:#1e3a8a;';
+          gameScreen.insertBefore(infoBar, gameScreen.firstChild);
+        }
+        const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${activeRoomCode}`;
+        infoBar.innerHTML = `
+          <span>🔑 Room Code: <strong style="letter-spacing:0.15em;font-size:1rem;">${activeRoomCode}</strong></span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="inGameCopyCodeBtn" class="btn btn-gray btn-sm" style="padding:5px 10px;font-size:0.78rem;">📋 Copy Code</button>
+            <button type="button" id="inGameCopyLinkBtn" class="btn btn-blue btn-sm" style="padding:5px 10px;font-size:0.78rem;">🔗 Copy Invite Link</button>
+          </span>
+        `;
+        document.getElementById('inGameCopyCodeBtn').onclick = () => {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(activeRoomCode).then(() => showToast('Room code ' + activeRoomCode + ' copied!'));
+          }
+        };
+        document.getElementById('inGameCopyLinkBtn').onclick = () => {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(inviteUrl).then(() => showToast('Invite link copied for your grandson!'));
+          }
         };
       }
     };
