@@ -1,12 +1,15 @@
 {
-  "name": "saba-grandchild-checkers-online",
+  "name": "saba-arcade-online",
   "version": "1.0.0",
-  "description": "Online Checkers for Saba & Grandchild with high-contrast pieces and reliable WebSocket sync",
+  "description": "10-in-1 Online Game Arcade for Parent/Grandparent and Child over WebSockets",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
     "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
