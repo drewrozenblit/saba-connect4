@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>סבא &amp; אני — 9-in-1 Game Arcade</title>
+  <title>סבא &amp; אני — 10-in-1 Online Game Arcade</title>
   <style>
     :root {
       --bg-top: #eef4fb;
@@ -49,7 +49,7 @@
 
     .container {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -66,13 +66,13 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 900;
       color: var(--text-main);
     }
 
     .subtitle {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--blue-dark);
       margin-top: 2px;
@@ -81,7 +81,7 @@
     .card {
       background: var(--card-bg);
       border-radius: 20px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 10px 26px rgba(16, 42, 67, 0.09);
       border: 1px solid rgba(188, 204, 220, 0.65);
       width: 100%;
@@ -98,15 +98,15 @@
     .game-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .game-card {
       background: #f8fafc;
       border: 2px solid #d9e2ec;
-      border-radius: 15px;
-      padding: 10px 8px;
+      border-radius: 16px;
+      padding: 11px 10px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.12s, border-color 0.15s, background-color 0.15s;
@@ -125,22 +125,21 @@
     }
 
     .game-card-icon {
-      font-size: 1.65rem;
-      line-height: 1.15;
+      font-size: 1.7rem;
+      line-height: 1.1;
       margin-bottom: 4px;
     }
 
     .game-card-name {
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .game-card-desc {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 2px;
-      line-height: 1.2;
     }
 
     .section-box {
@@ -152,36 +151,15 @@
     }
 
     .section-box h2 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       margin-bottom: 4px;
     }
 
     .section-box p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      margin: 12px 0;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: '';
-      flex: 1;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .divider:not(:empty)::before { margin-right: 10px; }
-    .divider:not(:empty)::after { margin-left: 10px; }
 
     .input-row {
       display: flex;
@@ -193,10 +171,10 @@
     input {
       width: 100%;
       min-width: 0;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 2px solid var(--border);
       border-radius: 12px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--text-main);
       background: #fff;
@@ -206,12 +184,6 @@
     input:focus {
       outline: none;
       border-color: var(--blue);
-    }
-
-    input.code-input {
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      font-weight: 900;
     }
 
     .btn {
@@ -232,8 +204,6 @@
     }
 
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-
     .btn-red { background: linear-gradient(180deg, #ef4e4e 0%, var(--red-dark) 100%); }
     .btn-blue { background: linear-gradient(180deg, #4098d7 0%, var(--blue-dark) 100%); }
     .btn-teal { background: linear-gradient(180deg, #2cb1bc 0%, var(--teal-dark) 100%); }
@@ -246,51 +216,10 @@
     .btn-sm {
       width: auto;
       padding: 8px 12px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .hidden { display: none !important; }
-
-    .waiting-box {
-      border: 2px dashed #d97706;
-      background: #fffbeb;
-      border-radius: 16px;
-      padding: 20px 14px;
-      text-align: center;
-    }
-
-    .waiting-box h2 { font-size: 1.15rem; margin-bottom: 10px; }
-
-    .room-code-display {
-      display: inline-block;
-      background: #fff;
-      border: 2px solid #93c5fd;
-      border-radius: 14px;
-      padding: 10px 26px;
-      font-size: 2rem;
-      font-weight: 900;
-      letter-spacing: 0.25em;
-      color: #1e3a8a;
-      margin: 8px 0 12px;
-    }
-
-    .waiting-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .status-pill {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: rgba(255,255,255,0.9);
-      padding: 8px 12px;
-      border-radius: 10px;
-    }
 
     .game-screen {
       display: flex;
@@ -301,10 +230,10 @@
 
     .game-switcher {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       background: #fff;
-      padding: 6px;
+      padding: 7px;
       border-radius: 14px;
       box-shadow: 0 4px 12px rgba(16, 42, 67, 0.06);
     }
@@ -313,8 +242,8 @@
       border: 2px solid transparent;
       background: #f1f5f9;
       border-radius: 10px;
-      padding: 6px 3px;
-      font-size: 0.7rem;
+      padding: 6px 4px;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
@@ -322,8 +251,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      text-align: center;
+      gap: 3px;
     }
 
     .switch-btn.active {
@@ -332,7 +260,7 @@
       color: #1e3a8a;
     }
 
-    .switch-icon { font-size: 1rem; }
+    .switch-icon { font-size: 1.05rem; }
 
     .scoreboard {
       display: grid;
@@ -366,8 +294,8 @@
     }
 
     .dot {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -376,21 +304,21 @@
 
     .player-name {
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .score-num {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: var(--text-main);
     }
 
     .turn-banner {
       text-align: center;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       padding: 10px 14px;
       border-radius: 14px;
@@ -398,14 +326,14 @@
       box-shadow: 0 4px 12px rgba(16, 42, 67, 0.06);
     }
 
-    /* 1. Connect 4 */
+    /* Connect 4 */
     .c4-wrapper {
       background: var(--board-blue);
       border: 4px solid var(--board-border);
       border-radius: 18px;
       padding: 10px;
-      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.22);
-      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
     }
 
     .c4-grid {
@@ -422,21 +350,11 @@
       cursor: pointer;
     }
 
-    .c4-cell.red {
-      background: radial-gradient(circle at 35% 35%, #ff7b7b, var(--red) 60%, var(--red-dark));
-    }
+    .c4-cell.red { background: radial-gradient(circle at 35% 35%, #ff7b7b, var(--red) 60%, var(--red-dark)); }
+    .c4-cell.yellow { background: radial-gradient(circle at 35% 35%, #fff099, var(--yellow) 60%, var(--yellow-dark)); }
+    .c4-cell.win { outline: 4px solid #ffffff; animation: pulseWin 0.9s infinite alternate; }
 
-    .c4-cell.yellow {
-      background: radial-gradient(circle at 35% 35%, #fff099, var(--yellow) 60%, var(--yellow-dark));
-    }
-
-    .c4-cell.win {
-      outline: 4px solid #ffffff;
-      box-shadow: 0 0 16px #ffffff;
-      animation: pulseWin 0.9s infinite alternate;
-    }
-
-    /* 2. Tic-Tac-Toe */
+    /* Tic-Tac-Toe */
     .ttt-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -444,9 +362,8 @@
       background: #cbd5e1;
       padding: 12px;
       border-radius: 18px;
-      max-width: 360px;
+      max-width: 340px;
       margin: 0 auto;
-      width: 100%;
     }
 
     .ttt-cell {
@@ -456,21 +373,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.1rem;
+      font-size: 2.8rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-      user-select: none;
     }
 
     .ttt-cell.x { color: var(--red); }
     .ttt-cell.o { color: var(--blue); }
-    .ttt-cell.win {
-      background: #fef08a;
-      animation: pulseWin 0.9s infinite alternate;
-    }
+    .ttt-cell.win { background: #fef08a; }
 
-    /* 3. Memory Match */
+    /* Memory */
     .memory-stats {
       display: flex;
       justify-content: space-between;
@@ -484,7 +396,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      width: 100%;
     }
 
     .mem-card {
@@ -492,18 +403,14 @@
       border-radius: 14px;
       background: linear-gradient(145deg, #3b82f6, #1d4ed8);
       color: #fff;
-      font-size: 2.1rem;
+      font-size: 1.9rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
       user-select: none;
-      transition: transform 0.15s;
     }
-
-    .mem-card:active { transform: scale(0.95); }
 
     .mem-card.revealed {
       background: #ffffff;
@@ -511,28 +418,15 @@
       border: 3px solid #93c5fd;
     }
 
-    .mem-card.matched-1 {
-      background: #fee2e2;
-      border: 3px solid var(--red);
-    }
+    .mem-card.matched-1 { background: #fee2e2; border: 3px solid var(--red); }
+    .mem-card.matched-2 { background: #fef9c3; border: 3px solid var(--yellow-dark); }
+    .mem-label { font-size: 0.66rem; font-weight: 800; margin-top: 2px; color: var(--text-muted); }
 
-    .mem-card.matched-2 {
-      background: #fef9c3;
-      border: 3px solid var(--yellow-dark);
-    }
-
-    .mem-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      margin-top: 2px;
-      color: var(--text-muted);
-    }
-
-    /* 4. Dots and Boxes */
+    /* Dots & Boxes */
     .dab-stats {
       display: flex;
       justify-content: space-between;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       margin-bottom: 10px;
       color: var(--text-muted);
@@ -540,359 +434,202 @@
 
     .dab-board {
       display: grid;
-      grid-template-columns: 18px 1fr 18px 1fr 18px 1fr 18px 1fr 18px;
-      grid-template-rows: 18px 54px 18px 54px 18px 54px 18px 54px 18px;
+      grid-template-columns: 16px 1fr 16px 1fr 16px 1fr 16px 1fr 16px;
+      grid-template-rows: 16px 48px 16px 48px 16px 48px 16px 48px 16px;
       align-items: center;
       justify-items: center;
-      max-width: 340px;
+      max-width: 320px;
       margin: 0 auto;
       background: #f8fafc;
-      padding: 14px;
-      border-radius: 18px;
+      padding: 12px;
+      border-radius: 16px;
       border: 2px solid #cbd5e1;
       user-select: none;
     }
 
-    .dab-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #102a43;
-      z-index: 2;
-    }
-
-    .dab-hedge {
-      width: 100%;
-      height: 14px;
-      border-radius: 8px;
-      background: #e2e8f0;
-      cursor: pointer;
-      transition: background-color 0.15s, transform 0.1s;
-    }
-
-    .dab-hedge:hover:not(.taken) { background: #93c5fd; }
-
-    .dab-vedge {
-      width: 14px;
-      height: 100%;
-      border-radius: 8px;
-      background: #e2e8f0;
-      cursor: pointer;
-      transition: background-color 0.15s, transform 0.1s;
-    }
-
-    .dab-vedge:hover:not(.taken) { background: #93c5fd; }
-
+    .dab-dot { width: 14px; height: 14px; border-radius: 50%; background: #102a43; }
+    .dab-hedge { width: 100%; height: 12px; border-radius: 8px; background: #e2e8f0; cursor: pointer; }
+    .dab-vedge { width: 12px; height: 100%; border-radius: 8px; background: #e2e8f0; cursor: pointer; }
     .dab-hedge.p1, .dab-vedge.p1 { background: var(--red); cursor: default; }
     .dab-hedge.p2, .dab-vedge.p2 { background: var(--yellow-dark); cursor: default; }
-
-    .dab-box {
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 1.15rem;
-      color: #fff;
-      transition: background-color 0.2s;
-    }
-
+    .dab-box { width: 100%; height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; }
     .dab-box.p1 { background: rgba(225, 45, 57, 0.85); }
     .dab-box.p2 { background: rgba(222, 145, 29, 0.88); }
 
-    /* 5. Hangman / Emoji Word Guess */
+    /* Word Guess & Wordrace */
     .hm-container { text-align: center; }
-
-    .lang-toggle-bar {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .lang-pill-btn {
-      border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .lang-pill-btn.active {
-      background: #dbeafe;
-      border-color: var(--blue);
-      color: #1e3a8a;
-    }
-
-    .hm-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      gap: 10px;
-      margin-bottom: 10px;
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 10px;
-    }
-
-    .hm-emoji-clue { font-size: 3.2rem; line-height: 1.1; }
-    .hm-balloons { font-size: 1.45rem; letter-spacing: 2px; margin-top: 4px; }
-    .hm-hint-text { font-size: 0.96rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
-
-    .hm-word-slots {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .hm-word-slots.rtl { direction: rtl; }
-
+    .hm-emoji-clue { font-size: 2.6rem; line-height: 1.1; margin-bottom: 6px; }
+    .hm-hint-text { font-size: 0.9rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
+    .hm-word-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; }
     .hm-slot {
-      width: 36px;
-      height: 46px;
-      border-bottom: 4px solid #1e3a8a;
-      background: #f0f9ff;
-      border-radius: 8px 8px 0 0;
-      font-size: 1.65rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-main);
+      width: 34px; height: 42px; border-bottom: 4px solid #1e3a8a; background: #f0f9ff;
+      border-radius: 8px 8px 0 0; font-size: 1.45rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
     }
-
-    .hm-slot.missed { color: var(--red); border-bottom-color: var(--red); }
-
-    .hm-keyboard {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-
-    .hm-keyboard.rtl {
-      direction: rtl;
-      grid-template-columns: repeat(9, 1fr);
-    }
-
+    .hm-keyboard { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; }
     .hm-key {
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 9px 0;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--text-main);
-      cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px;
+      padding: 8px 0; font-size: 0.96rem; font-weight: 800; cursor: pointer;
     }
+    .hm-key.good { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .hm-key.bad { background: #fee2e2; border-color: #ef4444; color: #991b1b; opacity: 0.55; }
 
-    .hm-key:active { transform: scale(0.94); }
-    .hm-key.good { background: #dcfce7; border-color: #16a34a; color: #166534; cursor: default; }
-    .hm-key.bad { background: #fee2e2; border-color: #ef4444; color: #991b1b; opacity: 0.55; cursor: default; }
-    .hm-key:disabled { cursor: not-allowed; }
-
-    .hm-actions-row {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .hm-custom-box {
-      background: #fffbeb;
-      border: 2px dashed #f59e0b;
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    /* 6. Checkers */
+    /* Checkers */
     .chk-board {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
-      border: 4px solid #334e68;
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      max-width: 400px;
+      max-width: 360px;
       margin: 0 auto;
-      width: 100%;
+      border: 3px solid #1e3a8a;
+      border-radius: 12px;
+      overflow: hidden;
     }
-
     .chk-sq {
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      position: relative;
-    }
-
-    .chk-sq.light { background: #f0f4f8; }
-    .chk-sq.dark { background: #3b6998; }
-    .chk-sq.selected { background: #93c5fd !important; }
-
-    .chk-piece {
-      width: 78%;
-      height: 78%;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.35);
       user-select: none;
     }
-
-    .chk-piece.p1 {
-      background: radial-gradient(circle at 35% 35%, #ff7b7b, var(--red) 65%, var(--red-dark));
-      border: 2px solid #fff;
+    .chk-sq.light { background: #f1f5f9; }
+    .chk-sq.dark { background: #64748b; }
+    .chk-sq.selected { outline: 3px solid #f7c948; outline-offset: -3px; }
+    .chk-piece {
+      width: 74%; height: 74%; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 0.95rem;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
     }
+    .chk-piece.p1 { background: var(--red); }
+    .chk-piece.p2 { background: var(--yellow-dark); }
 
-    .chk-piece.p2 {
-      background: radial-gradient(circle at 35% 35%, #fff099, var(--yellow) 65%, var(--yellow-dark));
-      border: 2px solid #fff;
-    }
-
-    /* 7. Draw & Guess */
-    .drw-container { text-align: center; }
-
-    .drw-prompt-banner {
-      background: #eff6ff;
+    /* Draw & Guess */
+    .draw-canvas {
+      width: 100%;
+      max-width: 420px;
+      height: 220px;
       border: 2px solid #93c5fd;
       border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-weight: 800;
-      color: #1e3a8a;
-    }
-
-    .drw-canvas-wrap {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto 10px;
-      border: 3px solid #334e68;
-      border-radius: 16px;
-      overflow: hidden;
       background: #ffffff;
       touch-action: none;
-    }
-
-    #drawCanvas {
       display: block;
-      width: 100%;
-      height: 260px;
-      cursor: crosshair;
+      margin: 0 auto 10px;
     }
 
-    .drw-tools {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .color-swatch {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 3px solid #cbd5e1;
-      cursor: pointer;
-    }
-
-    .color-swatch.active {
-      border-color: #102a43;
-      transform: scale(1.12);
-    }
-
-    /* 8. Spot the Difference */
-    .sd-wrap { text-align: center; }
-    .sd-grids {
+    /* Spot Diff */
+    .sd-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 8px;
     }
     .sd-panel {
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       border-radius: 14px;
-      padding: 8px;
+      padding: 10px;
+      text-align: center;
     }
-    .sd-grid {
+    .sd-items {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 8px;
     }
-    .sd-cell {
-      aspect-ratio: 1 / 1;
-      background: #ffffff;
+    .sd-item {
+      font-size: 1.8rem;
+      background: #fff;
       border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      font-size: 1.7rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 12px;
+      padding: 8px;
       cursor: pointer;
       user-select: none;
     }
-    .sd-cell.found-1 { background: #fee2e2; border-color: var(--red); }
-    .sd-cell.found-2 { background: #fef9c3; border-color: var(--yellow-dark); }
+    .sd-item.found {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
 
-    /* 9. Wordrace in Hebrew */
-    .wr-wrap { text-align: center; direction: rtl; }
-    .wr-slots {
+    /* Math Quiz: Split by Operator (+-, *, /, %, mix) and Difficulty (Easy, Medium, Hard) */
+    .math-wrap { text-align: center; }
+    .math-controls-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .math-op-bar, .math-level-bar {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin: 10px 0 14px;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
-    .wr-slot {
-      width: 42px;
-      height: 48px;
-      border-radius: 10px;
-      border: 2px solid #2680c2;
-      background: #eff6ff;
-      font-size: 1.5rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .wr-tiles {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      max-width: 320px;
-      margin: 0 auto 12px;
-    }
-    .wr-tile {
-      background: #ffffff;
+    .math-op-btn {
       border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 10px 0;
-      font-size: 1.35rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.9rem;
       font-weight: 900;
+      color: var(--text-main);
       cursor: pointer;
     }
-    .wr-tile.used { opacity: 0.35; cursor: default; }
+    .math-op-btn.active {
+      background: #e0f2fe;
+      border-color: var(--blue);
+      color: #0c4a6e;
+    }
+    .math-lvl-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .math-lvl-btn.active {
+      background: #dbeafe;
+      border-color: var(--blue);
+      color: #1e3a8a;
+    }
+    .math-question-box {
+      background: #f0f9ff;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 18px 12px;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #102a43;
+      margin-bottom: 14px;
+    }
+    .math-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto 12px;
+    }
+    .math-opt-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 8px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+    .math-opt-btn:hover { border-color: var(--blue); background: #eff6ff; }
 
     @keyframes pulseWin {
       from { transform: scale(0.96); }
-      to { transform: scale(1.05); }
+      to { transform: scale(1.04); }
     }
 
     .emoji-bar {
@@ -903,13 +640,12 @@
     }
 
     .emoji-btn {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 6px 12px;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
 
     .game-controls { display: flex; gap: 10px; }
@@ -923,14 +659,11 @@
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       z-index: 1000;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
       transition: transform 0.25s ease;
       pointer-events: none;
-      max-width: 90vw;
-      text-align: center;
     }
 
     .toast.show { transform: translateX(-50%) translateY(0); }
@@ -938,48 +671,36 @@
     .floating-emoji {
       position: fixed;
       bottom: 80px;
-      font-size: 2.6rem;
+      font-size: 2.4rem;
       pointer-events: none;
       z-index: 999;
-      animation: floatUp 1.8s ease-out forwards;
+      animation: floatUp 1.7s ease-out forwards;
     }
 
     @keyframes floatUp {
       0% { opacity: 0; transform: translateY(20px) scale(0.7); }
       20% { opacity: 1; transform: translateY(0) scale(1.1); }
-      100% { opacity: 0; transform: translateY(-240px) scale(1.3); }
+      100% { opacity: 0; transform: translateY(-220px) scale(1.25); }
     }
 
     @media (max-width: 520px) {
-      body { padding: 10px; }
-      .card { padding: 14px; }
-      .title-row { font-size: 1.55rem; }
-      .hm-keyboard.rtl { grid-template-columns: repeat(6, 1fr); }
-      .c4-grid { gap: 5px; }
-      .mem-card { font-size: 1.75rem; }
-      .hm-slot { width: 30px; height: 40px; font-size: 1.35rem; }
-      .sd-grids { grid-template-columns: 1fr; }
-      .dab-board {
-        grid-template-columns: 14px 1fr 14px 1fr 14px 1fr 14px 1fr 14px;
-        grid-template-rows: 14px 46px 14px 46px 14px 46px 14px 46px 14px;
-      }
+      .game-switcher { grid-template-columns: repeat(2, 1fr); }
+      .sd-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast">Copied!</div>
+  <div id="toast" class="toast">Ready!</div>
 
   <div class="container">
     <div class="header">
-      <div class="title-row">
-        <span>🎮 סבא &amp; אני 🎮</span>
-      </div>
-      <div class="subtitle">9-in-1 Online Game Arcade — English &amp; עברית</div>
+      <div class="title-row"><span>🎮 סבא &amp; אני 🎮</span></div>
+      <div class="subtitle">10-in-1 Online Game Arcade — Play Together Anywhere</div>
     </div>
 
     <!-- LOBBY SCREEN -->
     <div id="lobbyScreen" class="card">
-      <div class="picker-title">1. Pick Which Game to Play Today (9 Games!):</div>
+      <div class="picker-title">1. Pick Which Game to Play Today (10 Games!):</div>
       <div class="game-grid" id="lobbyGameGrid">
         <div class="game-card selected" data-game="connect4">
           <div class="game-card-icon">🔴🟡</div>
@@ -989,7 +710,7 @@
         <div class="game-card" data-game="tictactoe">
           <div class="game-card-icon">❌⭕</div>
           <div class="game-card-name">Tic-Tac-Toe</div>
-          <div class="game-card-desc">Fast 3 in a row</div>
+          <div class="game-card-desc">Fast &amp; fun 3 in a row</div>
         </div>
         <div class="game-card" data-game="memory">
           <div class="game-card-icon">🦁🚀</div>
@@ -1002,19 +723,19 @@
           <div class="game-card-desc">Close boxes for bonus turns</div>
         </div>
         <div class="game-card" data-game="hangman">
-          <div class="game-card-icon">🎈🔤</div>
-          <div class="game-card-name">Word Guess (EN / עב)</div>
-          <div class="game-card-desc">All 27 Hebrew letters + English</div>
+          <div class="game-card-icon">🔤עב</div>
+          <div class="game-card-name">Word Guess (EN/עב)</div>
+          <div class="game-card-desc">English &amp; עברית (27 letters)</div>
         </div>
         <div class="game-card" data-game="checkers">
-          <div class="game-card-icon">👑🔴</div>
+          <div class="game-card-icon">♟️👑</div>
           <div class="game-card-name">Checkers</div>
-          <div class="game-card-desc">Free play — no forced hint dots</div>
+          <div class="game-card-desc">Free-play moves &amp; kings</div>
         </div>
-        <div class="game-card" data-game="drawing">
-          <div class="game-card-icon">🎨✏️</div>
-          <div class="game-card-name">Draw &amp; Guess (EN / עב)</div>
-          <div class="game-card-desc">Live canvas in English &amp; עברית</div>
+        <div class="game-card" data-game="draw">
+          <div class="game-card-icon">🎨🖌️</div>
+          <div class="game-card-name">Draw &amp; Guess (EN/עב)</div>
+          <div class="game-card-desc">Draw &amp; guess on screen</div>
         </div>
         <div class="game-card" data-game="spotdiff">
           <div class="game-card-icon">🔍👀</div>
@@ -1022,88 +743,62 @@
           <div class="game-card-desc">Tap the 3 changed items</div>
         </div>
         <div class="game-card" data-game="wordrace">
-          <div class="game-card-icon">⚡🇮🇱</div>
+          <div class="game-card-icon">⚡IL</div>
           <div class="game-card-name">Wordrace (עברית)</div>
-          <div class="game-card-desc">מירוץ מילים בעברית</div>
+          <div class="game-card-desc">מרוץ מילים בעברית</div>
+        </div>
+        <div class="game-card" data-game="math">
+          <div class="game-card-icon">🔢➕</div>
+          <div class="game-card-name">Math Quiz</div>
+          <div class="game-card-desc">+- , * , / , % • Varied &amp; Leveled</div>
         </div>
       </div>
 
       <div class="section-box">
-        <h2>2. Start Online Room — סבא</h2>
-        <p>Create a room and send the link or 4-letter code. You can switch between all 9 games anytime inside the room!</p>
+        <h2>2. Start Room — סבא</h2>
+        <p>Create an online room and share the 4-letter code or link so your grandson can tap his own buttons from anywhere!</p>
         <div class="input-row">
           <input id="p1NameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: סבא)" />
+          <input id="kidNameInput" type="text" dir="auto" maxlength="16" placeholder="Second Player (default: Grandchild)" />
         </div>
         <button id="createRoomBtn" class="btn btn-red">✨ Create Online Room</button>
       </div>
 
-      <div class="divider">OR JOIN GRANDPA'S ROOM</div>
-
-      <div class="section-box">
+      <div id="onlineJoinBox" class="section-box" style="margin-top:12px;">
         <h2>Join Online Game</h2>
         <p>Enter your name and the 4-letter room code.</p>
         <div class="input-row">
-          <input id="kidNameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name" />
-          <input id="roomCodeInput" class="code-input" type="text" maxlength="4" placeholder="CODE" />
+          <input id="joinNameInput" type="text" dir="auto" maxlength="16" placeholder="Your Name (default: Grandchild)" />
+          <input id="joinCodeInput" type="text" maxlength="4" placeholder="CODE" style="text-transform:uppercase;letter-spacing:0.2em;font-weight:900;" />
         </div>
         <button id="joinRoomBtn" class="btn btn-blue">🚀 Join Room</button>
       </div>
 
-      <div class="divider">OR PLAY ON ONE DEVICE</div>
-
-      <div class="section-box">
-        <h2>Same Screen (2 Players)</h2>
-        <p>Take turns on this phone, tablet, or computer.</p>
-        <button id="localPlayBtn" class="btn btn-teal">🕹️ Play on This Device</button>
-      </div>
-    </div>
-
-    <!-- WAITING SCREEN -->
-    <div id="waitingScreen" class="card hidden">
-      <div class="waiting-box">
-        <h2>Waiting for your grandchild to join...</h2>
-        <div id="waitingGameBadge" style="font-weight:800; color:#1e3a8a; margin-bottom:4px;">Selected Game: Connect 4</div>
-        <div id="roomCodeDisplay" class="room-code-display">----</div>
-        <p>Share this code or link:</p>
-        <div class="waiting-actions">
+      <div id="waitingBox" class="section-box hidden" style="margin-top:12px;background:#fffbeb;border-color:#f59e0b;">
+        <h2>Waiting for second player to join...</h2>
+        <div id="roomCodeDisplay" style="font-size:2rem;font-weight:900;letter-spacing:0.25em;color:#1e3a8a;margin:8px 0;">----</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
           <button id="copyCodeBtn" class="btn btn-gray btn-sm">📋 Copy Code</button>
           <button id="copyLinkBtn" class="btn btn-blue btn-sm">🔗 Copy Link</button>
           <button id="cancelWaitBtn" class="btn btn-gray btn-sm">↩ Back</button>
         </div>
-        <div id="hostStatusText" class="status-pill">Connecting to game server...</div>
+        <div id="waitStatusText" style="margin-top:10px;font-size:0.86rem;font-weight:700;color:#486581;">Connecting to server...</div>
       </div>
     </div>
 
     <!-- GAME SCREEN -->
     <div id="gameScreen" class="game-screen hidden">
       <div class="game-switcher" id="inGameSwitcher">
-        <button class="switch-btn active" data-game="connect4">
-          <span class="switch-icon">🔴🟡</span><span>Connect 4</span>
-        </button>
-        <button class="switch-btn" data-game="tictactoe">
-          <span class="switch-icon">❌⭕</span><span>Tic-Tac-Toe</span>
-        </button>
-        <button class="switch-btn" data-game="memory">
-          <span class="switch-icon">🦁🚀</span><span>Memory</span>
-        </button>
-        <button class="switch-btn" data-game="dots">
-          <span class="switch-icon">🟦🟨</span><span>Dots &amp; Boxes</span>
-        </button>
-        <button class="switch-btn" data-game="hangman">
-          <span class="switch-icon">🎈🔤</span><span>Word (EN/עב)</span>
-        </button>
-        <button class="switch-btn" data-game="checkers">
-          <span class="switch-icon">👑🔴</span><span>Checkers</span>
-        </button>
-        <button class="switch-btn" data-game="drawing">
-          <span class="switch-icon">🎨✏️</span><span>Draw (EN/עב)</span>
-        </button>
-        <button class="switch-btn" data-game="spotdiff">
-          <span class="switch-icon">🔍👀</span><span>Spot Diff</span>
-        </button>
-        <button class="switch-btn" data-game="wordrace">
-          <span class="switch-icon">⚡🇮🇱</span><span>Wordrace עב</span>
-        </button>
+        <button class="switch-btn active" data-game="connect4"><span class="switch-icon">🔴🟡</span><span>Connect 4</span></button>
+        <button class="switch-btn" data-game="tictactoe"><span class="switch-icon">❌⭕</span><span>Tic-Tac-Toe</span></button>
+        <button class="switch-btn" data-game="memory"><span class="switch-icon">🦁🚀</span><span>Memory</span></button>
+        <button class="switch-btn" data-game="dots"><span class="switch-icon">🟦🟨</span><span>Dots &amp; Boxes</span></button>
+        <button class="switch-btn" data-game="hangman"><span class="switch-icon">🔤עב</span><span>Word (EN/עב)</span></button>
+        <button class="switch-btn" data-game="checkers"><span class="switch-icon">♟️👑</span><span>Checkers</span></button>
+        <button class="switch-btn" data-game="draw"><span class="switch-icon">🎨🖌️</span><span>Draw (EN/עב)</span></button>
+        <button class="switch-btn" data-game="spotdiff"><span class="switch-icon">🔍👀</span><span>Spot Diff</span></button>
+        <button class="switch-btn" data-game="wordrace"><span class="switch-icon">⚡IL</span><span>Wordrace עב</span></button>
+        <button class="switch-btn" data-game="math"><span class="switch-icon">🔢➕</span><span>Math</span></button>
       </div>
 
       <div class="scoreboard">
@@ -1143,11 +838,12 @@
       tictactoe: 'Tic-Tac-Toe',
       memory: 'Memory Match',
       dots: 'Dots & Boxes',
-      hangman: 'Emoji Word Guess (EN / עברית)',
+      hangman: 'Word Guess (EN/עב)',
       checkers: 'Checkers',
-      drawing: 'Draw & Guess (EN / עברית)',
+      draw: 'Draw & Guess (EN/עב)',
       spotdiff: 'Spot the Difference',
-      wordrace: 'Wordrace (עברית)'
+      wordrace: 'Wordrace (עברית)',
+      math: 'Math Quiz'
     };
 
     const MEMORY_PAIRS = [
@@ -1164,635 +860,53 @@
     const HANGMAN_WORDS_EN = [
       { word: 'ELEPHANT', emoji: '🐘', hint: 'A huge gray animal with a trunk' },
       { word: 'DINOSAUR', emoji: '🦖', hint: 'A giant reptile from long ago' },
-      { word: 'ASTRONAUT', emoji: '🧑‍🚀', hint: 'Someone who flies to space' },
-      { word: 'PINEAPPLE', emoji: '🍍', hint: 'A spiky yellow tropical fruit' },
       { word: 'RAINBOW', emoji: '🌈', hint: 'Colorful arc in the sky after rain' },
-      { word: 'SUBMARINE', emoji: '🚢', hint: 'A boat that travels underwater' },
-      { word: 'BUTTERFLY', emoji: '🦋', hint: 'Colorful insect that used to be a caterpillar' },
-      { word: 'CHOCOLATE', emoji: '🍫', hint: 'A sweet brown treat' },
-      { word: 'KANGAROO', emoji: '🦘', hint: 'An animal from Australia that hops' },
-      { word: 'VOLCANO', emoji: '🌋', hint: 'A mountain with hot lava' },
-      { word: 'PENGUIN', emoji: '🐧', hint: 'A black-and-white bird that loves ice' },
-      { word: 'TREASURE', emoji: '💎', hint: 'Gold and jewels hidden in a chest' },
-      { word: 'HELICOPTER', emoji: '🚁', hint: 'A flying machine with spinning blades on top' },
-      { word: 'WATERMELON', emoji: '🍉', hint: 'Big green fruit that is red and juicy inside' },
       { word: 'DOLPHIN', emoji: '🐬', hint: 'A smart ocean animal that jumps in waves' },
-      { word: 'SPACESHIP', emoji: '🚀', hint: 'A rocket that blasts off to the moon' },
-      { word: 'PANCAKES', emoji: '🥞', hint: 'Yummy round breakfast cakes with syrup' },
       { word: 'GIRAFFE', emoji: '🦒', hint: 'Tall animal with a super long neck' }
     ];
 
     const HANGMAN_WORDS_HE = [
-  { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
-  { word: 'דינוזאור', emoji: '🦖', hint: 'זוחל ענק שחי פעם מזמן' },
-  { word: 'אבטיח', emoji: '🍉', hint: 'פרי קיץ גדול, ירוק מבחוץ ואדום מבפנים' },
-  { word: 'קשת', emoji: '🌈', hint: 'מופיעה בשמיים בצבעים אחרי הגשם' },
-  { word: 'פרפר', emoji: '🦋', hint: 'חרק צבעוני שפעם היה זחל' },
-  { word: 'שוקולד', emoji: '🍫', hint: 'ממתק חום ומתוק' },
-  { word: 'פינגווין', emoji: '🐧', hint: 'ציפור בשחור-לבן שאוהבת קרח' },
-  { word: 'דולפין', emoji: '🐬', hint: 'חיה חכמה בים שקופצת בגלים' },
-  { word: 'חללית', emoji: '🚀', hint: 'טסה לחלל ולירח' },
-  { word: 'גלידה', emoji: '🍦', hint: 'קינוח קר ומתוק בגביע' },
-  { word: 'רכבת', emoji: '🚂', hint: 'נוסעת על פסים עם קרונות' },
-  { word: 'אריה', emoji: '🦁', hint: 'מלך החיות עם רעמה' },
-  { word: 'תפוח', emoji: '🍎', hint: 'פרי אדום או ירוק ומתוק' },
-  { word: 'כלב', emoji: '🐶', hint: 'חברו הטוב ביותר של האדם' },
-  { word: 'חתול', emoji: '🐱', hint: 'חיה שאומרת מיאו' },
-  { word: 'שמש', emoji: '☀️', hint: 'מאירה ומחממת אותנו ביום' },
-  { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
-  { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' },
-  { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
-  { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' },
-  { word: 'כדור', emoji: '⚽', hint: 'משחקים איתו ברגל או בכדורסל' },
-  { word: 'מטוס', emoji: '✈️', hint: 'טס גבוה בשמיים עם כנפיים' },
-  { word: 'אונייה', emoji: '🚢', hint: 'כלי שיט גדול ששט בים' },
-  { word: 'כוכב', emoji: '⭐', hint: 'מנצנץ בשמיים בלילה' },
-  { word: 'לב', emoji: '❤️', hint: 'סימן של אהבה' },
-  { word: 'פרח', emoji: '🌸', hint: 'צומח בגינה עם עלי כותרת' },
-  { word: 'ציפור', emoji: '🐦', hint: 'עפה בשמיים ושרה בבוקר' },
-  { word: 'דבורה', emoji: '🐝', hint: 'מכינה דבש ומזמזמת' },
-  { word: 'צפרדע', emoji: '🐸', hint: 'קופצת ליד המים ואומרת קווה-קווה' },
-  { word: 'קוף', emoji: '🐒', hint: 'אוהב בננות ומטפס על עצים' },
-  { word: 'ארנב', emoji: '🐇', hint: 'קופץ מהר ואוהב גזר' },
-  { word: 'עכבר', emoji: '🐭', hint: 'קטן ומהיר, אוהב גבינה' },
-  { word: 'תרנגול', emoji: '🐓', hint: 'קורא קוקוריקו בבוקר' },
-  { word: 'פרה', emoji: '🐄', hint: 'נותנת חלב ואומרת מו' },
-  { word: 'כבשה', emoji: '🐑', hint: 'בעלת צמר רך ואומרת מה' },
-  { word: 'ברווז', emoji: '🦆', hint: 'שוחה בבריכה ואומר גע-גע' },
-  { word: 'ינשוף', emoji: '🦉', hint: 'ציפור שערה בלילה' },
-  { word: 'נחש', emoji: '🐍', hint: 'זוחל ארוך בלי רגליים' },
-  { word: 'צב', emoji: '🐢', hint: 'הולך לאט עם שריון על הגב' },
-  { word: 'לוויתן', emoji: '🐋', hint: 'החיה הכי גדולה באוקיינוס' },
-  { word: 'סרטן', emoji: '🦀', hint: 'הולך הצידה בחוף הים עם צבתות' },
-  { word: 'בננה', emoji: '🍌', hint: 'פרי צהוב ומאורך שקופים אוהבים' },
-  { word: 'תפוז', emoji: '🍊', hint: 'פרי הדר כתום ועסיסי' },
-  { word: 'אגס', emoji: '🍐', hint: 'פרי מתוק שרחב יותר למטה' },
-  { word: 'ענבים', emoji: '🍇', hint: 'אשכול פירות קטנים ומתוקים' },
-  { word: 'תות', emoji: '🍓', hint: 'פרי אדום ומתוק עם נקודות' },
-  { word: 'עוגה', emoji: '🎂', hint: 'אוכלים בימי הולדת עם נרות' },
-  { word: 'פיצה', emoji: '🍕', hint: 'מאפה עגול עם גבינה ורוטב עגבניות' },
-  { word: 'מכונית', emoji: '🚗', hint: 'נוסעת על הכביש עם ארבעה גלגלים' },
-  { word: 'אוטובוס', emoji: '🚌', hint: 'כלי רכב גדול שמסיע הרבה נוסעים' },
-  { word: 'משאית', emoji: '🚚', hint: 'רכב גדול שמוביל מטענים' },
-  { word: 'סירה', emoji: '⛵', hint: 'שט על המים באגם או בים' },
-  { word: 'בית', emoji: '🏠', hint: 'מקום לגור בו עם קירות וגג' },
-  { word: 'ספר', emoji: '📚', hint: 'יש בו דפים, מילים וסיפורים' },
-  { word: 'עיפרון', emoji: '✏️', hint: 'כותבים ומציירים איתו על נייר' },
-  { word: 'מפתח', emoji: '🔑', hint: 'פותח דלתות ומנעולים' },
-  { word: 'שעון', emoji: '⏰', hint: 'מראה לנו מה השעה' },
-  { word: 'מטרית', emoji: '☔', hint: 'מגינה עלינו מפני הגשם' },
-  { word: 'כובע', emoji: '🧢', hint: 'חובשים על הראש מפני השמש' },
-  { word: 'נעל', emoji: '👟', hint: 'נועלים על הרגל לפני שיוצאים' },
-  { word: 'גמל', emoji: '🐪', hint: 'חי במדבר עם דבשת' },
-  { word: 'סוס', emoji: '🐴', hint: 'דוהר מהר בשדה' },
-  { word: 'דבש', emoji: '🍯', hint: 'מתוק ומכינות אותו דבורים' },
-  { word: 'לחם', emoji: '🍞', hint: 'אופים אותו בתנור' },
-  { word: 'מים', emoji: '💧', hint: 'שותים אותם כשצמאים' },
-  { word: 'זברה', emoji: '🦓', hint: 'חיה עם פסים שחורים ולבנים' },
-  { word: 'גירפה', emoji: '🦒', hint: 'חיה גבוהה מאוד עם צוואר ארוך' },
-  { word: 'קנגורו', emoji: '🦘', hint: 'חיה שקופצת בניתורים גדולים' },
-  { word: 'דוב', emoji: '🐻', hint: 'חיה גדולה ופרוותית' },
-  { word: 'שועל', emoji: '🦊', hint: 'חיה ערמומית עם זנב עבה' },
-  { word: 'זאב', emoji: '🐺', hint: 'מיילל בלילה ביער' },
-  { word: 'נמר', emoji: '🐆', hint: 'חתול גדול ומהיר עם חברבורות' },
-  { word: 'חזיר', emoji: '🐷', hint: 'חיה ורודה שאומרת אוינק' },
-  { word: 'תרנגולת', emoji: '🐔', hint: 'מטילה ביצים בלול' },
-  { word: 'אפרוח', emoji: '🐥', hint: 'גוזל צהוב ורך' },
-  { word: 'טווס', emoji: '🦚', hint: 'ציפור עם זנב נוצות צבעוני' },
-  { word: 'תוכי', emoji: '🦜', hint: 'ציפור צבעונית שיודעת לחקות קולות' },
-  { word: 'ברבור', emoji: '🦢', hint: 'ציפור לבנה ואלגנטית באגם' },
-  { word: 'יונה', emoji: '🕊️', hint: 'ציפור לבנה שמסמלת שלום' },
-  { word: 'נשר', emoji: '🦅', hint: 'עוף דורס גדול שעף גבוה' },
-  { word: 'עטלף', emoji: '🦇', hint: 'יונק מעופף שפעיל בלילה' },
-  { word: 'קיפוד', emoji: '🦔', hint: 'חיה קטנה מכוסה קוצים' },
-  { word: 'סנאי', emoji: '🐿️', hint: 'אוהב אגוזים ומטפס על עצים' },
-  { word: 'חילזון', emoji: '🐌', hint: 'הולך לאט מאוד עם בית על הגב' },
-  { word: 'נמלה', emoji: '🐜', hint: 'חרק קטן וחרוץ שעובד בקבוצה' },
-  { word: 'חיפושית', emoji: '🐞', hint: 'חיפושית אדומה עם נקודות שחורות' },
-  { word: 'עכביש', emoji: '🕷️', hint: 'טווה קורים עם שמונה רגליים' },
-  { word: 'תמנון', emoji: '🐙', hint: 'חיה ימית עם שמונה זרועות' },
-  { word: 'כריש', emoji: '🦈', hint: 'דג טורף גדול באוקיינוס' },
-  { word: 'מדוזה', emoji: '🪼', hint: 'חיה שקופה ורכה שצפה במים' },
-  { word: 'צדף', emoji: '🐚', hint: 'נמצא בחוף הים' },
-  { word: 'אבנים', emoji: '🪨', hint: 'נמצאות על הקרקע או בשביל' },
-  { word: 'הר', emoji: '⛰️', hint: 'מקום גבוה מאוד בטבע' },
-  { word: 'חוף', emoji: '🏖️', hint: 'חול, שמש וים' },
-  { word: 'אי', emoji: '🏝️', hint: 'פיסת יבשה מוקפת מים מכל הצדדים' },
-  { word: 'מדבר', emoji: '🏜️', hint: 'מקום חם ויבש עם חול' },
-  { word: 'יער', emoji: '🌲', hint: 'מקום עם המון עצים' },
-  { word: 'נהר', emoji: '🏞️', hint: 'מים שזורמים במסלול ארוך' },
-  { word: 'אגם', emoji: '🌊', hint: 'מקור מים מתוקים מוקף יבשה' },
-  { word: 'שלג', emoji: '❄️', hint: 'קר ולבן, יורד בחורף' },
-  { word: 'ברק', emoji: '⚡', hint: 'הבזק אור בשמיים בסערה' },
-  { word: 'ענן', emoji: '☁️', hint: 'לבן או אפור בשמיים' },
-  { word: 'רוח', emoji: '💨', hint: 'מניעה את העלים והעצים' },
-  { word: 'אש', emoji: '🔥', hint: 'חמה ומאירה' },
-  { word: 'לימון', emoji: '🍋', hint: 'פרי הדר צהוב וחמוץ' },
-  { word: 'אפרסק', emoji: '🍑', hint: 'פרי קיץ רך ומתוק' },
-  { word: 'דובדבן', emoji: '🍒', hint: 'פרי קטן ואדום עם גלעין' },
-  { word: 'מנגו', emoji: '🥭', hint: 'פרי טרופי מתוק וריחני' },
-  { word: 'אננס', emoji: '🍍', hint: 'פרי צהוב עם כתר עלים למעלה' },
-  { word: 'קוקוס', emoji: '🥥', hint: 'פרי קשה מבחוץ עם מים בפנים' },
-  { word: 'גזר', emoji: '🥕', hint: 'ירק כתום שארנבים אוהבים' },
-  { word: 'מלפפון', emoji: '🥒', hint: 'ירק ירוק ורענן לסלט' },
-  { word: 'עגבנייה', emoji: '🍅', hint: 'ירק אדום ועגול' },
-  { word: 'בצל', emoji: '🧅', hint: 'ירק עם שכבות שחותכים למטבח' },
-  { word: 'תירס', emoji: '🌽', hint: 'קלח צהוב מלא גרעינים' },
-  { word: 'פטרייה', emoji: '🍄', hint: 'צומחת ביער אחרי הגשם' },
-  { word: 'אגוז', emoji: '🥜', hint: 'פרי יבש וקשה בקליפה' },
-  { word: 'דבשון', emoji: '🍯', hint: 'צנצנת מתוקה של דבש' },
-  { word: 'חלב', emoji: '🥛', hint: 'משקה לבן ובריא' },
-  { word: 'מיץ', emoji: '🧃', hint: 'משקה מתוק מפירות' },
-  { word: 'קפה', emoji: '☕', hint: 'משקה חם שמבוגרים שותים בבוקר' },
-  { word: 'תה', emoji: '🍵', hint: 'משקה חם עם עלים או נענע' },
-  { word: 'מרק', emoji: '🍲', hint: 'אוכל חם בקערה, נהדר בחורף' },
-  { word: 'סלט', emoji: '🥗', hint: 'ירקות חתוכים בקערה' },
-  { word: 'אורז', emoji: '🍚', hint: 'גרגרים לבנים שמבשלים לארוחה' },
-  { word: 'פסטה', emoji: '🍝', hint: 'מאכל איטלקי טעים' },
-  { word: 'ביצה', emoji: '🥚', hint: 'יש לה קליפה ואוכלים אותה לארוחת בוקר' },
-  { word: 'גבינה', emoji: '🧀', hint: 'מוצר חלב טעים' },
-  { word: 'עוף', emoji: '🍗', hint: 'מאכל חם לארוחת צהריים' },
-  { word: 'דגים', emoji: '🐟', hint: 'מאכל מהים' },
-  { word: 'סוכרייה', emoji: '🍬', hint: 'ממתק קטן ומתוק' },
-  { word: 'עוגיות', emoji: '🍪', hint: 'מאפים קטנים ומתוקים' },
-  { word: 'פופקורן', emoji: '🍿', hint: 'חטיף תירס תפוח לסרט' },
-  { word: 'אופנוע', emoji: '🏍️', hint: 'כלי רכב מהיר על שני גלגלים' },
-  { word: 'קורקינט', emoji: '🛴', hint: 'נוסעים עליו בעמידה ודוחפים ברגל' },
-  { word: 'מסוק', emoji: '🚁', hint: 'כלי טיס עם להבים שמסתובבים למעלה' },
-  { word: 'רקטה', emoji: '🚀', hint: 'טסה מהר מאוד לחלל' },
-  { word: 'טרקטור', emoji: '🚜', hint: 'רכב כבד שעובד בשדות' },
-  { word: 'אמבולנס', emoji: '🚑', hint: 'רכב הצלה עם סירנה' },
-  { word: 'כבאי', emoji: '🚒', hint: 'משאית אדומה שמכבה שריפות' },
-  { word: 'משטרה', emoji: '🚓', hint: 'רכב של שוטרים' },
-  { word: 'מונית', emoji: '🚕', hint: 'מכונית שמסיעה נוסעים בתשלום' },
-  { word: 'גשר', emoji: '🌉', hint: 'עובר מעל כביש, נחל או תהום' },
-  { word: 'דרך', emoji: '🛣️', hint: 'מסלול שמוביל ממקום למקום' },
-  { word: 'תחנה', emoji: '🚉', hint: 'מקום שבו עוצרים אוטובוס או רכבת' },
-  { word: 'נמל', emoji: '⚓', hint: 'מקום שבו עוגנות אוניות וסירות' },
-  { word: 'עיר', emoji: '🏙️', hint: 'מקום גדול עם בניינים ורחובות' },
-  { word: 'כפר', emoji: '🏡', hint: 'יישוב קטן ושקט' },
-  { word: 'חדר', emoji: '🚪', hint: 'חלק בתוך הבית' },
-  { word: 'דלת', emoji: '🚪', hint: 'פותחים וסוגרים כדי להיכנס או לצאת' },
-  { word: 'חלון', emoji: '🪟', hint: 'זכוכית בקיר שמכניסה אור ונוף' },
-  { word: 'מיטה', emoji: '🛏️', hint: 'ישנים עליה בלילה' },
-  { word: 'כיסא', emoji: '🪑', hint: 'יושבים עליו' },
-  { word: 'שולחן', emoji: '🪑', hint: 'אוכלים או עובדים עליו' },
-  { word: 'מנורה', emoji: '💡', hint: 'נותנת אור בחדר' },
-  { word: 'טלוויזיה', emoji: '📺', hint: 'צופים בה בתוכניות ובסרטים' },
-  { word: 'מחשב', emoji: '💻', hint: 'מכשיר שעובדים ומשחקים בו' },
-  { word: 'טלפון', emoji: '📱', hint: 'מתקשרים ושולחים הודעות' },
-  { word: 'מצלמה', emoji: '📷', hint: 'מצלמים בה תמונות' },
-  { word: 'גיטרה', emoji: '🎸', hint: 'כלי נגינה עם מיתרים' },
-  { word: 'פסנתר', emoji: '🎹', hint: 'כלי נגינה עם קלידים שחורים ולבנים' },
-  { word: 'תוף', emoji: '🥁', hint: 'כלי נגינה שמכים עליו במקלות' },
-  { word: 'חצוצרה', emoji: '🎺', hint: 'כלי נשיפה מתכתי' },
-  { word: 'כינור', emoji: '🎻', hint: 'כלי נגינה עם קשת ומיתרים' },
-  { word: 'שיר', emoji: '🎵', hint: 'מנגינה ששרים' },
-  { word: 'ריקוד', emoji: '💃', hint: 'זזים לפי הקצב והמוזיקה' },
-  { word: 'ציור', emoji: '🎨', hint: 'תמונה שמציירים בצבעים' },
-  { word: 'מכחול', emoji: '🖌️', hint: 'צובעים איתו על בד או נייר' },
-  { word: 'מספריים', emoji: '✂️', hint: 'גוזרים איתם נייר' },
-  { word: 'דבק', emoji: '🧴', hint: 'מדביקים איתו חלקים יחד' },
-  { word: 'מחברת', emoji: '📓', hint: 'כותבים בה שיעורים ורעיונות' },
-  { word: 'עט', emoji: '🖊️', hint: 'כותבים איתו בדיו' },
-  { word: 'תיק', emoji: '🎒', hint: 'לוקחים לבית הספר או לטיול' },
-  { word: 'מזוודה', emoji: '🧳', hint: 'אורזים בה בגדים לנסיעה' },
-  { word: 'כרטיס', emoji: '🎟️', hint: 'נכנסים איתו להצגה, סרט או נסיעה' },
-  { word: 'מטבע', emoji: '🪙', hint: 'כסף עגול ממתכת' },
-  { word: 'שטר', emoji: '💵', hint: 'כסף מנייר' },
-  { word: 'אוצר', emoji: '💎', hint: 'דברים יקרים וחשובים שמוצאים' },
-  { word: 'כתר', emoji: '👑', hint: 'חובשים על הראש למלך או מלכה' },
-  { word: 'יהלום', emoji: '💎', hint: 'אבן יקרה ונוצצת' },
-  { word: 'טבעת', emoji: '💍', hint: 'עונדים על האצבע' },
-  { word: 'מתנה', emoji: '🎁', hint: 'עטופה יפה ונותנים באהבה' },
-  { word: 'בלון', emoji: '🎈', hint: 'ממלאים באוויר או בהליום למסיבה' },
-  { word: 'מסיבה', emoji: '🎉', hint: 'חוגגים בה עם חברים ומשפחה' },
-  { word: 'חג', emoji: '🎊', hint: 'יום מיוחד עם מנהגים ושמחה' },
-  { word: 'שבת', emoji: '🕯️', hint: 'יום מנוחה ומפגש משפחתי' },
-  { word: 'משפחה', emoji: '👨‍👩‍👧‍👦', hint: 'הורים, סבים, ילדים ואחים' },
-  { word: 'סבא', emoji: '👴', hint: 'אבא של אבא או אמא' },
-  { word: 'סבתא', emoji: '👵', hint: 'אמא של אבא או אמא' },
-  { word: 'ילד', emoji: '🧒', hint: 'צעיר שגדל ולומד' },
-  { word: 'ילדה', emoji: '👧', hint: 'צעירה שגדלה ולומדת' },
-  { word: 'חבר', emoji: '🤝', hint: 'מישהו שאוהבים לשחק ולבלות איתו' },
-  { word: 'רופא', emoji: '🩺', hint: 'עוזר לנו כשאנחנו חולים' },
-  { word: 'אחות', emoji: '👩‍⚕️', hint: 'מטפלת ומסייעת במרפאה או בבית חולים' },
-  { word: 'מורה', emoji: '👩‍🏫', hint: 'מלמד ומסביר דברים חדשים' },
-  { word: 'טבח', emoji: '👨‍🍳', hint: 'מבשל אוכל טעים' },
-  { word: 'שוטר', emoji: '👮', hint: 'שומר על הסדר והביטחון' },
-  { word: 'אסטרונאוט', emoji: '🧑‍🚀', hint: 'טס לחלל' },
-  { word: 'קוסם', emoji: '🎩', hint: 'עושה קסמים מפתיעים' },
-  { word: 'ליצן', emoji: '🤡', hint: 'מצחיק ילדים עם אף אדום' },
-  { word: 'חלום', emoji: '💭', hint: 'רואים אותו בזמן שישנים' },
-  { word: 'שמחה', emoji: '😄', hint: 'הרגשה טובה ומאושרת' },
-  { word: 'צחוק', emoji: '😂', hint: 'קול שמשמיעים כשמשהו מצחיק' },
-  { word: 'חיבוק', emoji: '🤗', hint: 'נותנים כשאוהבים או מתגעגעים' },
-  { word: 'נשיקה', emoji: '😘', hint: 'סימן של חיבה ואהבה' },
-  { word: 'בוקר', emoji: '🌅', hint: 'תחילת היום כשהשמש עולה' },
-  { word: 'צהריים', emoji: '🌞', hint: 'אמצע היום' },
-  { word: 'ערב', emoji: '🌇', hint: 'כשהשמש שוקעת והיום נגמר' },
-  { word: 'לילה', emoji: '🌃', hint: 'זמן השינה והכוכבים' },
-  { word: 'קיץ', emoji: '☀️', hint: 'העונה הכי חמה בשנה' },
-  { word: 'חורף', emoji: '🌧️', hint: 'העונה שבה יורד גשם וקר' },
-  { word: 'אביב', emoji: '🌷', hint: 'העונה שבה פורחים פרחים' },
-  { word: 'סתיו', emoji: '🍂', hint: 'העונה שבה נושרים עלים' },
-  { word: 'צבע', emoji: '🎨', hint: 'אדום, כחול, צהוב, ירוק ועוד' },
-  { word: 'מספר', emoji: '🔢', hint: 'אחד, שתיים, שלוש, ארבע' },
-  { word: 'אות', emoji: '🔤', hint: 'חלק ממילה שכותבים וקוראים' },
-  { word: 'מילה', emoji: '💬', hint: 'מורכבת מאותיות ויש לה משמעות' },
-  { word: 'סיפור', emoji: '📖', hint: 'מעשייה שקוראים או מספרים' },
-  { word: 'חידה', emoji: '🧩', hint: 'שאלה שצריך לחשוב כדי לפתור' },
-  { word: 'משחק', emoji: '🎲', hint: 'פעילות מהנה שמשחקים יחד' },
-  { word: 'ניצחון', emoji: '🏆', hint: 'כשמנצחים במשחק או בתחרות' },
-  { word: 'מדליה', emoji: '🥇', hint: 'עיגול זהב שמקבלים על הישג' },
-  { word: 'גביע', emoji: '🏆', hint: 'פרס שנותנים למנצחים' },
-  { word: 'דגל', emoji: '🏳️', hint: 'בד עם סמל או צבעים של מקום' },
-  { word: 'מפה', emoji: '🗺️', hint: 'מראה דרכים, מקומות ומדינות' },
-  { word: 'מצפן', emoji: '🧭', hint: 'עוזר לדעת לאן פונים' },
-  { word: 'גלגל', emoji: '🛞', hint: 'עגול ומסתובב' },
-  { word: 'מנוע', emoji: '⚙️', hint: 'מפעיל מכונית, מטוס או סירה' },
-  { word: 'סוללה', emoji: '🔋', hint: 'נותנת חשמל למכשירים' },
-  { word: 'פנס', emoji: '🔦', hint: 'מאיר בחושך' },
-  { word: 'מראה', emoji: '🪞', hint: 'רואים בה את ההשתקפות שלנו' },
-  { word: 'מסרק', emoji: '🪮', hint: 'מסרקים בו את השיער' },
-  { word: 'מברשת', emoji: '🪥', hint: 'מצחצחים בה שיניים' },
-  { word: 'סבון', emoji: '🧼', hint: 'שוטפים איתו ידיים וגוף' },
-  { word: 'מגבת', emoji: '🧺', hint: 'מתנגבים בה אחרי מקלחת' },
-  { word: 'סל', emoji: '🧺', hint: 'אוספים ונושאים בו דברים' },
-  { word: 'קופסה', emoji: '📦', hint: 'שומרים בתוכה חפצים' },
-  { word: 'בקבוק', emoji: '🍾', hint: 'שומרים בו מים או משקה' },
-  { word: 'כוס', emoji: '🥛', hint: 'שותים ממנה' },
-  { word: 'צלחת', emoji: '🍽️', hint: 'שמים עליה אוכל' },
-  { word: 'כפית', emoji: '🥄', hint: 'אוכלים איתה מרק או יוגורט' },
-  { word: 'מזלג', emoji: '🍴', hint: 'נועצים ואוכלים איתו' },
-  { word: 'סכין', emoji: '🔪', hint: 'חותכים איתו אוכל' },
-  { word: 'דגלון', emoji: '🚩', hint: 'דגל קטן' },
-  { word: 'שער', emoji: '🥅', hint: 'מבקיעים אליו כדור במשחק' }
-];
-
-    const PICTIONARY_PROMPTS_EN = [
-      { word: 'CAT', emoji: '🐱', hint: 'Purrs and says meow' },
-      { word: 'SUN', emoji: '☀️', hint: 'Bright and warm in the sky' },
-      { word: 'HOUSE', emoji: '🏠', hint: 'A place with walls, windows, and a roof' },
-      { word: 'TREE', emoji: '🌳', hint: 'Trunk, branches, and green leaves' },
-      { word: 'CAR', emoji: '🚗', hint: 'Drives on roads with 4 wheels' },
-      { word: 'FISH', emoji: '🐟', hint: 'Swims with fins in water' },
-      { word: 'STAR', emoji: '⭐', hint: 'Shines at night with 5 points' },
-      { word: 'FLOWER', emoji: '🌸', hint: 'Petals and a stem in the garden' },
-      { word: 'BOAT', emoji: '⛵', hint: 'Floats and sails on water' },
-      { word: 'APPLE', emoji: '🍎', hint: 'A round fruit with a leaf on top' },
-      { word: 'HEART', emoji: '❤️', hint: 'Symbol of love' },
-      { word: 'ICE CREAM', emoji: '🍦', hint: 'Scoop on a cone' }
-    ];
-
-    const PICTIONARY_PROMPTS_HE = [
-      { word: 'חתול', emoji: '🐱', hint: 'מגרגר ואומר מיאו' },
-      { word: 'שמש', emoji: '☀️', hint: 'זורחת ומחממת בשמיים' },
-      { word: 'בית', emoji: '🏠', hint: 'קירות, חלונות וגג' },
-      { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
-      { word: 'מכונית', emoji: '🚗', hint: 'נוסעת על הכביש עם 4 גלגלים' },
-      { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' },
-      { word: 'כוכב', emoji: '⭐', hint: 'מנצנץ בשמי הלילה' },
-      { word: 'פרח', emoji: '🌸', hint: 'עלי כותרת וגבעול בגינה' },
-      { word: 'סירה', emoji: '⛵', hint: 'שט על המים' },
-      { word: 'תפוח', emoji: '🍎', hint: 'פרי עגול עם עלה למעלה' },
-      { word: 'לב', emoji: '❤️', hint: 'סימן של אהבה' },
-      { word: 'גלידה', emoji: '🍦', hint: 'כדור מתוק בגביע' }
+      { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
+      { word: 'אבטיח', emoji: '🍉', hint: 'פרי קיץ גדול, ירוק מבחוץ ואדום מבפנים' },
+      { word: 'חללית', emoji: '🚀', hint: 'טסה לחלל ולירח' },
+      { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' },
+      { word: 'שמש', emoji: '☀️', hint: 'מאירה ומחממת ביום' },
+      { word: 'פרפר', emoji: '🦋', hint: 'חרק צבעוני עם כנפיים' },
+      { word: 'גלידה', emoji: '🍨', hint: 'קינוח קר ומתוק' },
+      { word: 'כלב', emoji: '🐶', hint: 'חבר נאמן שנובח' }
     ];
 
     const WORDRACE_WORDS_HE = [
-  { word: 'פיל', emoji: '🐘', hint: 'חיה אפורה ענקית עם חדק ארוך' },
-  { word: 'דינוזאור', emoji: '🦖', hint: 'זוחל ענק שחי פעם מזמן' },
-  { word: 'אבטיח', emoji: '🍉', hint: 'פרי קיץ גדול, ירוק מבחוץ ואדום מבפנים' },
-  { word: 'קשת', emoji: '🌈', hint: 'מופיעה בשמיים בצבעים אחרי הגשם' },
-  { word: 'פרפר', emoji: '🦋', hint: 'חרק צבעוני שפעם היה זחל' },
-  { word: 'שוקולד', emoji: '🍫', hint: 'ממתק חום ומתוק' },
-  { word: 'פינגווין', emoji: '🐧', hint: 'ציפור בשחור-לבן שאוהבת קרח' },
-  { word: 'דולפין', emoji: '🐬', hint: 'חיה חכמה בים שקופצת בגלים' },
-  { word: 'חללית', emoji: '🚀', hint: 'טסה לחלל ולירח' },
-  { word: 'גלידה', emoji: '🍦', hint: 'קינוח קר ומתוק בגביע' },
-  { word: 'רכבת', emoji: '🚂', hint: 'נוסעת על פסים עם קרונות' },
-  { word: 'אריה', emoji: '🦁', hint: 'מלך החיות עם רעמה' },
-  { word: 'תפוח', emoji: '🍎', hint: 'פרי אדום או ירוק ומתוק' },
-  { word: 'כלב', emoji: '🐶', hint: 'חברו הטוב ביותר של האדם' },
-  { word: 'חתול', emoji: '🐱', hint: 'חיה שאומרת מיאו' },
-  { word: 'שמש', emoji: '☀️', hint: 'מאירה ומחממת אותנו ביום' },
-  { word: 'ירח', emoji: '🌙', hint: 'מאיר בשמיים בלילה' },
-  { word: 'אופניים', emoji: '🚲', hint: 'רוכבים עליהם עם שני גלגלים' },
-  { word: 'עץ', emoji: '🌳', hint: 'גזע ועלים ירוקים' },
-  { word: 'דג', emoji: '🐟', hint: 'שוחה במים עם סנפירים' },
-  { word: 'כדור', emoji: '⚽', hint: 'משחקים איתו ברגל או בכדורסל' },
-  { word: 'מטוס', emoji: '✈️', hint: 'טס גבוה בשמיים עם כנפיים' },
-  { word: 'אונייה', emoji: '🚢', hint: 'כלי שיט גדול ששט בים' },
-  { word: 'כוכב', emoji: '⭐', hint: 'מנצנץ בשמיים בלילה' },
-  { word: 'לב', emoji: '❤️', hint: 'סימן של אהבה' },
-  { word: 'פרח', emoji: '🌸', hint: 'צומח בגינה עם עלי כותרת' },
-  { word: 'ציפור', emoji: '🐦', hint: 'עפה בשמיים ושרה בבוקר' },
-  { word: 'דבורה', emoji: '🐝', hint: 'מכינה דבש ומזמזמת' },
-  { word: 'צפרדע', emoji: '🐸', hint: 'קופצת ליד המים ואומרת קווה-קווה' },
-  { word: 'קוף', emoji: '🐒', hint: 'אוהב בננות ומטפס על עצים' },
-  { word: 'ארנב', emoji: '🐇', hint: 'קופץ מהר ואוהב גזר' },
-  { word: 'עכבר', emoji: '🐭', hint: 'קטן ומהיר, אוהב גבינה' },
-  { word: 'תרנגול', emoji: '🐓', hint: 'קורא קוקוריקו בבוקר' },
-  { word: 'פרה', emoji: '🐄', hint: 'נותנת חלב ואומרת מו' },
-  { word: 'כבשה', emoji: '🐑', hint: 'בעלת צמר רך ואומרת מה' },
-  { word: 'ברווז', emoji: '🦆', hint: 'שוחה בבריכה ואומר גע-גע' },
-  { word: 'ינשוף', emoji: '🦉', hint: 'ציפור שערה בלילה' },
-  { word: 'נחש', emoji: '🐍', hint: 'זוחל ארוך בלי רגליים' },
-  { word: 'צב', emoji: '🐢', hint: 'הולך לאט עם שריון על הגב' },
-  { word: 'לוויתן', emoji: '🐋', hint: 'החיה הכי גדולה באוקיינוס' },
-  { word: 'סרטן', emoji: '🦀', hint: 'הולך הצידה בחוף הים עם צבתות' },
-  { word: 'בננה', emoji: '🍌', hint: 'פרי צהוב ומאורך שקופים אוהבים' },
-  { word: 'תפוז', emoji: '🍊', hint: 'פרי הדר כתום ועסיסי' },
-  { word: 'אגס', emoji: '🍐', hint: 'פרי מתוק שרחב יותר למטה' },
-  { word: 'ענבים', emoji: '🍇', hint: 'אשכול פירות קטנים ומתוקים' },
-  { word: 'תות', emoji: '🍓', hint: 'פרי אדום ומתוק עם נקודות' },
-  { word: 'עוגה', emoji: '🎂', hint: 'אוכלים בימי הולדת עם נרות' },
-  { word: 'פיצה', emoji: '🍕', hint: 'מאפה עגול עם גבינה ורוטב עגבניות' },
-  { word: 'מכונית', emoji: '🚗', hint: 'נוסעת על הכביש עם ארבעה גלגלים' },
-  { word: 'אוטובוס', emoji: '🚌', hint: 'כלי רכב גדול שמסיע הרבה נוסעים' },
-  { word: 'משאית', emoji: '🚚', hint: 'רכב גדול שמוביל מטענים' },
-  { word: 'סירה', emoji: '⛵', hint: 'שט על המים באגם או בים' },
-  { word: 'בית', emoji: '🏠', hint: 'מקום לגור בו עם קירות וגג' },
-  { word: 'ספר', emoji: '📚', hint: 'יש בו דפים, מילים וסיפורים' },
-  { word: 'עיפרון', emoji: '✏️', hint: 'כותבים ומציירים איתו על נייר' },
-  { word: 'מפתח', emoji: '🔑', hint: 'פותח דלתות ומנעולים' },
-  { word: 'שעון', emoji: '⏰', hint: 'מראה לנו מה השעה' },
-  { word: 'מטרית', emoji: '☔', hint: 'מגינה עלינו מפני הגשם' },
-  { word: 'כובע', emoji: '🧢', hint: 'חובשים על הראש מפני השמש' },
-  { word: 'נעל', emoji: '👟', hint: 'נועלים על הרגל לפני שיוצאים' },
-  { word: 'גמל', emoji: '🐪', hint: 'חי במדבר עם דבשת' },
-  { word: 'סוס', emoji: '🐴', hint: 'דוהר מהר בשדה' },
-  { word: 'דבש', emoji: '🍯', hint: 'מתוק ומכינות אותו דבורים' },
-  { word: 'לחם', emoji: '🍞', hint: 'אופים אותו בתנור' },
-  { word: 'מים', emoji: '💧', hint: 'שותים אותם כשצמאים' },
-  { word: 'זברה', emoji: '🦓', hint: 'חיה עם פסים שחורים ולבנים' },
-  { word: 'גירפה', emoji: '🦒', hint: 'חיה גבוהה מאוד עם צוואר ארוך' },
-  { word: 'קנגורו', emoji: '🦘', hint: 'חיה שקופצת בניתורים גדולים' },
-  { word: 'דוב', emoji: '🐻', hint: 'חיה גדולה ופרוותית' },
-  { word: 'שועל', emoji: '🦊', hint: 'חיה ערמומית עם זנב עבה' },
-  { word: 'זאב', emoji: '🐺', hint: 'מיילל בלילה ביער' },
-  { word: 'נמר', emoji: '🐆', hint: 'חתול גדול ומהיר עם חברבורות' },
-  { word: 'חזיר', emoji: '🐷', hint: 'חיה ורודה שאומרת אוינק' },
-  { word: 'תרנגולת', emoji: '🐔', hint: 'מטילה ביצים בלול' },
-  { word: 'אפרוח', emoji: '🐥', hint: 'גוזל צהוב ורך' },
-  { word: 'טווס', emoji: '🦚', hint: 'ציפור עם זנב נוצות צבעוני' },
-  { word: 'תוכי', emoji: '🦜', hint: 'ציפור צבעונית שיודעת לחקות קולות' },
-  { word: 'ברבור', emoji: '🦢', hint: 'ציפור לבנה ואלגנטית באגם' },
-  { word: 'יונה', emoji: '🕊️', hint: 'ציפור לבנה שמסמלת שלום' },
-  { word: 'נשר', emoji: '🦅', hint: 'עוף דורס גדול שעף גבוה' },
-  { word: 'עטלף', emoji: '🦇', hint: 'יונק מעופף שפעיל בלילה' },
-  { word: 'קיפוד', emoji: '🦔', hint: 'חיה קטנה מכוסה קוצים' },
-  { word: 'סנאי', emoji: '🐿️', hint: 'אוהב אגוזים ומטפס על עצים' },
-  { word: 'חילזון', emoji: '🐌', hint: 'הולך לאט מאוד עם בית על הגב' },
-  { word: 'נמלה', emoji: '🐜', hint: 'חרק קטן וחרוץ שעובד בקבוצה' },
-  { word: 'חיפושית', emoji: '🐞', hint: 'חיפושית אדומה עם נקודות שחורות' },
-  { word: 'עכביש', emoji: '🕷️', hint: 'טווה קורים עם שמונה רגליים' },
-  { word: 'תמנון', emoji: '🐙', hint: 'חיה ימית עם שמונה זרועות' },
-  { word: 'כריש', emoji: '🦈', hint: 'דג טורף גדול באוקיינוס' },
-  { word: 'מדוזה', emoji: '🪼', hint: 'חיה שקופה ורכה שצפה במים' },
-  { word: 'צדף', emoji: '🐚', hint: 'נמצא בחוף הים' },
-  { word: 'אבנים', emoji: '🪨', hint: 'נמצאות על הקרקע או בשביל' },
-  { word: 'הר', emoji: '⛰️', hint: 'מקום גבוה מאוד בטבע' },
-  { word: 'חוף', emoji: '🏖️', hint: 'חול, שמש וים' },
-  { word: 'אי', emoji: '🏝️', hint: 'פיסת יבשה מוקפת מים מכל הצדדים' },
-  { word: 'מדבר', emoji: '🏜️', hint: 'מקום חם ויבש עם חול' },
-  { word: 'יער', emoji: '🌲', hint: 'מקום עם המון עצים' },
-  { word: 'נהר', emoji: '🏞️', hint: 'מים שזורמים במסלול ארוך' },
-  { word: 'אגם', emoji: '🌊', hint: 'מקור מים מתוקים מוקף יבשה' },
-  { word: 'שלג', emoji: '❄️', hint: 'קר ולבן, יורד בחורף' },
-  { word: 'ברק', emoji: '⚡', hint: 'הבזק אור בשמיים בסערה' },
-  { word: 'ענן', emoji: '☁️', hint: 'לבן או אפור בשמיים' },
-  { word: 'רוח', emoji: '💨', hint: 'מניעה את העלים והעצים' },
-  { word: 'אש', emoji: '🔥', hint: 'חמה ומאירה' },
-  { word: 'לימון', emoji: '🍋', hint: 'פרי הדר צהוב וחמוץ' },
-  { word: 'אפרסק', emoji: '🍑', hint: 'פרי קיץ רך ומתוק' },
-  { word: 'דובדבן', emoji: '🍒', hint: 'פרי קטן ואדום עם גלעין' },
-  { word: 'מנגו', emoji: '🥭', hint: 'פרי טרופי מתוק וריחני' },
-  { word: 'אננס', emoji: '🍍', hint: 'פרי צהוב עם כתר עלים למעלה' },
-  { word: 'קוקוס', emoji: '🥥', hint: 'פרי קשה מבחוץ עם מים בפנים' },
-  { word: 'גזר', emoji: '🥕', hint: 'ירק כתום שארנבים אוהבים' },
-  { word: 'מלפפון', emoji: '🥒', hint: 'ירק ירוק ורענן לסלט' },
-  { word: 'עגבנייה', emoji: '🍅', hint: 'ירק אדום ועגול' },
-  { word: 'בצל', emoji: '🧅', hint: 'ירק עם שכבות שחותכים למטבח' },
-  { word: 'תירס', emoji: '🌽', hint: 'קלח צהוב מלא גרעינים' },
-  { word: 'פטרייה', emoji: '🍄', hint: 'צומחת ביער אחרי הגשם' },
-  { word: 'אגוז', emoji: '🥜', hint: 'פרי יבש וקשה בקליפה' },
-  { word: 'דבשון', emoji: '🍯', hint: 'צנצנת מתוקה של דבש' },
-  { word: 'חלב', emoji: '🥛', hint: 'משקה לבן ובריא' },
-  { word: 'מיץ', emoji: '🧃', hint: 'משקה מתוק מפירות' },
-  { word: 'קפה', emoji: '☕', hint: 'משקה חם שמבוגרים שותים בבוקר' },
-  { word: 'תה', emoji: '🍵', hint: 'משקה חם עם עלים או נענע' },
-  { word: 'מרק', emoji: '🍲', hint: 'אוכל חם בקערה, נהדר בחורף' },
-  { word: 'סלט', emoji: '🥗', hint: 'ירקות חתוכים בקערה' },
-  { word: 'אורז', emoji: '🍚', hint: 'גרגרים לבנים שמבשלים לארוחה' },
-  { word: 'פסטה', emoji: '🍝', hint: 'מאכל איטלקי טעים' },
-  { word: 'ביצה', emoji: '🥚', hint: 'יש לה קליפה ואוכלים אותה לארוחת בוקר' },
-  { word: 'גבינה', emoji: '🧀', hint: 'מוצר חלב טעים' },
-  { word: 'עוף', emoji: '🍗', hint: 'מאכל חם לארוחת צהריים' },
-  { word: 'דגים', emoji: '🐟', hint: 'מאכל מהים' },
-  { word: 'סוכרייה', emoji: '🍬', hint: 'ממתק קטן ומתוק' },
-  { word: 'עוגיות', emoji: '🍪', hint: 'מאפים קטנים ומתוקים' },
-  { word: 'פופקורן', emoji: '🍿', hint: 'חטיף תירס תפוח לסרט' },
-  { word: 'אופנוע', emoji: '🏍️', hint: 'כלי רכב מהיר על שני גלגלים' },
-  { word: 'קורקינט', emoji: '🛴', hint: 'נוסעים עליו בעמידה ודוחפים ברגל' },
-  { word: 'מסוק', emoji: '🚁', hint: 'כלי טיס עם להבים שמסתובבים למעלה' },
-  { word: 'רקטה', emoji: '🚀', hint: 'טסה מהר מאוד לחלל' },
-  { word: 'טרקטור', emoji: '🚜', hint: 'רכב כבד שעובד בשדות' },
-  { word: 'אמבולנס', emoji: '🚑', hint: 'רכב הצלה עם סירנה' },
-  { word: 'כבאי', emoji: '🚒', hint: 'משאית אדומה שמכבה שריפות' },
-  { word: 'משטרה', emoji: '🚓', hint: 'רכב של שוטרים' },
-  { word: 'מונית', emoji: '🚕', hint: 'מכונית שמסיעה נוסעים בתשלום' },
-  { word: 'גשר', emoji: '🌉', hint: 'עובר מעל כביש, נחל או תהום' },
-  { word: 'דרך', emoji: '🛣️', hint: 'מסלול שמוביל ממקום למקום' },
-  { word: 'תחנה', emoji: '🚉', hint: 'מקום שבו עוצרים אוטובוס או רכבת' },
-  { word: 'נמל', emoji: '⚓', hint: 'מקום שבו עוגנות אוניות וסירות' },
-  { word: 'עיר', emoji: '🏙️', hint: 'מקום גדול עם בניינים ורחובות' },
-  { word: 'כפר', emoji: '🏡', hint: 'יישוב קטן ושקט' },
-  { word: 'חדר', emoji: '🚪', hint: 'חלק בתוך הבית' },
-  { word: 'דלת', emoji: '🚪', hint: 'פותחים וסוגרים כדי להיכנס או לצאת' },
-  { word: 'חלון', emoji: '🪟', hint: 'זכוכית בקיר שמכניסה אור ונוף' },
-  { word: 'מיטה', emoji: '🛏️', hint: 'ישנים עליה בלילה' },
-  { word: 'כיסא', emoji: '🪑', hint: 'יושבים עליו' },
-  { word: 'שולחן', emoji: '🪑', hint: 'אוכלים או עובדים עליו' },
-  { word: 'מנורה', emoji: '💡', hint: 'נותנת אור בחדר' },
-  { word: 'טלוויזיה', emoji: '📺', hint: 'צופים בה בתוכניות ובסרטים' },
-  { word: 'מחשב', emoji: '💻', hint: 'מכשיר שעובדים ומשחקים בו' },
-  { word: 'טלפון', emoji: '📱', hint: 'מתקשרים ושולחים הודעות' },
-  { word: 'מצלמה', emoji: '📷', hint: 'מצלמים בה תמונות' },
-  { word: 'גיטרה', emoji: '🎸', hint: 'כלי נגינה עם מיתרים' },
-  { word: 'פסנתר', emoji: '🎹', hint: 'כלי נגינה עם קלידים שחורים ולבנים' },
-  { word: 'תוף', emoji: '🥁', hint: 'כלי נגינה שמכים עליו במקלות' },
-  { word: 'חצוצרה', emoji: '🎺', hint: 'כלי נשיפה מתכתי' },
-  { word: 'כינור', emoji: '🎻', hint: 'כלי נגינה עם קשת ומיתרים' },
-  { word: 'שיר', emoji: '🎵', hint: 'מנגינה ששרים' },
-  { word: 'ריקוד', emoji: '💃', hint: 'זזים לפי הקצב והמוזיקה' },
-  { word: 'ציור', emoji: '🎨', hint: 'תמונה שמציירים בצבעים' },
-  { word: 'מכחול', emoji: '🖌️', hint: 'צובעים איתו על בד או נייר' },
-  { word: 'מספריים', emoji: '✂️', hint: 'גוזרים איתם נייר' },
-  { word: 'דבק', emoji: '🧴', hint: 'מדביקים איתו חלקים יחד' },
-  { word: 'מחברת', emoji: '📓', hint: 'כותבים בה שיעורים ורעיונות' },
-  { word: 'עט', emoji: '🖊️', hint: 'כותבים איתו בדיו' },
-  { word: 'תיק', emoji: '🎒', hint: 'לוקחים לבית הספר או לטיול' },
-  { word: 'מזוודה', emoji: '🧳', hint: 'אורזים בה בגדים לנסיעה' },
-  { word: 'כרטיס', emoji: '🎟️', hint: 'נכנסים איתו להצגה, סרט או נסיעה' },
-  { word: 'מטבע', emoji: '🪙', hint: 'כסף עגול ממתכת' },
-  { word: 'שטר', emoji: '💵', hint: 'כסף מנייר' },
-  { word: 'אוצר', emoji: '💎', hint: 'דברים יקרים וחשובים שמוצאים' },
-  { word: 'כתר', emoji: '👑', hint: 'חובשים על הראש למלך או מלכה' },
-  { word: 'יהלום', emoji: '💎', hint: 'אבן יקרה ונוצצת' },
-  { word: 'טבעת', emoji: '💍', hint: 'עונדים על האצבע' },
-  { word: 'מתנה', emoji: '🎁', hint: 'עטופה יפה ונותנים באהבה' },
-  { word: 'בלון', emoji: '🎈', hint: 'ממלאים באוויר או בהליום למסיבה' },
-  { word: 'מסיבה', emoji: '🎉', hint: 'חוגגים בה עם חברים ומשפחה' },
-  { word: 'חג', emoji: '🎊', hint: 'יום מיוחד עם מנהגים ושמחה' },
-  { word: 'שבת', emoji: '🕯️', hint: 'יום מנוחה ומפגש משפחתי' },
-  { word: 'משפחה', emoji: '👨‍👩‍👧‍👦', hint: 'הורים, סבים, ילדים ואחים' },
-  { word: 'סבא', emoji: '👴', hint: 'אבא של אבא או אמא' },
-  { word: 'סבתא', emoji: '👵', hint: 'אמא של אבא או אמא' },
-  { word: 'ילד', emoji: '🧒', hint: 'צעיר שגדל ולומד' },
-  { word: 'ילדה', emoji: '👧', hint: 'צעירה שגדלה ולומדת' },
-  { word: 'חבר', emoji: '🤝', hint: 'מישהו שאוהבים לשחק ולבלות איתו' },
-  { word: 'רופא', emoji: '🩺', hint: 'עוזר לנו כשאנחנו חולים' },
-  { word: 'אחות', emoji: '👩‍⚕️', hint: 'מטפלת ומסייעת במרפאה או בבית חולים' },
-  { word: 'מורה', emoji: '👩‍🏫', hint: 'מלמד ומסביר דברים חדשים' },
-  { word: 'טבח', emoji: '👨‍🍳', hint: 'מבשל אוכל טעים' },
-  { word: 'שוטר', emoji: '👮', hint: 'שומר על הסדר והביטחון' },
-  { word: 'אסטרונאוט', emoji: '🧑‍🚀', hint: 'טס לחלל' },
-  { word: 'קוסם', emoji: '🎩', hint: 'עושה קסמים מפתיעים' },
-  { word: 'ליצן', emoji: '🤡', hint: 'מצחיק ילדים עם אף אדום' },
-  { word: 'חלום', emoji: '💭', hint: 'רואים אותו בזמן שישנים' },
-  { word: 'שמחה', emoji: '😄', hint: 'הרגשה טובה ומאושרת' },
-  { word: 'צחוק', emoji: '😂', hint: 'קול שמשמיעים כשמשהו מצחיק' },
-  { word: 'חיבוק', emoji: '🤗', hint: 'נותנים כשאוהבים או מתגעגעים' },
-  { word: 'נשיקה', emoji: '😘', hint: 'סימן של חיבה ואהבה' },
-  { word: 'בוקר', emoji: '🌅', hint: 'תחילת היום כשהשמש עולה' },
-  { word: 'צהריים', emoji: '🌞', hint: 'אמצע היום' },
-  { word: 'ערב', emoji: '🌇', hint: 'כשהשמש שוקעת והיום נגמר' },
-  { word: 'לילה', emoji: '🌃', hint: 'זמן השינה והכוכבים' },
-  { word: 'קיץ', emoji: '☀️', hint: 'העונה הכי חמה בשנה' },
-  { word: 'חורף', emoji: '🌧️', hint: 'העונה שבה יורד גשם וקר' },
-  { word: 'אביב', emoji: '🌷', hint: 'העונה שבה פורחים פרחים' },
-  { word: 'סתיו', emoji: '🍂', hint: 'העונה שבה נושרים עלים' },
-  { word: 'צבע', emoji: '🎨', hint: 'אדום, כחול, צהוב, ירוק ועוד' },
-  { word: 'מספר', emoji: '🔢', hint: 'אחד, שתיים, שלוש, ארבע' },
-  { word: 'אות', emoji: '🔤', hint: 'חלק ממילה שכותבים וקוראים' },
-  { word: 'מילה', emoji: '💬', hint: 'מורכבת מאותיות ויש לה משמעות' },
-  { word: 'סיפור', emoji: '📖', hint: 'מעשייה שקוראים או מספרים' },
-  { word: 'חידה', emoji: '🧩', hint: 'שאלה שצריך לחשוב כדי לפתור' },
-  { word: 'משחק', emoji: '🎲', hint: 'פעילות מהנה שמשחקים יחד' },
-  { word: 'ניצחון', emoji: '🏆', hint: 'כשמנצחים במשחק או בתחרות' },
-  { word: 'מדליה', emoji: '🥇', hint: 'עיגול זהב שמקבלים על הישג' },
-  { word: 'גביע', emoji: '🏆', hint: 'פרס שנותנים למנצחים' },
-  { word: 'דגל', emoji: '🏳️', hint: 'בד עם סמל או צבעים של מקום' },
-  { word: 'מפה', emoji: '🗺️', hint: 'מראה דרכים, מקומות ומדינות' },
-  { word: 'מצפן', emoji: '🧭', hint: 'עוזר לדעת לאן פונים' },
-  { word: 'גלגל', emoji: '🛞', hint: 'עגול ומסתובב' },
-  { word: 'מנוע', emoji: '⚙️', hint: 'מפעיל מכונית, מטוס או סירה' },
-  { word: 'סוללה', emoji: '🔋', hint: 'נותנת חשמל למכשירים' },
-  { word: 'פנס', emoji: '🔦', hint: 'מאיר בחושך' },
-  { word: 'מראה', emoji: '🪞', hint: 'רואים בה את ההשתקפות שלנו' },
-  { word: 'מסרק', emoji: '🪮', hint: 'מסרקים בו את השיער' },
-  { word: 'מברשת', emoji: '🪥', hint: 'מצחצחים בה שיניים' },
-  { word: 'סבון', emoji: '🧼', hint: 'שוטפים איתו ידיים וגוף' },
-  { word: 'מגבת', emoji: '🧺', hint: 'מתנגבים בה אחרי מקלחת' },
-  { word: 'סל', emoji: '🧺', hint: 'אוספים ונושאים בו דברים' },
-  { word: 'קופסה', emoji: '📦', hint: 'שומרים בתוכה חפצים' },
-  { word: 'בקבוק', emoji: '🍾', hint: 'שומרים בו מים או משקה' },
-  { word: 'כוס', emoji: '🥛', hint: 'שותים ממנה' },
-  { word: 'צלחת', emoji: '🍽️', hint: 'שמים עליה אוכל' },
-  { word: 'כפית', emoji: '🥄', hint: 'אוכלים איתה מרק או יוגורט' },
-  { word: 'מזלג', emoji: '🍴', hint: 'נועצים ואוכלים איתו' },
-  { word: 'סכין', emoji: '🔪', hint: 'חותכים איתו אוכל' },
-  { word: 'דגלון', emoji: '🚩', hint: 'דגל קטן' },
-  { word: 'שער', emoji: '🥅', hint: 'מבקיעים אליו כדור במשחק' }
-];
-
-    const SPOT_DIFF_ROUNDS = [
-      {
-        title: 'Sunny Park',
-        base: ['☀️', '🌳', '🐶', '🌸', '⚽', '🦋', '🍦', '🎈', '🚲'],
-        diffs: [
-          { idx: 2, item: '🐱' },
-          { idx: 6, item: '🍕' },
-          { idx: 8, item: '🚗' }
-        ]
-      },
-      {
-        title: 'Space Adventure',
-        base: ['🚀', '🌙', '⭐', '👽', '🪐', '🛸', '☄️', '🌟', '🛰️'],
-        diffs: [
-          { idx: 0, item: '✈️' },
-          { idx: 3, item: '🤖' },
-          { idx: 7, item: '☀️' }
-        ]
-      },
-      {
-        title: 'Ocean Friends',
-        base: ['🐬', '🐳', '🦀', '🐠', '🐙', '⛵', '🐚', '🦈', '🏖️'],
-        diffs: [
-          { idx: 1, item: '🐘' },
-          { idx: 4, item: '🦖' },
-          { idx: 5, item: '🚂' }
-        ]
-      }
+      { word: 'שמש', emoji: '☀️', hint: 'ביום בשמיים' },
+      { word: 'ירח', emoji: '🌙', hint: 'בלילה בשמיים' },
+      { word: 'כלב', emoji: '🐶', hint: 'חיה שנובחת' },
+      { word: 'חתול', emoji: '🐱', hint: 'חיה שמייללת' },
+      { word: 'דג', emoji: '🐟', hint: 'שוחה במים' },
+      { word: 'עץ', emoji: '🌳', hint: 'צומח עם עלים' },
+      { word: 'בית', emoji: '🏠', hint: 'מקום שגרים בו' },
+      { word: 'גמל', emoji: '🐪', hint: 'חיה במדבר עם דבשת' },
+      { word: 'סוס', emoji: '🐴', hint: 'חיה מהירה שרוכבים עליה' },
+      { word: 'דבש', emoji: '🍯', hint: 'מתוק של דבורים' },
+      { word: 'לחם', emoji: '🍞', hint: 'אופים במאפייה' },
+      { word: 'מים', emoji: '💧', hint: 'שותים כשצמאים' }
     ];
 
-    const ALPHABET_EN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-    const ALPHABET_HE = [
-      'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט',
-      'י', 'כ', 'ך', 'ל', 'מ', 'ם', 'נ', 'ן', 'ס',
-      'ע', 'פ', 'ף', 'צ', 'ץ', 'ק', 'ר', 'ש', 'ת'
-    ];
-
-    const HE_EQUIV = {
-      'כ': ['כ', 'ך'],
-      'ך': ['כ', 'ך'],
-      'מ': ['מ', 'ם'],
-      'ם': ['מ', 'ם'],
-      'נ': ['נ', 'ן'],
-      'ן': ['נ', 'ן'],
-      'פ': ['פ', 'ף'],
-      'ף': ['פ', 'ף'],
-      'צ': ['צ', 'ץ'],
-      'ץ': ['צ', 'ץ']
-    };
-
-    function expandHebrewGuessLocal(letter) {
-      return HE_EQUIV[letter] || [letter];
-    }
-
-    function isHebrewLetterRevealedLocal(wordChar, guessedList) {
-      if (guessedList.includes(wordChar)) return true;
-      const equivs = HE_EQUIV[wordChar] || [wordChar];
-      return equivs.some((alt) => guessedList.includes(alt));
-    }
-
-    function cleanHebrewInputLocal(raw) {
-      return String(raw || '')
-        .split('')
-        .filter((ch) => /^[א-ת]$/.test(ch))
-        .join('')
-        .slice(0, 12);
-    }
-
-    function shuffleLocal(arr) {
-      const c = arr.slice();
-      for (let i = c.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [c[i], c[j]] = [c[j], c[i]];
-      }
-      return c;
-    }
+    const HE_LETTERS_27 = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ך','ל','מ','ם','נ','ן','ס','ע','פ','ף','צ','ץ','ק','ר','ש','ת'];
+    const EN_LETTERS_26 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
     let selectedLobbyGame = 'connect4';
     let currentGame = 'connect4';
-    let mode = 'local'; // 'local' | 'online'
-    let myPlayer = 1;
     let p1Name = 'סבא';
     let p2Name = 'Grandchild';
-    let roomCode = '';
-    let socket = null;
+    let wordLang = 'he';
+    // opMode: '+-' | '*' | '/' | '%' | 'all'
+    let mathOpMode = '+-';
+    let fixedMathLevel = 'easy';
+    // Rolling history of recent math questions to prevent back-to-back repeats
+    let recentMathQuestions = [];
+    let selectedChecker = null;
+    let state = null;
+    let localMemoryTimer = null;
 
     let scores = {
       connect4: { 1: 0, 2: 0 },
@@ -1801,29 +915,16 @@
       dots: { 1: 0, 2: 0 },
       hangman: { 1: 0, 2: 0 },
       checkers: { 1: 0, 2: 0 },
-      drawing: { 1: 0, 2: 0 },
+      draw: { 1: 0, 2: 0 },
       spotdiff: { 1: 0, 2: 0 },
-      wordrace: { 1: 0, 2: 0 }
+      wordrace: { 1: 0, 2: 0 },
+      math: { 1: 0, 2: 0 }
     };
 
-    let state = null;
-    let localMemoryTimer = null;
-    let showCustomWordForm = false;
-    let selectedChecker = null;
-    let drawColor = '#102a43';
-    let drawSize = 5;
-
     const lobbyScreen = document.getElementById('lobbyScreen');
-    const waitingScreen = document.getElementById('waitingScreen');
     const gameScreen = document.getElementById('gameScreen');
-
     const p1NameInput = document.getElementById('p1NameInput');
     const kidNameInput = document.getElementById('kidNameInput');
-    const roomCodeInput = document.getElementById('roomCodeInput');
-    const roomCodeDisplay = document.getElementById('roomCodeDisplay');
-    const hostStatusText = document.getElementById('hostStatusText');
-    const waitingGameBadge = document.getElementById('waitingGameBadge');
-
     const labelP1 = document.getElementById('labelP1');
     const labelP2 = document.getElementById('labelP2');
     const scoreP1 = document.getElementById('scoreP1');
@@ -1839,47 +940,16 @@
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
     }
 
-    function copyTextSafe(text, successMsg) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast(successMsg))
-          .catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
+    function shuffleLocal(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (e) {
-        showToast('Could not copy automatically');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function showScreen(screen) {
-      lobbyScreen.classList.add('hidden');
-      waitingScreen.classList.add('hidden');
-      gameScreen.classList.add('hidden');
-      screen.classList.remove('hidden');
-    }
-
-    function launchCelebration() {
-      const emojis = ['🎉', '✨', '🥳', '🌟'];
-      for (let i = 0; i < 8; i++) {
-        setTimeout(() => spawnFloatingEmoji(emojis[i % emojis.length]), i * 120);
-      }
+      return copy;
     }
 
     function spawnFloatingEmoji(emoji) {
@@ -1888,77 +958,150 @@
       el.textContent = emoji;
       el.style.left = `${15 + Math.random() * 70}%`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1900);
+      setTimeout(() => el.remove(), 1700);
     }
 
-    document.querySelectorAll('#lobbyGameGrid .game-card').forEach(card => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('#lobbyGameGrid .game-card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        selectedLobbyGame = card.dataset.game;
-      });
-    });
-
-    document.querySelectorAll('#inGameSwitcher .switch-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const chosen = btn.dataset.game;
-        if (chosen === currentGame) return;
-        showCustomWordForm = false;
-        selectedChecker = null;
-        if (mode === 'online') {
-          if (socket && socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify({ type: 'SWITCH_GAME', gameType: chosen }));
-          }
-        } else {
-          clearTimeout(localMemoryTimer);
-          currentGame = chosen;
-          state = createLocalState(chosen, 1);
-          renderAll();
-        }
-      });
-    });
-
-    function createLocalSpotDiff(starter = 1, roundIndex = 0) {
-      const tpl = SPOT_DIFF_ROUNDS[roundIndex % SPOT_DIFF_ROUNDS.length];
-      const rightGrid = tpl.base.slice();
-      tpl.diffs.forEach(d => { rightGrid[d.idx] = d.item; });
-      return {
-        roundIndex,
-        title: tpl.title,
-        leftGrid: tpl.base.slice(),
-        rightGrid,
-        diffIndices: tpl.diffs.map(d => d.idx),
-        found: [],
-        currentTurn: starter,
-        roundStarter: starter,
-        gameOver: false,
-        winner: 0
-      };
-    }
-
-    function createLocalWordraceHe(starter = 1) {
-      const item = WORDRACE_WORDS_HE[Math.floor(Math.random() * WORDRACE_WORDS_HE.length)];
-      const chars = item.word.split('');
-      const distractors = ['א', 'ב', 'ה', 'ו', 'י', 'כ', 'ל', 'מ', 'נ', 'ר', 'ש', 'ת'];
-      const pool = chars.slice();
-      while (pool.length < 8) {
-        pool.push(distractors[Math.floor(Math.random() * distractors.length)]);
+    function launchCelebration() {
+      const emojis = ['🎉', '✨', '🥳', '🌟'];
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => spawnFloatingEmoji(emojis[i % emojis.length]), i * 120);
       }
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function buildSingleMathCandidate(opMode, level) {
+      const activeOp = opMode === 'all'
+        ? ['+-', '*', '/', '%'][randInt(0, 3)]
+        : opMode;
+
+      let a = 0, b = 0, op = '+', answer = 0;
+
+      if (activeOp === '+-') {
+        const isAdd = Math.random() < 0.52;
+        if (isAdd) {
+          op = '+';
+          if (level === 'easy') {
+            a = randInt(2, 18);
+            b = randInt(1, 18);
+          } else if (level === 'medium') {
+            a = randInt(12, 65);
+            b = randInt(8, 55);
+          } else {
+            a = randInt(45, 190);
+            b = randInt(25, 145);
+          }
+          answer = a + b;
+        } else {
+          op = '-';
+          if (level === 'easy') {
+            a = randInt(5, 25);
+            b = randInt(1, a);
+          } else if (level === 'medium') {
+            a = randInt(25, 95);
+            b = randInt(4, Math.min(45, a));
+          } else {
+            a = randInt(75, 250);
+            b = randInt(15, Math.min(120, a));
+          }
+          answer = a - b;
+        }
+      } else if (activeOp === '*') {
+        op = '×';
+        if (level === 'easy') {
+          a = randInt(2, 9);
+          b = randInt(2, 8);
+        } else if (level === 'medium') {
+          a = randInt(3, 15);
+          b = randInt(3, 20);
+        } else {
+          a = randInt(6, 25);
+          b = randInt(5, 20);
+        }
+        answer = a * b;
+      } else if (activeOp === '/') {
+        op = '÷';
+        if (level === 'easy') {
+          b = randInt(2, 6);
+          answer = randInt(1, 10);
+          a = b * answer;
+        } else if (level === 'medium') {
+          b = randInt(3, 12);
+          answer = randInt(2, 15);
+          a = b * answer;
+        } else {
+          b = randInt(5, 16);
+          answer = randInt(4, 24);
+          a = b * answer;
+        }
+      } else if (activeOp === '%') {
+        op = '%';
+        if (level === 'easy') {
+          b = randInt(2, 6);
+          a = randInt(b + 1, 24);
+        } else if (level === 'medium') {
+          b = randInt(3, 10);
+          a = randInt(b + 2, 55);
+        } else {
+          b = randInt(5, 15);
+          a = randInt(b + 4, 120);
+        }
+        answer = a % b;
+      }
+
+      const question = `${a} ${op} ${b} = ?`;
+      const choicesSet = new Set([answer]);
+      while (choicesSet.size < 4) {
+        const spread = Math.max(3, Math.min(15, Math.floor(Math.abs(answer) * 0.35) + 2));
+        const delta = randInt(1, spread) * (Math.random() < 0.5 ? -1 : 1);
+        choicesSet.add(Math.max(0, answer + delta));
+      }
+
       return {
-        secretWord: item.word,
-        emoji: item.emoji,
-        hint: item.hint,
-        tiles: shuffleLocal(pool).map((ch, id) => ({ id, letter: ch, used: false })),
-        pickedIndices: [],
+        question,
+        answer,
+        options: shuffleLocal(Array.from(choicesSet))
+      };
+    }
+
+    function generateMathProblem(opMode = mathOpMode, level = fixedMathLevel) {
+      let candidate = null;
+      // Avoid repeating any question seen in the last 14 prompts
+      const blocked = new Set(recentMathQuestions.slice(-14));
+      for (let attempt = 0; attempt < 30; attempt++) {
+        candidate = buildSingleMathCandidate(opMode, level);
+        if (!blocked.has(candidate.question)) {
+          break;
+        }
+      }
+      recentMathQuestions.push(candidate.question);
+      if (recentMathQuestions.length > 40) {
+        recentMathQuestions = recentMathQuestions.slice(-40);
+      }
+      return candidate;
+    }
+
+    function createLocalMathState(starter = 1, opMode = mathOpMode, level = fixedMathLevel) {
+      const prob = generateMathProblem(opMode, level);
+      return {
+        opMode,
+        level,
+        question: prob.question,
+        answer: prob.answer,
+        options: prob.options,
+        streak: { 1: 0, 2: 0 },
+        targetWins: 5,
+        feedback: 'Pick the right answer!',
         currentTurn: starter,
         roundStarter: starter,
-        lastStatus: 'סדרו את האותיות למילה הנכונה!',
         gameOver: false,
         winner: 0
       };
     }
 
-    function createLocalState(gameType, starter = 1, extra = {}) {
+    function createLocalState(gameType, starter = 1) {
       if (gameType === 'tictactoe') {
         return { board: Array(9).fill(0), currentTurn: starter, roundStarter: starter, gameOver: false, winningLine: [], winner: 0 };
       }
@@ -1971,71 +1114,75 @@
         return { cards: shuffleLocal(deck), flippedIndices: [], lockBoard: false, currentTurn: starter, roundStarter: starter, matchedCounts: { 1: 0, 2: 0 }, gameOver: false, winner: 0 };
       }
       if (gameType === 'dots') {
+        const dots = 5, boxesCount = 4;
         return {
-          dots: 5,
-          hEdges: Array.from({ length: 5 }, () => Array(4).fill(0)),
-          vEdges: Array.from({ length: 4 }, () => Array(5).fill(0)),
-          boxes: Array.from({ length: 4 }, () => Array(4).fill(0)),
+          dots,
+          hEdges: Array.from({ length: dots }, () => Array(boxesCount).fill(0)),
+          vEdges: Array.from({ length: boxesCount }, () => Array(dots).fill(0)),
+          boxes: Array.from({ length: boxesCount }, () => Array(boxesCount).fill(0)),
           boxCounts: { 1: 0, 2: 0 },
-          currentTurn: starter,
-          roundStarter: starter,
-          gameOver: false,
-          winner: 0
+          currentTurn: starter, roundStarter: starter, gameOver: false, winner: 0
         };
       }
       if (gameType === 'hangman') {
-        const lang = extra.lang === 'he' ? 'he' : 'en';
-        const list = lang === 'he' ? HANGMAN_WORDS_HE : HANGMAN_WORDS_EN;
-        const item = list[Math.floor(Math.random() * list.length)];
+        const pool = wordLang === 'he' ? HANGMAN_WORDS_HE : HANGMAN_WORDS_EN;
+        const item = pool[Math.floor(Math.random() * pool.length)];
         return {
-          lang,
           _secretWord: item.word,
           maskedChars: Array(item.word.length).fill('_'),
-          wordLength: item.word.length,
           emoji: item.emoji,
           hint: item.hint,
           guessed: [],
           wrongCount: 0,
           maxWrong: 6,
-          phase: 'playing',
-          setter: starter === 1 ? 2 : 1,
           guesser: starter,
+          setter: starter === 1 ? 2 : 1,
           roundStarter: starter,
           gameOver: false,
           winner: 0
         };
       }
       if (gameType === 'checkers') {
-        const b = Array.from({ length: 8 }, () => Array(8).fill(0));
-        for (let r = 0; r < 8; r++) {
+        const b = Array.from({ length: 8 }, () => Array(8).fill(null));
+        for (let r = 0; r < 3; r++) {
           for (let c = 0; c < 8; c++) {
-            if ((r + c) % 2 === 1) {
-              if (r < 3) b[r][c] = 2;
-              else if (r > 4) b[r][c] = 1;
-            }
+            if ((r + c) % 2 === 1) b[r][c] = { p: 2, king: false };
           }
         }
-        return { board: b, currentTurn: starter, roundStarter: starter, lastMove: null, gameOver: false, winner: 0 };
+        for (let r = 5; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            if ((r + c) % 2 === 1) b[r][c] = { p: 1, king: false };
+          }
+        }
+        selectedChecker = null;
+        return { board: b, currentTurn: starter, roundStarter: starter, gameOver: false, winner: 0 };
       }
-      if (gameType === 'drawing') {
-        const lang = extra.lang === 'he' ? 'he' : 'en';
-        const list = lang === 'he' ? PICTIONARY_PROMPTS_HE : PICTIONARY_PROMPTS_EN;
-        const prompt = list[Math.floor(Math.random() * list.length)];
+      if (gameType === 'draw') {
+        return { prompt: wordLang === 'he' ? 'בית עם שמש 🏠☀️' : 'House & Sun 🏠☀️', currentTurn: starter, roundStarter: starter, gameOver: false, winner: 0 };
+      }
+      if (gameType === 'spotdiff') {
+        const base = ['☀️', '🌲', '🏠', '🌸', '🐱', '🎈'];
+        const diffIdx = [1, 3, 5];
+        const changed = { 1: '🌻', 3: '🦋', 5: '⭐' };
+        return { base, diffIdx, changed, found: [], currentTurn: starter, roundStarter: starter, gameOver: false, winner: 0 };
+      }
+      if (gameType === 'wordrace') {
+        const item = WORDRACE_WORDS_HE[Math.floor(Math.random() * WORDRACE_WORDS_HE.length)];
         return {
-          lang,
-          drawer: starter,
-          guesser: starter === 1 ? 2 : 1,
-          secretWord: prompt.word,
-          emoji: prompt.emoji,
-          hint: prompt.hint,
-          strokes: [],
+          _secretWord: item.word,
+          maskedChars: Array(item.word.length).fill('_'),
+          emoji: item.emoji,
+          hint: item.hint,
+          guessed: [],
+          currentTurn: starter,
           roundStarter: starter,
           gameOver: false,
           winner: 0
         };
       }
-      if (gameType === 'spotdiff') return createLocalSpotDiff(starter, extra.roundIndex || 0);
-      if (gameType === 'wordrace') return createLocalWordraceHe(starter);
+      if (gameType === 'math') {
+        return createLocalMathState(starter, mathOpMode, fixedMathLevel);
+      }
       return {
         board: Array.from({ length: 6 }, () => Array(7).fill(0)),
         currentTurn: starter,
@@ -2046,23 +1193,27 @@
       };
     }
 
+    function updateTurnBannerStandard() {
+      if (state.gameOver) {
+        if (state.winner === 1) turnBanner.textContent = `🎉 ${p1Name} Wins!`;
+        else if (state.winner === 2) turnBanner.textContent = `🎉 ${p2Name} Wins!`;
+        else turnBanner.textContent = "🤝 It's a Tie!";
+        return;
+      }
+      turnBanner.textContent = state.currentTurn === 1 ? `🔴 ${p1Name}'s Turn` : `🟡 ${p2Name}'s Turn`;
+    }
+
     function renderAll() {
       document.querySelectorAll('#inGameSwitcher .switch-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.game === currentGame);
       });
-
       labelP1.textContent = p1Name;
       labelP2.textContent = p2Name;
       const gScores = scores[currentGame] || { 1: 0, 2: 0 };
       scoreP1.textContent = gScores[1];
       scoreP2.textContent = gScores[2];
 
-      if (!state) return;
-
-      const activeTurn = currentGame === 'hangman'
-        ? state.guesser
-        : (currentGame === 'drawing' ? state.drawer : (state.currentTurn || 1));
-
+      const activeTurn = currentGame === 'hangman' ? state.guesser : (state.currentTurn || 1);
       badgeP1.classList.toggle('active', !state.gameOver && activeTurn === 1);
       badgeP2.classList.toggle('active', !state.gameOver && activeTurn === 2);
 
@@ -2072,31 +1223,12 @@
       else if (currentGame === 'dots') renderDotsAndBoxes();
       else if (currentGame === 'hangman') renderHangman();
       else if (currentGame === 'checkers') renderCheckers();
-      else if (currentGame === 'drawing') renderDrawing();
+      else if (currentGame === 'draw') renderDraw();
       else if (currentGame === 'spotdiff') renderSpotDiff();
       else if (currentGame === 'wordrace') renderWordraceHe();
+      else if (currentGame === 'math') renderMathGame();
     }
 
-    function updateTurnBannerStandard() {
-      if (state.gameOver) {
-        if (state.winner === 1) turnBanner.textContent = `🎉 ${p1Name} Wins!`;
-        else if (state.winner === 2) turnBanner.textContent = `🎉 ${p2Name} Wins!`;
-        else turnBanner.textContent = "🤝 It's a Tie!";
-        return;
-      }
-      if (mode === 'local') {
-        turnBanner.textContent = state.currentTurn === 1 ? `🔴 ${p1Name}'s Turn` : `🟡 ${p2Name}'s Turn`;
-      } else {
-        if (state.currentTurn === myPlayer) {
-          turnBanner.textContent = myPlayer === 1 ? `🔴 Your Turn (${p1Name})` : `🟡 Your Turn (${p2Name})`;
-        } else {
-          const other = state.currentTurn === 1 ? p1Name : p2Name;
-          turnBanner.textContent = `⏳ Waiting for ${other}...`;
-        }
-      }
-    }
-
-    // --- 1. CONNECT 4 ---
     function renderConnect4() {
       updateTurnBannerStandard();
       gameBoardContainer.innerHTML = '<div class="c4-wrapper"><div class="c4-grid" id="c4Grid"></div></div>';
@@ -2105,51 +1237,45 @@
         for (let c = 0; c < 7; c++) {
           const cell = document.createElement('div');
           cell.className = 'c4-cell';
-          const val = state.board[r][c];
-          if (val === 1) cell.classList.add('red');
-          if (val === 2) cell.classList.add('yellow');
+          const v = state.board[r][c];
+          if (v === 1) cell.classList.add('red');
+          if (v === 2) cell.classList.add('yellow');
           if ((state.winningCells || []).some(([wr, wc]) => wr === r && wc === c)) cell.classList.add('win');
-          cell.addEventListener('click', () => handleC4Click(c));
+          cell.addEventListener('click', () => {
+            if (state.gameOver) return;
+            let row = -1;
+            for (let rr = 5; rr >= 0; rr--) {
+              if (state.board[rr][c] === 0) { row = rr; break; }
+            }
+            if (row === -1) return;
+            state.board[row][c] = state.currentTurn;
+            const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+            let winLine = null;
+            for (const [dr, dc] of dirs) {
+              const line = [[row, c]];
+              for (const s of [-1, 1]) {
+                let rr = row + dr * s, cc = c + dc * s;
+                while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && state.board[rr][cc] === state.currentTurn) {
+                  line.push([rr, cc]); rr += dr * s; cc += dc * s;
+                }
+              }
+              if (line.length >= 4) { winLine = line; break; }
+            }
+            if (winLine) {
+              state.gameOver = true; state.winningCells = winLine; state.winner = state.currentTurn;
+              scores.connect4[state.currentTurn]++; launchCelebration();
+            } else if (state.board[0].every(x => x !== 0)) {
+              state.gameOver = true; state.winner = 0;
+            } else {
+              state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+            }
+            renderAll();
+          });
           grid.appendChild(cell);
         }
       }
     }
 
-    function handleC4Click(col) {
-      if (state.gameOver) return;
-      if (mode === 'online') {
-        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
-        if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'MOVE', col }));
-        return;
-      }
-      let row = -1;
-      for (let r = 5; r >= 0; r--) { if (state.board[r][col] === 0) { row = r; break; } }
-      if (row === -1) return;
-      state.board[row][col] = state.currentTurn;
-      const dirs = [[0,1],[1,0],[1,1],[1,-1]];
-      let winLine = null;
-      for (const [dr, dc] of dirs) {
-        const line = [[row, col]];
-        for (const s of [-1, 1]) {
-          let r = row + dr * s, c = col + dc * s;
-          while (r >= 0 && r < 6 && c >= 0 && c < 7 && state.board[r][c] === state.currentTurn) {
-            line.push([r, c]); r += dr * s; c += dc * s;
-          }
-        }
-        if (line.length >= 4) { winLine = line; break; }
-      }
-      if (winLine) {
-        state.gameOver = true; state.winningCells = winLine; state.winner = state.currentTurn;
-        scores.connect4[state.currentTurn]++; launchCelebration();
-      } else if (state.board[0].every(x => x !== 0)) {
-        state.gameOver = true; state.winner = 0;
-      } else {
-        state.currentTurn = state.currentTurn === 1 ? 2 : 1;
-      }
-      renderAll();
-    }
-
-    // --- 2. TIC-TAC-TOE ---
     function renderTicTacToe() {
       updateTurnBannerStandard();
       gameBoardContainer.innerHTML = '<div class="ttt-grid" id="tttGrid"></div>';
@@ -2160,38 +1286,30 @@
         if (val === 1) { cell.textContent = 'X'; cell.classList.add('x'); }
         if (val === 2) { cell.textContent = 'O'; cell.classList.add('o'); }
         if ((state.winningLine || []).includes(idx)) cell.classList.add('win');
-        cell.addEventListener('click', () => handleTTTClick(idx));
+        cell.addEventListener('click', () => {
+          if (state.gameOver || state.board[idx] !== 0) return;
+          state.board[idx] = state.currentTurn;
+          const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+          let winLine = null;
+          for (const l of lines) {
+            if (state.board[l[0]] && state.board[l[0]] === state.board[l[1]] && state.board[l[0]] === state.board[l[2]]) {
+              winLine = l; break;
+            }
+          }
+          if (winLine) {
+            state.gameOver = true; state.winningLine = winLine; state.winner = state.currentTurn;
+            scores.tictactoe[state.currentTurn]++; launchCelebration();
+          } else if (state.board.every(x => x !== 0)) {
+            state.gameOver = true; state.winner = 0;
+          } else {
+            state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+          }
+          renderAll();
+        });
         grid.appendChild(cell);
       });
     }
 
-    function handleTTTClick(idx) {
-      if (state.gameOver || state.board[idx] !== 0) return;
-      if (mode === 'online') {
-        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
-        if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'MOVE', index: idx }));
-        return;
-      }
-      state.board[idx] = state.currentTurn;
-      const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      let winLine = null;
-      for (const l of lines) {
-        if (state.board[l[0]] && state.board[l[0]] === state.board[l[1]] && state.board[l[0]] === state.board[l[2]]) {
-          winLine = l; break;
-        }
-      }
-      if (winLine) {
-        state.gameOver = true; state.winningLine = winLine; state.winner = state.currentTurn;
-        scores.tictactoe[state.currentTurn]++; launchCelebration();
-      } else if (state.board.every(x => x !== 0)) {
-        state.gameOver = true; state.winner = 0;
-      } else {
-        state.currentTurn = state.currentTurn === 1 ? 2 : 1;
-      }
-      renderAll();
-    }
-
-    // --- 3. MEMORY MATCH ---
     function renderMemory() {
       updateTurnBannerStandard();
       gameBoardContainer.innerHTML = `
@@ -2217,1122 +1335,654 @@
         } else {
           el.textContent = '❓';
         }
-        el.addEventListener('click', () => handleMemoryClick(idx));
+        el.addEventListener('click', () => {
+          if (state.gameOver || state.lockBoard || card.flipped || card.matchedBy !== 0) return;
+          card.flipped = true;
+          state.flippedIndices.push(idx);
+          if (state.flippedIndices.length === 2) {
+            const [i1, i2] = state.flippedIndices;
+            const c1 = state.cards[i1], c2 = state.cards[i2];
+            if (c1.pairId === c2.pairId) {
+              c1.matchedBy = state.currentTurn; c2.matchedBy = state.currentTurn;
+              state.matchedCounts[state.currentTurn]++;
+              state.flippedIndices = [];
+              if (state.matchedCounts[1] + state.matchedCounts[2] === MEMORY_PAIRS.length) {
+                state.gameOver = true;
+                if (state.matchedCounts[1] > state.matchedCounts[2]) { state.winner = 1; scores.memory[1]++; launchCelebration(); }
+                else if (state.matchedCounts[2] > state.matchedCounts[1]) { state.winner = 2; scores.memory[2]++; launchCelebration(); }
+                else state.winner = 0;
+              }
+              renderAll();
+            } else {
+              state.lockBoard = true;
+              renderAll();
+              localMemoryTimer = setTimeout(() => {
+                c1.flipped = false; c2.flipped = false;
+                state.flippedIndices = []; state.lockBoard = false;
+                state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+                renderAll();
+              }, 1000);
+            }
+          } else {
+            renderAll();
+          }
+        });
         grid.appendChild(el);
       });
     }
 
-    function handleMemoryClick(idx) {
-      if (state.gameOver || state.lockBoard) return;
-      const card = state.cards[idx];
-      if (!card || card.flipped || card.matchedBy !== 0) return;
-
-      if (mode === 'online') {
-        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
-        if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'MOVE', index: idx }));
-        return;
-      }
-
-      card.flipped = true;
-      state.flippedIndices.push(idx);
-      if (state.flippedIndices.length === 2) {
-        const [i1, i2] = state.flippedIndices;
-        const c1 = state.cards[i1], c2 = state.cards[i2];
-        if (c1.pairId === c2.pairId) {
-          c1.matchedBy = state.currentTurn; c2.matchedBy = state.currentTurn;
-          state.matchedCounts[state.currentTurn]++;
-          state.flippedIndices = [];
-          if (state.matchedCounts[1] + state.matchedCounts[2] === MEMORY_PAIRS.length) {
-            state.gameOver = true;
-            if (state.matchedCounts[1] > state.matchedCounts[2]) { state.winner = 1; scores.memory[1]++; launchCelebration(); }
-            else if (state.matchedCounts[2] > state.matchedCounts[1]) { state.winner = 2; scores.memory[2]++; launchCelebration(); }
-            else state.winner = 0;
-          }
-          renderAll();
-        } else {
-          state.lockBoard = true;
-          renderAll();
-          localMemoryTimer = setTimeout(() => {
-            c1.flipped = false; c2.flipped = false;
-            state.flippedIndices = []; state.lockBoard = false;
-            state.currentTurn = state.currentTurn === 1 ? 2 : 1;
-            renderAll();
-          }, 1100);
-        }
-      } else {
-        renderAll();
-      }
-    }
-
-    // --- 4. DOTS AND BOXES ---
     function renderDotsAndBoxes() {
       updateTurnBannerStandard();
-      const dots = state.dots || 5;
-      const p1Init = (p1Name || 'S').trim()[0].toUpperCase();
-      const p2Init = (p2Name || 'G').trim()[0].toUpperCase();
-
+      const dots = 5, boxesCount = 4;
       gameBoardContainer.innerHTML = `
         <div class="dab-stats">
           <span>🔴 ${p1Name}: ${state.boxCounts[1]} boxes</span>
           <span>🟡 ${p2Name}: ${state.boxCounts[2]} boxes</span>
         </div>
         <div class="dab-board" id="dabBoard"></div>
-        <div style="text-align:center; font-size:0.8rem; color:#486581; margin-top:8px; font-weight:700;">
-          Tip: Close the 4th side of a square to claim it and get a bonus turn!
-        </div>
       `;
-
       const boardEl = document.getElementById('dabBoard');
-      const gridSize = dots * 2 - 1;
-
-      for (let gr = 0; gr < gridSize; gr++) {
-        for (let gc = 0; gc < gridSize; gc++) {
+      for (let gr = 0; gr < dots * 2 - 1; gr++) {
+        for (let gc = 0; gc < dots * 2 - 1; gc++) {
           const isDotRow = gr % 2 === 0;
           const isDotCol = gc % 2 === 0;
-
           if (isDotRow && isDotCol) {
             const dot = document.createElement('div');
             dot.className = 'dab-dot';
             boardEl.appendChild(dot);
           } else if (isDotRow && !isDotCol) {
-            const r = gr / 2;
-            const c = (gc - 1) / 2;
+            const r = gr / 2, c = (gc - 1) / 2;
             const owner = state.hEdges[r][c];
             const edge = document.createElement('div');
             edge.className = 'dab-hedge';
-            if (owner === 1) edge.classList.add('taken', 'p1');
-            if (owner === 2) edge.classList.add('taken', 'p2');
-            edge.addEventListener('click', () => handleDotsClick('h', r, c));
+            if (owner === 1) edge.classList.add('p1');
+            if (owner === 2) edge.classList.add('p2');
+            edge.addEventListener('click', () => {
+              if (state.gameOver || state.hEdges[r][c] !== 0) return;
+              state.hEdges[r][c] = state.currentTurn;
+              finishDotsTurn();
+            });
             boardEl.appendChild(edge);
           } else if (!isDotRow && isDotCol) {
-            const r = (gr - 1) / 2;
-            const c = gc / 2;
+            const r = (gr - 1) / 2, c = gc / 2;
             const owner = state.vEdges[r][c];
             const edge = document.createElement('div');
             edge.className = 'dab-vedge';
-            if (owner === 1) edge.classList.add('taken', 'p1');
-            if (owner === 2) edge.classList.add('taken', 'p2');
-            edge.addEventListener('click', () => handleDotsClick('v', r, c));
+            if (owner === 1) edge.classList.add('p1');
+            if (owner === 2) edge.classList.add('p2');
+            edge.addEventListener('click', () => {
+              if (state.gameOver || state.vEdges[r][c] !== 0) return;
+              state.vEdges[r][c] = state.currentTurn;
+              finishDotsTurn();
+            });
             boardEl.appendChild(edge);
           } else {
-            const br = (gr - 1) / 2;
-            const bc = (gc - 1) / 2;
+            const br = (gr - 1) / 2, bc = (gc - 1) / 2;
             const owner = state.boxes[br][bc];
             const box = document.createElement('div');
             box.className = 'dab-box';
-            if (owner === 1) { box.classList.add('p1'); box.textContent = p1Init; }
-            else if (owner === 2) { box.classList.add('p2'); box.textContent = p2Init; }
+            if (owner === 1) { box.classList.add('p1'); box.textContent = p1Name[0] || '1'; }
+            else if (owner === 2) { box.classList.add('p2'); box.textContent = p2Name[0] || '2'; }
             boardEl.appendChild(box);
           }
         }
       }
     }
 
-    function handleDotsClick(orientation, r, c) {
-      if (state.gameOver) return;
-      if (orientation === 'h' && state.hEdges[r][c] !== 0) return;
-      if (orientation === 'v' && state.vEdges[r][c] !== 0) return;
-
-      if (mode === 'online') {
-        if (state.currentTurn !== myPlayer) { showToast("Wait for the other player's turn!"); return; }
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', orientation, r, c }));
-        }
-        return;
-      }
-
-      const p = state.currentTurn;
-      if (orientation === 'h') state.hEdges[r][c] = p;
-      else state.vEdges[r][c] = p;
-
+    function finishDotsTurn() {
       const boxesCount = 4;
-      let completedAny = false;
+      let completed = false;
       for (let br = 0; br < boxesCount; br++) {
         for (let bc = 0; bc < boxesCount; bc++) {
-          if (state.boxes[br][bc] === 0) {
-            if (state.hEdges[br][bc] !== 0 && state.hEdges[br + 1][bc] !== 0 && state.vEdges[br][bc] !== 0 && state.vEdges[br][bc + 1] !== 0) {
-              state.boxes[br][bc] = p;
-              state.boxCounts[p]++;
-              completedAny = true;
-            }
+          if (state.boxes[br][bc] === 0 &&
+              state.hEdges[br][bc] && state.hEdges[br+1][bc] &&
+              state.vEdges[br][bc] && state.vEdges[br][bc+1]) {
+            state.boxes[br][bc] = state.currentTurn;
+            state.boxCounts[state.currentTurn]++;
+            completed = true;
           }
         }
       }
-
       if (state.boxCounts[1] + state.boxCounts[2] === 16) {
         state.gameOver = true;
         if (state.boxCounts[1] > state.boxCounts[2]) { state.winner = 1; scores.dots[1]++; launchCelebration(); }
         else if (state.boxCounts[2] > state.boxCounts[1]) { state.winner = 2; scores.dots[2]++; launchCelebration(); }
         else state.winner = 0;
-      } else if (!completedAny) {
-        state.currentTurn = p === 1 ? 2 : 1;
+      } else if (!completed) {
+        state.currentTurn = state.currentTurn === 1 ? 2 : 1;
       }
       renderAll();
     }
 
-    // --- 5. HANGMAN / EMOJI WORD GUESS ---
     function renderHangman() {
-      const lang = state.lang === 'he' ? 'he' : 'en';
-      const isHeb = lang === 'he';
       const guesserName = state.guesser === 1 ? p1Name : p2Name;
-      const setterName = state.setter === 1 ? p1Name : p2Name;
-      const balloonsLeft = Math.max(0, state.maxWrong - state.wrongCount);
-      const balloonIcons = '🎈'.repeat(balloonsLeft) + '💥'.repeat(state.wrongCount);
+      turnBanner.textContent = state.gameOver
+        ? (state.winner === state.guesser ? `🎉 ${guesserName} Guessed It!` : `💥 Out of tries! Word: ${state._secretWord}`)
+        : `🔤 ${guesserName} is guessing (${state.wrongCount}/${state.maxWrong} wrong)`;
 
-      if (state.gameOver) {
-        if (state.winner === state.guesser) {
-          turnBanner.textContent = isHeb
-            ? `🎉 ${guesserName} ניחש/ה את המילה!`
-            : `🎉 ${guesserName} Guessed the Word!`;
-        } else {
-          turnBanner.textContent = isHeb
-            ? `💥 נגמרו הבלונים! הנקודה של ${setterName}`
-            : `💥 Out of balloons! ${setterName} gets the point!`;
-        }
-      } else if (mode === 'local') {
-        turnBanner.textContent = isHeb
-          ? `🔤 התור של ${guesserName} לנחש את המילה!`
-          : `🔤 ${guesserName} is guessing the secret word!`;
-      } else {
-        if (myPlayer === state.guesser) {
-          turnBanner.textContent = isHeb
-            ? `🔤 התור שלך לנחש (${guesserName})!`
-            : `🔤 Your Turn to Guess (${guesserName})!`;
-        } else {
-          turnBanner.textContent = isHeb
-            ? `👀 ${guesserName} מנחש/ת עכשיו...`
-            : `👀 Watch ${guesserName} guess the word!`;
-        }
-      }
-
-      const slotsHtml = (state.maskedChars || []).map((ch) => {
-        const isMissed = state.gameOver && !isHebrewLetterRevealedLocal(ch, state.guessed);
-        return `<div class="hm-slot ${isMissed ? 'missed' : ''}">${ch === '_' ? '' : ch}</div>`;
+      const slotsHtml = state.maskedChars.map(ch => `<div class="hm-slot">${ch === '_' ? '' : ch}</div>`).join('');
+      const letters = wordLang === 'he' ? HE_LETTERS_27 : EN_LETTERS_26;
+      const keysHtml = letters.map(l => {
+        const used = state.guessed.includes(l);
+        const cls = used ? (state._secretWord.includes(l) ? 'hm-key good' : 'hm-key bad') : 'hm-key';
+        return `<button class="${cls}" data-l="${l}" ${used || state.gameOver ? 'disabled' : ''}>${l}</button>`;
       }).join('');
-
-      const canGuess = !state.gameOver && (mode === 'local' || myPlayer === state.guesser);
-      const alphabet = isHeb ? ALPHABET_HE : ALPHABET_EN;
-      const keysHtml = alphabet.map((letter) => {
-        const variants = isHeb ? expandHebrewGuessLocal(letter) : [letter];
-        const used = variants.some((v) => state.guessed.includes(v));
-        let cls = 'hm-key';
-        if (used) {
-          const inWord = (state.maskedChars || []).some((ch) => ch !== '_' && variants.includes(ch));
-          cls += inWord ? ' good' : ' bad';
-        }
-        const disabledAttr = (used || !canGuess) ? 'disabled' : '';
-        return `<button class="${cls}" data-letter="${letter}" ${disabledAttr}>${letter}</button>`;
-      }).join('');
-
-      const customFormHtml = showCustomWordForm ? `
-        <div class="hm-custom-box" dir="${isHeb ? 'rtl' : 'ltr'}">
-          <div style="font-weight:800; margin-bottom:6px; font-size:0.92rem;">
-            ${isHeb
-              ? `✍️ כתבו מילה סודית בעברית עבור ${myPlayer === 1 ? p2Name : p1Name}:`
-              : `✍️ Write Your Own Secret Word for ${myPlayer === 1 ? p2Name : p1Name}:`}
-          </div>
-          <div class="input-row">
-            <input id="customWordInput" type="text" dir="${isHeb ? 'rtl' : 'ltr'}" maxlength="12"
-              placeholder="${isHeb ? 'מילה סודית (למשל: שולחן)' : 'SECRET WORD (e.g. TIGER)'}"
-              style="${isHeb ? '' : 'text-transform:uppercase;'}" />
-            <input id="customEmojiInput" type="text" maxlength="4"
-              placeholder="${isHeb ? 'אימוג׳י (🦁)' : 'Emoji (🐯)'}" style="max-width:115px;" />
-          </div>
-          <div class="input-row">
-            <input id="customHintInput" type="text" dir="${isHeb ? 'rtl' : 'ltr'}" maxlength="50"
-              placeholder="${isHeb ? 'רמז (למשל: מלך החיות)' : 'Clue (e.g. Big striped cat)'}" />
-          </div>
-          <div class="hm-actions-row">
-            <button id="submitCustomWordBtn" class="btn btn-teal btn-sm">
-              ${isHeb ? '✅ שלח מילה סודית' : '✅ Send Secret Word'}
-            </button>
-            <button id="cancelCustomWordBtn" class="btn btn-gray btn-sm">
-              ${isHeb ? 'ביטול' : 'Cancel'}
-            </button>
-          </div>
-        </div>
-      ` : '';
 
       gameBoardContainer.innerHTML = `
         <div class="hm-container">
-          <div class="lang-toggle-bar">
-            <button class="lang-pill-btn ${!isHeb ? 'active' : ''}" id="hmLangEnBtn">🇺🇸 English</button>
-            <button class="lang-pill-btn ${isHeb ? 'active' : ''}" id="hmLangHeBtn">🇮🇱 עברית (27 אותיות)</button>
+          <div style="margin-bottom:8px; display:flex; justify-content:center; gap:8px;">
+            <button id="langEnBtn" class="btn btn-sm ${wordLang === 'en' ? 'btn-blue' : 'btn-gray'}">English</button>
+            <button id="langHeBtn" class="btn btn-sm ${wordLang === 'he' ? 'btn-blue' : 'btn-gray'}">עברית (27)</button>
           </div>
-
-          <div class="hm-top-row">
-            <div>
-              <div style="font-size:0.75rem; font-weight:800; color:#486581;">${isHeb ? 'רמז אימוג׳י' : 'EMOJI CLUE'}</div>
-              <div class="hm-emoji-clue">${state.emoji || '❓'}</div>
-            </div>
-            <div>
-              <div style="font-size:0.75rem; font-weight:800; color:#486581;">${isHeb ? 'בלונים שנשארו' : 'BALLOONS LEFT'} (${balloonsLeft}/${state.maxWrong})</div>
-              <div class="hm-balloons">${balloonIcons}</div>
-            </div>
-          </div>
-          <div class="hm-hint-text" dir="${isHeb ? 'rtl' : 'ltr'}">💡 ${isHeb ? 'רמז:' : 'Clue:'} ${state.hint}</div>
-          <div class="hm-word-slots ${isHeb ? 'rtl' : ''}">${slotsHtml}</div>
-          <div class="hm-keyboard ${isHeb ? 'rtl' : ''}">${keysHtml}</div>
-          <div class="hm-actions-row">
-            <button id="toggleCustomWordBtn" class="btn btn-gray btn-sm">
-              ${isHeb ? '✍️ כתוב מילה משלי' : '✍️ Write My Own Word'}
-            </button>
-            <button id="nextRandomWordBtn" class="btn btn-blue btn-sm">
-              ${isHeb ? '🎲 מילה חדשה' : '🎲 Random Word'}
-            </button>
-          </div>
-          ${customFormHtml}
+          <div class="hm-emoji-clue">${state.emoji}</div>
+          <div class="hm-hint-text">💡 ${state.hint}</div>
+          <div class="hm-word-slots">${slotsHtml}</div>
+          <div class="hm-keyboard">${keysHtml}</div>
         </div>
       `;
 
-      document.getElementById('hmLangEnBtn').addEventListener('click', () => switchHangmanLang('en'));
-      document.getElementById('hmLangHeBtn').addEventListener('click', () => switchHangmanLang('he'));
+      document.getElementById('langEnBtn').addEventListener('click', () => {
+        wordLang = 'en'; state = createLocalState('hangman', 1); renderAll();
+      });
+      document.getElementById('langHeBtn').addEventListener('click', () => {
+        wordLang = 'he'; state = createLocalState('hangman', 1); renderAll();
+      });
 
       gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
-        btn.addEventListener('click', () => handleHangmanGuess(btn.dataset.letter));
-      });
-
-      document.getElementById('toggleCustomWordBtn').addEventListener('click', () => {
-        showCustomWordForm = !showCustomWordForm;
-        renderHangman();
-      });
-
-      document.getElementById('nextRandomWordBtn').addEventListener('click', () => {
-        showCustomWordForm = false;
-        if (mode === 'online') {
-          if (socket && socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify({ type: 'MOVE', action: 'NEW_RANDOM' }));
-          }
-        } else {
-          const nextStarter = (state.roundStarter === 1) ? 2 : 1;
-          state = createLocalState('hangman', nextStarter, { lang });
-          renderAll();
-        }
-      });
-
-      if (showCustomWordForm) {
-        document.getElementById('cancelCustomWordBtn').addEventListener('click', () => {
-          showCustomWordForm = false;
-          renderHangman();
-        });
-        document.getElementById('submitCustomWordBtn').addEventListener('click', () => {
-          const inputVal = document.getElementById('customWordInput').value;
-          const cleanWord = isHeb
-            ? cleanHebrewInputLocal(inputVal)
-            : inputVal.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 12);
-
-          if (cleanWord.length < 2) {
-            showToast(isHeb ? 'נא לכתוב מילה בעברית עם לפחות 2 אותיות.' : 'Please enter a word with at least 2 English letters.');
-            return;
-          }
-          const emoji = document.getElementById('customEmojiInput').value.trim() || '🎁';
-          const hint = document.getElementById('customHintInput').value.trim() || (isHeb ? 'מילה סודית!' : 'Secret word!');
-          showCustomWordForm = false;
-
-          if (mode === 'online') {
-            if (socket && socket.readyState === WebSocket.OPEN) {
-              socket.send(JSON.stringify({ type: 'MOVE', action: 'SET_CUSTOM', lang, word: cleanWord, emoji, hint }));
-            }
+        btn.addEventListener('click', () => {
+          const letter = btn.dataset.l;
+          if (state.gameOver || state.guessed.includes(letter)) return;
+          state.guessed.push(letter);
+          if (state._secretWord.includes(letter)) {
+            state.maskedChars = state._secretWord.split('').map(ch => state.guessed.includes(ch) ? ch : '_');
           } else {
-            const nextGuesser = state.guesser === 1 ? 2 : 1;
-            state = {
-              lang,
-              _secretWord: cleanWord,
-              maskedChars: Array(cleanWord.length).fill('_'),
-              wordLength: cleanWord.length,
-              emoji,
-              hint,
-              guessed: [],
-              wrongCount: 0,
-              maxWrong: 6,
-              phase: 'playing',
-              setter: nextGuesser === 1 ? 2 : 1,
-              guesser: nextGuesser,
-              roundStarter: nextGuesser,
-              gameOver: false,
-              winner: 0
-            };
-            renderAll();
+            state.wrongCount++;
           }
+          if (state.maskedChars.every(ch => ch !== '_')) {
+            state.gameOver = true; state.winner = state.guesser;
+            scores.hangman[state.guesser]++; launchCelebration();
+          } else if (state.wrongCount >= state.maxWrong) {
+            state.gameOver = true; state.winner = state.setter;
+            scores.hangman[state.setter]++; state.maskedChars = state._secretWord.split('');
+          }
+          renderAll();
         });
-      }
-    }
-
-    function switchHangmanLang(targetLang) {
-      if ((state.lang || 'en') === targetLang) return;
-      showCustomWordForm = false;
-      if (mode === 'online') {
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'SWITCH_LANG', lang: targetLang }));
-        }
-      } else {
-        state = createLocalState('hangman', state.guesser || 1, { lang: targetLang });
-        renderAll();
-      }
-    }
-
-    function handleHangmanGuess(letter) {
-      if (state.gameOver) return;
-      const isHeb = (state.lang || 'en') === 'he';
-      const variants = isHeb ? expandHebrewGuessLocal(letter) : [letter];
-      if (variants.some((v) => state.guessed.includes(v))) return;
-
-      if (mode === 'online') {
-        if (myPlayer !== state.guesser) { showToast("Only the guesser can pick letters!"); return; }
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'GUESS', letter }));
-        }
-        return;
-      }
-
-      state.guessed.push(letter);
-      const word = state._secretWord;
-      const hit = word.split('').some((ch) => variants.includes(ch));
-      if (hit) {
-        state.maskedChars = word.split('').map((ch) =>
-          (isHeb ? isHebrewLetterRevealedLocal(ch, state.guessed) : state.guessed.includes(ch)) ? ch : '_'
-        );
-      } else {
-        state.wrongCount++;
-      }
-
-      const allRevealed = word.split('').every((ch) =>
-        isHeb ? isHebrewLetterRevealedLocal(ch, state.guessed) : state.guessed.includes(ch)
-      );
-      if (allRevealed) {
-        state.gameOver = true;
-        state.winner = state.guesser;
-        scores.hangman[state.guesser]++;
-        launchCelebration();
-      } else if (state.wrongCount >= state.maxWrong) {
-        state.gameOver = true;
-        state.winner = state.setter;
-        scores.hangman[state.setter]++;
-        state.maskedChars = word.split('');
-      }
-      renderAll();
-    }
-
-    // --- 6. CHECKERS (Free play) ---
-    function ownerOfCheckerLocal(piece) {
-      if (piece === 1 || piece === 3) return 1;
-      if (piece === 2 || piece === 4) return 2;
-      return 0;
-    }
-
-    function getCheckerDirsLocal(piece) {
-      if (piece === 3 || piece === 4) return [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-      if (piece === 1) return [[-1, -1], [-1, 1]];
-      if (piece === 2) return [[1, -1], [1, 1]];
-      return [];
-    }
-
-    function countCheckerPiecesLocal(board, player) {
-      let count = 0;
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          if (ownerOfCheckerLocal(board[r][c]) === player) count++;
-        }
-      }
-      return count;
-    }
-
-    function validateFreeCheckerMoveLocal(board, player, fromR, fromC, toR, toC) {
-      if (fromR < 0 || fromR >= 8 || fromC < 0 || fromC >= 8 || toR < 0 || toR >= 8 || toC < 0 || toC >= 8) return null;
-      const piece = board[fromR][fromC];
-      if (ownerOfCheckerLocal(piece) !== player) return null;
-      if (board[toR][toC] !== 0) return null;
-
-      const dr = toR - fromR;
-      const dc = toC - fromC;
-      const opp = player === 1 ? 2 : 1;
-      const allowedDirs = getCheckerDirsLocal(piece);
-
-      if (Math.abs(dr) === 1 && Math.abs(dc) === 1) {
-        if (allowedDirs.some(([adr, adc]) => adr === dr && adc === dc)) {
-          return { fromR, fromC, toR, toC };
-        }
-        return null;
-      }
-
-      if (Math.abs(dr) === 2 && Math.abs(dc) === 2) {
-        const stepR = dr / 2;
-        const stepC = dc / 2;
-        if (allowedDirs.some(([adr, adc]) => adr === stepR && adc === stepC)) {
-          const midR = fromR + stepR;
-          const midC = fromC + stepC;
-          if (ownerOfCheckerLocal(board[midR][midC]) === opp) {
-            return { fromR, fromC, toR, toC, capR: midR, capC: midC };
-          }
-        }
-        return null;
-      }
-
-      return null;
+      });
     }
 
     function renderCheckers() {
       updateTurnBannerStandard();
-      const activePlayer = state.currentTurn;
-      const canAct = !state.gameOver && (mode === 'local' || activePlayer === myPlayer);
-
-      gameBoardContainer.innerHTML = `
-        <div class="chk-board" id="chkBoard"></div>
-        <div style="text-align:center; font-size:0.8rem; color:#486581; margin-top:8px; font-weight:700;">
-          Tap one of your pieces, then tap any empty diagonal square to move or jump!
-        </div>
-      `;
-
+      gameBoardContainer.innerHTML = '<div class="chk-board" id="chkBoard"></div><p style="text-align:center;font-size:0.82rem;color:#486581;margin-top:8px;">Tap a piece, then tap a dark square to move.</p>';
       const boardEl = document.getElementById('chkBoard');
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           const sq = document.createElement('div');
-          sq.className = 'chk-sq ' + ((r + c) % 2 === 1 ? 'dark' : 'light');
-          if (selectedChecker && selectedChecker.r === r && selectedChecker.c === c) {
-            sq.classList.add('selected');
+          const isDark = (r + c) % 2 === 1;
+          sq.className = `chk-sq ${isDark ? 'dark' : 'light'}`;
+          if (selectedChecker && selectedChecker.r === r && selectedChecker.c === c) sq.classList.add('selected');
+          const piece = state.board[r][c];
+          if (piece) {
+            const pEl = document.createElement('div');
+            pEl.className = `chk-piece p${piece.p}`;
+            if (piece.king) pEl.textContent = '👑';
+            sq.appendChild(pEl);
           }
-
-          const val = state.board[r][c];
-          if (val !== 0) {
-            const piece = document.createElement('div');
-            piece.className = 'chk-piece ' + (ownerOfCheckerLocal(val) === 1 ? 'p1' : 'p2');
-            if (val === 3 || val === 4) piece.textContent = '👑';
-            sq.appendChild(piece);
-          }
-
-          sq.addEventListener('click', () => handleCheckersClick(r, c, canAct));
+          sq.addEventListener('click', () => {
+            if (!isDark) return;
+            if (piece && piece.p === state.currentTurn) {
+              selectedChecker = { r, c };
+              renderCheckers();
+              return;
+            }
+            if (selectedChecker && !piece) {
+              const dr = r - selectedChecker.r;
+              const dc = Math.abs(c - selectedChecker.c);
+              if (Math.abs(dr) === 1 && dc === 1) {
+                const moving = state.board[selectedChecker.r][selectedChecker.c];
+                state.board[r][c] = moving;
+                state.board[selectedChecker.r][selectedChecker.c] = null;
+                if ((moving.p === 1 && r === 0) || (moving.p === 2 && r === 7)) moving.king = true;
+                selectedChecker = null;
+                state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+                renderAll();
+              }
+            }
+          });
           boardEl.appendChild(sq);
         }
       }
     }
 
-    function handleCheckersClick(r, c, canAct) {
-      if (!canAct) {
-        if (mode === 'online' && !state.gameOver) showToast("Wait for the other player's turn!");
-        return;
+    function renderDraw() {
+      updateTurnBannerStandard();
+      gameBoardContainer.innerHTML = `
+        <div style="text-align:center;font-weight:800;margin-bottom:8px;">Prompt: ${state.prompt}</div>
+        <canvas id="drawCanvas" class="draw-canvas" width="420" height="220"></canvas>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button id="clearDrawBtn" class="btn btn-gray btn-sm">🧹 Clear Canvas</button>
+          <button id="awardDrawBtn" class="btn btn-teal btn-sm">✅ Award Point to Current Turn</button>
+        </div>
+      `;
+      const canvas = document.getElementById('drawCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.strokeStyle = '#1e3a8a';
+      let drawing = false;
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (clientX - rect.left) * (canvas.width / rect.width), y: (clientY - rect.top) * (canvas.height / rect.height) };
       }
-
-      const p = state.currentTurn;
-      const clickedPieceOwner = ownerOfCheckerLocal(state.board[r][c]);
-
-      if (clickedPieceOwner === p) {
-        if (selectedChecker && selectedChecker.r === r && selectedChecker.c === c) {
-          selectedChecker = null;
-        } else {
-          selectedChecker = { r, c };
-        }
+      canvas.addEventListener('pointerdown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      canvas.addEventListener('pointermove', e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      window.addEventListener('pointerup', () => { drawing = false; });
+      document.getElementById('clearDrawBtn').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+      document.getElementById('awardDrawBtn').addEventListener('click', () => {
+        scores.draw[state.currentTurn]++;
+        state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+        launchCelebration();
         renderAll();
-        return;
-      }
-
-      if (selectedChecker) {
-        const move = validateFreeCheckerMoveLocal(state.board, p, selectedChecker.r, selectedChecker.c, r, c);
-        if (!move) {
-          showToast('Move diagonally to an open square (or jump an opponent piece).');
-          return;
-        }
-
-        selectedChecker = null;
-        if (mode === 'online') {
-          if (socket && socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify({
-              type: 'MOVE',
-              fromR: move.fromR,
-              fromC: move.fromC,
-              toR: move.toR,
-              toC: move.toC
-            }));
-          }
-          return;
-        }
-
-        let piece = state.board[move.fromR][move.fromC];
-        state.board[move.fromR][move.fromC] = 0;
-        if (move.capR !== undefined) {
-          state.board[move.capR][move.capC] = 0;
-        }
-        if (piece === 1 && move.toR === 0) piece = 3;
-        else if (piece === 2 && move.toR === 7) piece = 4;
-        state.board[move.toR][move.toC] = piece;
-
-        const opp = p === 1 ? 2 : 1;
-        if (countCheckerPiecesLocal(state.board, opp) === 0) {
-          state.gameOver = true;
-          state.winner = p;
-          scores.checkers[p]++;
-          launchCelebration();
-        } else {
-          state.currentTurn = opp;
-        }
-        renderAll();
-      }
+      });
     }
 
-    // --- 7. DRAW & GUESS ---
-    function renderDrawing() {
-      const lang = state.lang === 'he' ? 'he' : 'en';
-      const isHeb = lang === 'he';
-      const drawerName = state.drawer === 1 ? p1Name : p2Name;
-      const guesserName = state.guesser === 1 ? p1Name : p2Name;
-      const isDrawer = mode === 'local' || myPlayer === state.drawer;
-
-      if (state.gameOver) {
-        turnBanner.textContent = isHeb
-          ? `🎉 ${guesserName} ניחש/ה את הציור (${state.secretWord})!`
-          : `🎉 ${guesserName} Guessed "${state.secretWord}"!`;
-      } else if (mode === 'local') {
-        turnBanner.textContent = isHeb
-          ? `🎨 ${drawerName} מצייר/ת — ${guesserName} מנחש/ת!`
-          : `🎨 ${drawerName} is drawing — ${guesserName} guesses!`;
-      } else {
-        if (myPlayer === state.drawer) {
-          turnBanner.textContent = isHeb
-            ? `🎨 תורך לצייר: "${state.secretWord}" ${state.emoji}`
-            : `🎨 Your Turn to Draw: "${state.secretWord}" ${state.emoji}`;
-        } else {
-          turnBanner.textContent = isHeb
-            ? `👀 ${drawerName} מצייר/ת — נחש/י מה זה!`
-            : `👀 ${drawerName} is drawing — guess what it is!`;
-        }
-      }
-
-      const promptBoxHtml = isDrawer
-        ? `<div class="drw-prompt-banner" dir="${isHeb ? 'rtl' : 'ltr'}">
-             ${isHeb
-               ? `✏️ לצייר: <strong>${state.secretWord}</strong> ${state.emoji} (רמז: ${state.hint})`
-               : `✏️ Draw: <strong>${state.secretWord}</strong> ${state.emoji} (Clue: ${state.hint})`}
-           </div>`
-        : `<div class="drw-prompt-banner" dir="${isHeb ? 'rtl' : 'ltr'}">
-             ${isHeb
-               ? `💡 רמז אימוג׳י: ${state.emoji} — ${state.hint}`
-               : `💡 Emoji Clue: ${state.emoji} — ${state.hint}`}
-           </div>`;
-
-      const colors = ['#102a43', '#e12d39', '#1d4ed8', '#16a34a', '#de911d'];
-      const swatchesHtml = colors.map(col =>
-        `<button class="color-swatch ${drawColor === col ? 'active' : ''}" data-color="${col}" style="background:${col};"></button>`
-      ).join('');
+    function renderSpotDiff() {
+      turnBanner.textContent = `🔍 Found ${state.found.length}/3 differences — Tap changed items on Picture B!`;
+      const leftHtml = state.base.map(ic => `<div class="sd-item">${ic}</div>`).join('');
+      const rightHtml = state.base.map((ic, idx) => {
+        const isDiff = state.diffIdx.includes(idx);
+        const icon = isDiff ? state.changed[idx] : ic;
+        const isFound = state.found.includes(idx);
+        return `<div class="sd-item ${isFound ? 'found' : ''}" data-idx="${idx}" data-diff="${isDiff ? '1' : '0'}">${icon}</div>`;
+      }).join('');
 
       gameBoardContainer.innerHTML = `
-        <div class="drw-container">
-          <div class="lang-toggle-bar">
-            <button class="lang-pill-btn ${!isHeb ? 'active' : ''}" id="drwLangEnBtn">🇺🇸 English</button>
-            <button class="lang-pill-btn ${isHeb ? 'active' : ''}" id="drwLangHeBtn">🇮🇱 עברית (Hebrew)</button>
-          </div>
-          ${promptBoxHtml}
-          <div class="drw-canvas-wrap">
-            <canvas id="drawCanvas" width="440" height="260"></canvas>
-          </div>
-          <div class="drw-tools">
-            ${swatchesHtml}
-            <button id="clearCanvasBtn" class="btn btn-gray btn-sm">${isHeb ? '🧹 נקה' : '🧹 Clear'}</button>
-            <button id="nextPromptBtn" class="btn btn-blue btn-sm">${isHeb ? '🎲 ציור חדש' : '🎲 Next Drawing'}</button>
-          </div>
-          <div class="input-row" dir="${isHeb ? 'rtl' : 'ltr'}">
-            <input id="guessDrawingInput" type="text" dir="${isHeb ? 'rtl' : 'ltr'}"
-              placeholder="${isHeb ? 'כתבו ניחוש בעברית ולחצו לנחש...' : 'Type your guess and tap Guess...'}"
-              ${state.gameOver ? 'disabled' : ''} />
-            <button id="submitGuessDrawingBtn" class="btn btn-teal btn-sm" ${state.gameOver ? 'disabled' : ''}>
-              ${isHeb ? '✅ נחש' : '✅ Guess'}
-            </button>
-          </div>
+        <div class="sd-grid">
+          <div class="sd-panel"><div style="font-weight:800;">Picture A</div><div class="sd-items">${leftHtml}</div></div>
+          <div class="sd-panel"><div style="font-weight:800;">Picture B (Tap Changes)</div><div class="sd-items">${rightHtml}</div></div>
         </div>
       `;
 
-      const canvas = document.getElementById('drawCanvas');
-      const ctx = canvas.getContext('2d');
-      redrawCanvasStrokes(ctx, canvas, state.strokes || []);
+      gameBoardContainer.querySelectorAll('.sd-item[data-idx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const idx = Number(el.dataset.idx);
+          if (el.dataset.diff === '1' && !state.found.includes(idx)) {
+            state.found.push(idx);
+            scores.spotdiff[state.currentTurn]++;
+            if (state.found.length === 3) {
+              state.gameOver = true; state.winner = state.currentTurn; launchCelebration();
+            }
+            renderAll();
+          } else if (el.dataset.diff === '0') {
+            showToast('That one stayed the same!');
+          }
+        });
+      });
+    }
 
-      let drawing = false;
-      let lastPt = null;
+    function renderWordraceHe() {
+      turnBanner.textContent = state.gameOver
+        ? `⚡ Word completed: ${state._secretWord}!`
+        : `⚡ Wordrace (עברית) — ${state.currentTurn === 1 ? p1Name : p2Name}'s Turn`;
 
-      function getCanvasPoint(evt) {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-        const x = ((clientX - rect.left) / rect.width) * canvas.width;
-        const y = ((clientY - rect.top) / rect.height) * canvas.height;
-        return { x, y };
-      }
+      const slotsHtml = state.maskedChars.map(ch => `<div class="hm-slot">${ch === '_' ? '' : ch}</div>`).join('');
+      const keysHtml = HE_LETTERS_27.map(l => {
+        const used = state.guessed.includes(l);
+        const cls = used ? (state._secretWord.includes(l) ? 'hm-key good' : 'hm-key bad') : 'hm-key';
+        return `<button class="${cls}" data-l="${l}" ${used || state.gameOver ? 'disabled' : ''}>${l}</button>`;
+      }).join('');
 
-      function emitStroke(x1, y1, x2, y2) {
-        const seg = { color: drawColor, size: drawSize, x1, y1, x2, y2 };
-        if (!Array.isArray(state.strokes)) state.strokes = [];
-        state.strokes.push(seg);
-        drawSegment(ctx, seg);
+      gameBoardContainer.innerHTML = `
+        <div class="hm-container">
+          <div class="hm-emoji-clue">${state.emoji}</div>
+          <div class="hm-hint-text">💡 ${state.hint}</div>
+          <div class="hm-word-slots">${slotsHtml}</div>
+          <div class="hm-keyboard">${keysHtml}</div>
+        </div>
+      `;
 
-        if (mode === 'online' && socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'STROKE', ...seg }));
-        }
-      }
+      gameBoardContainer.querySelectorAll('.hm-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const letter = btn.dataset.l;
+          if (state.gameOver || state.guessed.includes(letter)) return;
+          state.guessed.push(letter);
+          if (state._secretWord.includes(letter)) {
+            state.maskedChars = state._secretWord.split('').map(ch => state.guessed.includes(ch) ? ch : '_');
+            scores.wordrace[state.currentTurn]++;
+          }
+          if (state.maskedChars.every(ch => ch !== '_')) {
+            state.gameOver = true; state.winner = state.currentTurn; launchCelebration();
+          } else {
+            state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+          }
+          renderAll();
+        });
+      });
+    }
 
-      function onPointerDown(evt) {
-        if (state.gameOver) return;
-        if (mode === 'online' && myPlayer !== state.drawer) {
-          showToast("Only the drawer can draw right now!");
-          return;
-        }
-        evt.preventDefault();
-        drawing = true;
-        lastPt = getCanvasPoint(evt);
-      }
+    function renderMathGame() {
+      updateTurnBannerStandard();
+      const opMode = state.opMode || mathOpMode;
+      const lvl = state.level || fixedMathLevel;
 
-      function onPointerMove(evt) {
-        if (!drawing || !lastPt) return;
-        evt.preventDefault();
-        const pt = getCanvasPoint(evt);
-        emitStroke(lastPt.x, lastPt.y, pt.x, pt.y);
-        lastPt = pt;
-      }
+      const opLabels = {
+        '+-': '+ / - (Add & Subtract)',
+        '*': '× (Multiply)',
+        '/': '÷ (Divide)',
+        '%': '% (Remainder)',
+        'all': '🎲 Mix (+, -, ×, ÷, %)'
+      };
 
-      function onPointerUp() {
-        drawing = false;
-        lastPt = null;
-      }
+      const lvlLabels = {
+        easy: '🌱 Easy',
+        medium: '⚡ Medium',
+        hard: '🚀 Hard'
+      };
 
-      canvas.addEventListener('mousedown', onPointerDown);
-      canvas.addEventListener('mousemove', onPointerMove);
-      window.addEventListener('mouseup', onPointerUp);
-      canvas.addEventListener('touchstart', onPointerDown, { passive: false });
-      canvas.addEventListener('touchmove', onPointerMove, { passive: false });
-      window.addEventListener('touchend', onPointerUp);
+      gameBoardContainer.innerHTML = `
+        <div class="math-wrap">
+          <div class="math-controls-label">Choose Operation</div>
+          <div class="math-op-bar">
+            <button class="math-op-btn ${opMode === '+-' ? 'active' : ''}" data-op="+-">+ / -</button>
+            <button class="math-op-btn ${opMode === '*' ? 'active' : ''}" data-op="*">×</button>
+            <button class="math-op-btn ${opMode === '/' ? 'active' : ''}" data-op="/">÷</button>
+            <button class="math-op-btn ${opMode === '%' ? 'active' : ''}" data-op="%">%</button>
+            <button class="math-op-btn ${opMode === 'all' ? 'active' : ''}" data-op="all">🎲 All</button>
+          </div>
 
-      gameBoardContainer.querySelectorAll('.color-swatch').forEach(sw => {
-        sw.addEventListener('click', () => {
-          drawColor = sw.dataset.color;
-          renderDrawing();
+          <div class="math-controls-label">Choose Level</div>
+          <div class="math-level-bar">
+            <button class="math-lvl-btn ${lvl === 'easy' ? 'active' : ''}" data-lvl="easy">🌱 Easy</button>
+            <button class="math-lvl-btn ${lvl === 'medium' ? 'active' : ''}" data-lvl="medium">⚡ Medium</button>
+            <button class="math-lvl-btn ${lvl === 'hard' ? 'active' : ''}" data-lvl="hard">🚀 Hard</button>
+          </div>
+
+          <div style="font-size:0.84rem; font-weight:800; color:#486581; margin-bottom:6px;">
+            ${opLabels[opMode]} • ${lvlLabels[lvl]} &nbsp;|&nbsp; First to ${state.targetWins}: 🔴 ${state.streak[1]} — 🟡 ${state.streak[2]}
+          </div>
+          <div class="math-question-box">${state.question}</div>
+          <div class="math-options-grid" id="mathOptionsGrid"></div>
+          <div style="font-size:0.88rem; font-weight:700; color:#1e3a8a;">${state.feedback || ''}</div>
+        </div>
+      `;
+
+      gameBoardContainer.querySelectorAll('.math-op-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mathOpMode = btn.dataset.op;
+          state = createLocalMathState(state.currentTurn || 1, mathOpMode, fixedMathLevel);
+          renderAll();
         });
       });
 
-      document.getElementById('clearCanvasBtn').addEventListener('click', () => {
-        if (mode === 'online' && myPlayer !== state.drawer) {
-          showToast("Only the drawer can clear the canvas!");
-          return;
-        }
-        state.strokes = [];
-        redrawCanvasStrokes(ctx, canvas, []);
-        if (mode === 'online' && socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'CLEAR' }));
-        }
-      });
-
-      document.getElementById('nextPromptBtn').addEventListener('click', () => {
-        if (mode === 'online') {
-          if (socket && socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify({ type: 'MOVE', action: 'NEW_PROMPT' }));
-          }
-        } else {
-          const nextDrawer = state.drawer === 1 ? 2 : 1;
-          state = createLocalState('drawing', nextDrawer, { lang });
+      gameBoardContainer.querySelectorAll('.math-lvl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fixedMathLevel = btn.dataset.lvl;
+          state = createLocalMathState(state.currentTurn || 1, mathOpMode, fixedMathLevel);
           renderAll();
-        }
+        });
       });
 
-      document.getElementById('drwLangEnBtn').addEventListener('click', () => switchDrawingLang('en'));
-      document.getElementById('drwLangHeBtn').addEventListener('click', () => switchDrawingLang('he'));
+      const gridEl = document.getElementById('mathOptionsGrid');
+      (state.options || []).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'math-opt-btn';
+        b.textContent = opt;
+        b.disabled = Boolean(state.gameOver);
+        b.addEventListener('click', () => handleMathAnswer(opt));
+        gridEl.appendChild(b);
+      });
+    }
 
-      document.getElementById('submitGuessDrawingBtn').addEventListener('click', () => {
-        const rawGuess = document.getElementById('guessDrawingInput').value;
-        if (!rawGuess.trim()) return;
+    function handleMathAnswer(chosenVal) {
+      if (state.gameOver) return;
+      const p = state.currentTurn;
+      const playerName = p === 1 ? p1Name : p2Name;
 
-        if (mode === 'online') {
-          if (myPlayer !== state.guesser) {
-            showToast("Only the guesser submits guesses!");
-            return;
-          }
-          if (socket && socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify({ type: 'MOVE', action: 'GUESS_WORD', guess: rawGuess }));
-          }
-          return;
-        }
-
-        const cleanG = isHeb
-          ? cleanHebrewInputLocal(rawGuess)
-          : rawGuess.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
-        const cleanT = isHeb
-          ? cleanHebrewInputLocal(state.secretWord)
-          : state.secretWord.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
-
-        if (cleanG === cleanT) {
+      if (Number(chosenVal) === Number(state.answer)) {
+        state.streak[p]++;
+        state.feedback = `✅ ${playerName} got it right! (${state.question.replace('= ?', `= ${state.answer}`)})`;
+        if (state.streak[p] >= state.targetWins) {
           state.gameOver = true;
-          state.winner = state.guesser;
-          scores.drawing[state.guesser]++;
+          state.winner = p;
+          scores.math[p]++;
           launchCelebration();
           renderAll();
-        } else {
-          showToast(isHeb ? 'לא בדיוק — נסו שוב!' : 'Not quite — try again!');
-        }
-      });
-    }
-
-    function drawSegment(ctx, seg) {
-      ctx.strokeStyle = seg.color || '#102a43';
-      ctx.lineWidth = seg.size || 5;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(seg.x1, seg.y1);
-      ctx.lineTo(seg.x2, seg.y2);
-      ctx.stroke();
-    }
-
-    function redrawCanvasStrokes(ctx, canvas, strokes) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      (strokes || []).forEach(seg => drawSegment(ctx, seg));
-    }
-
-    function switchDrawingLang(targetLang) {
-      if ((state.lang || 'en') === targetLang) return;
-      if (mode === 'online') {
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'SWITCH_LANG', lang: targetLang }));
+          return;
         }
       } else {
-        state = createLocalState('drawing', state.drawer || 1, { lang: targetLang });
+        state.feedback = `❌ Not ${chosenVal} — ${state.question.replace('= ?', `= ${state.answer}`)}`;
+      }
+
+      const nextProb = generateMathProblem(state.opMode || mathOpMode, state.level || fixedMathLevel);
+      state.question = nextProb.question;
+      state.answer = nextProb.answer;
+      state.options = nextProb.options;
+      state.currentTurn = p === 1 ? 2 : 1;
+      renderAll();
+    }
+
+    document.querySelectorAll('#lobbyGameGrid .game-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#lobbyGameGrid .game-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedLobbyGame = card.dataset.game;
+      });
+    });
+
+    document.querySelectorAll('#inGameSwitcher .switch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearTimeout(localMemoryTimer);
+        currentGame = btn.dataset.game;
+        state = createLocalState(currentGame, 1);
         renderAll();
-      }
-    }
-
-    // --- 8. SPOT THE DIFFERENCE ---
-    function renderSpotDiff() {
-      updateTurnBannerStandard();
-      const foundCount = (state.found || []).length;
-      const totalDiffs = (state.diffIndices || []).length;
-
-      gameBoardContainer.innerHTML = `
-        <div class="sd-wrap">
-          <div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">
-            🔍 ${state.title} — Found ${foundCount}/${totalDiffs} differences! Tap what changed on the right picture.
-          </div>
-          <div class="sd-grids">
-            <div class="sd-panel">
-              <div style="font-size:0.8rem; font-weight:800;">Picture A</div>
-              <div class="sd-grid" id="sdLeftGrid"></div>
-            </div>
-            <div class="sd-panel">
-              <div style="font-size:0.8rem; font-weight:800;">Picture B (Tap Differences)</div>
-              <div class="sd-grid" id="sdRightGrid"></div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const leftEl = document.getElementById('sdLeftGrid');
-      const rightEl = document.getElementById('sdRightGrid');
-
-      state.leftGrid.forEach((icon) => {
-        const c = document.createElement('div');
-        c.className = 'sd-cell';
-        c.textContent = icon;
-        leftEl.appendChild(c);
       });
+    });
 
-      state.rightGrid.forEach((icon, idx) => {
-        const c = document.createElement('div');
-        c.className = 'sd-cell';
-        c.textContent = icon;
-        const foundObj = (state.found || []).find(f => f.idx === idx);
-        if (foundObj) {
-          c.classList.add(foundObj.byPlayer === 1 ? 'found-1' : 'found-2');
-        }
-        c.addEventListener('click', () => handleSpotDiffClick(idx));
-        rightEl.appendChild(c);
-      });
-    }
-
-    function handleSpotDiffClick(idx) {
-      if (state.gameOver) return;
-      if ((state.found || []).some(f => f.idx === idx)) return;
-      const p = mode === 'online' ? myPlayer : state.currentTurn;
-
-      if (mode === 'online') {
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', index: idx }));
-        }
-        return;
-      }
-
-      if (state.diffIndices.includes(idx)) {
-        state.found.push({ idx, byPlayer: p });
-        if (state.found.length >= state.diffIndices.length) {
-          state.gameOver = true;
-          const c1 = state.found.filter(f => f.byPlayer === 1).length;
-          const c2 = state.found.filter(f => f.byPlayer === 2).length;
-          state.winner = c1 >= c2 ? 1 : 2;
-          scores.spotdiff[state.winner]++;
-          launchCelebration();
-        }
-        renderAll();
-      } else {
-        showToast('Same in both pictures — keep looking!');
-      }
-    }
-
-    // --- 9. WORDRACE IN HEBREW ---
-    function renderWordraceHe() {
-      updateTurnBannerStandard();
-      const pickedLetters = (state.pickedIndices || []).map(id => {
-        const t = state.tiles.find(x => x.id === id);
-        return t ? t.letter : '';
-      });
-
-      const slotsHtml = Array.from({ length: state.secretWord.length }, (_, i) =>
-        `<div class="wr-slot">${pickedLetters[i] || ''}</div>`
-      ).join('');
-
-      const tilesHtml = (state.tiles || []).map(t =>
-        `<button class="wr-tile ${t.used ? 'used' : ''}" data-id="${t.id}" ${t.used || state.gameOver ? 'disabled' : ''}>${t.letter}</button>`
-      ).join('');
-
-      gameBoardContainer.innerHTML = `
-        <div class="wr-wrap">
-          <div style="font-size:2.4rem;">${state.emoji}</div>
-          <div style="font-weight:800; color:#1e3a8a; margin-bottom:4px;">💡 רמז: ${state.hint}</div>
-          <div style="font-size:0.86rem; font-weight:700; color:#486581;">${state.lastStatus || ''}</div>
-          <div class="wr-slots">${slotsHtml}</div>
-          <div class="wr-tiles">${tilesHtml}</div>
-          <div class="hm-actions-row">
-            <button id="wrClearBtn" class="btn btn-gray btn-sm">🧹 נקה</button>
-            <button id="wrNextBtn" class="btn btn-blue btn-sm">🎲 מילה חדשה</button>
-          </div>
-        </div>
-      `;
-
-      gameBoardContainer.querySelectorAll('.wr-tile').forEach(btn => {
-        btn.addEventListener('click', () => handleWordracePick(Number(btn.dataset.id)));
-      });
-      document.getElementById('wrClearBtn').addEventListener('click', () => handleWordraceClear());
-      document.getElementById('wrNextBtn').addEventListener('click', () => handleWordraceNext());
-    }
-
-    function handleWordracePick(tileId) {
-      if (state.gameOver) return;
-      const p = mode === 'online' ? myPlayer : state.currentTurn;
-      if (mode === 'online') {
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'PICK_TILE', tileId }));
-        }
-        return;
-      }
-      const tile = state.tiles.find(t => t.id === tileId);
-      if (!tile || tile.used) return;
-      tile.used = true;
-      state.pickedIndices.push(tileId);
-      const wordNow = state.pickedIndices.map(id => state.tiles.find(t => t.id === id).letter).join('');
-      if (wordNow === state.secretWord) {
-        state.gameOver = true;
-        state.winner = p;
-        scores.wordrace[p]++;
-        state.lastStatus = `🏆 כל הכבוד! המילה היא ${state.secretWord}`;
-        launchCelebration();
-      } else if (wordNow.length >= state.secretWord.length) {
-        state.lastStatus = '❌ לא בדיוק — נקו ונסו שוב!';
-      } else {
-        state.lastStatus = `נבחרו: ${wordNow}`;
-      }
+    document.getElementById('createRoomBtn').addEventListener('click', () => {
+      clearTimeout(localMemoryTimer);
+      p1Name = p1NameInput.value.trim() || 'סבא';
+      p2Name = kidNameInput.value.trim() || 'Grandchild';
+      currentGame = selectedLobbyGame;
+      state = createLocalState(currentGame, 1);
+      lobbyScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
       renderAll();
-    }
+    });
 
-    function handleWordraceClear() {
-      if (mode === 'online') {
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'CLEAR_TILES' }));
-        }
-        return;
-      }
-      state.tiles.forEach(t => { t.used = false; });
-      state.pickedIndices = [];
-      state.lastStatus = 'נוקה! בחרו אותיות מחדש';
+    document.getElementById('newRoundBtn').addEventListener('click', () => {
+      clearTimeout(localMemoryTimer);
+      const nextStarter = state && state.roundStarter === 1 ? 2 : 1;
+      state = createLocalState(currentGame, nextStarter);
       renderAll();
-    }
+    });
 
-    function handleWordraceNext() {
-      if (mode === 'online') {
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'MOVE', action: 'NEXT_WORD' }));
-        }
-        return;
+    document.getElementById('leaveGameBtn').addEventListener('click', () => {
+      clearTimeout(localMemoryTimer);
+      gameScreen.classList.add('hidden');
+      lobbyScreen.classList.remove('hidden');
+    });
+
+    document.querySelectorAll('.emoji-btn').forEach(btn => {
+      btn.addEventListener('click', () => spawnFloatingEmoji(btn.dataset.emoji));
+    });
+
+    let onlineMode = false;
+    let myPlayerNum = 1;
+    let activeRoomCode = '';
+    let wsClient = null;
+
+    const waitingBox = document.getElementById('waitingBox');
+    const roomCodeDisplay = document.getElementById('roomCodeDisplay');
+    const waitStatusText = document.getElementById('waitStatusText');
+    const joinNameInput = document.getElementById('joinNameInput');
+    const joinCodeInput = document.getElementById('joinCodeInput');
+
+    function closeWsClient() {
+      if (wsClient) {
+        try { wsClient.close(); } catch (e) {}
+        wsClient = null;
       }
-      const nextStarter = state.roundStarter === 1 ? 2 : 1;
-      state = createLocalWordraceHe(nextStarter);
-      renderAll();
     }
 
-    // --- WEBSOCKET CONNECTION ---
-    function closeSocket() {
-      if (socket) {
-        try { socket.close(); } catch (e) {}
-        socket = null;
+    function sendOnlineMove(payload) {
+      if (wsClient && wsClient.readyState === WebSocket.OPEN) {
+        wsClient.send(JSON.stringify({ type: 'MOVE', ...payload }));
       }
     }
 
-    function connectWebSocket(onOpenCallback) {
-      closeSocket();
+    function connectOnlineSocket(onOpen) {
+      closeWsClient();
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      socket = new WebSocket(`${proto}//${window.location.host}`);
-
-      socket.addEventListener('open', onOpenCallback);
-
-      socket.addEventListener('message', (event) => {
+      wsClient = new WebSocket(`${proto}//${window.location.host}`);
+      wsClient.addEventListener('open', onOpen);
+      wsClient.addEventListener('message', (ev) => {
         let msg;
-        try { msg = JSON.parse(event.data); } catch { return; }
-
+        try { msg = JSON.parse(ev.data); } catch { return; }
         if (msg.type === 'CREATED') {
-          roomCode = msg.roomCode;
-          currentGame = msg.gameType || selectedLobbyGame;
-          roomCodeDisplay.textContent = roomCode;
-          waitingGameBadge.textContent = `Starting Game: ${GAME_NAMES[currentGame] || 'Connect 4'}`;
-          hostStatusText.textContent = '✅ Room ready! Waiting for grandchild to enter ' + roomCode;
+          activeRoomCode = msg.roomCode;
+          roomCodeDisplay.textContent = activeRoomCode;
+          waitStatusText.textContent = `Room ready! Share code ${activeRoomCode}`;
         } else if (msg.type === 'JOINED') {
-          myPlayer = msg.playerNum;
-          const joinBtn = document.getElementById('joinRoomBtn');
-          joinBtn.disabled = false;
-          joinBtn.textContent = '🚀 Join Room';
-          showScreen(gameScreen);
+          myPlayerNum = msg.playerNum;
+          lobbyScreen.classList.add('hidden');
+          gameScreen.classList.remove('hidden');
           showToast('Connected!');
         } else if (msg.type === 'STATE') {
-          const prevGameOver = state ? state.gameOver : false;
-          const prevGameType = currentGame;
+          const prevOver = state ? state.gameOver : false;
+          const prevGame = currentGame;
           p1Name = msg.p1Name;
           p2Name = msg.p2Name;
           currentGame = msg.gameType;
           scores = msg.scores || scores;
           state = msg.state;
-
           if (msg.p2Connected) {
-            showScreen(gameScreen);
+            lobbyScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
           }
           renderAll();
-          if (prevGameType === currentGame && !prevGameOver && state.gameOver && state.winner > 0) {
+          if (prevGame === currentGame && !prevOver && state && state.gameOver && state.winner > 0) {
             launchCelebration();
           }
         } else if (msg.type === 'EMOJI') {
           spawnFloatingEmoji(msg.emoji);
         } else if (msg.type === 'PEER_LEFT') {
           showToast(msg.message);
-          turnBanner.textContent = '⚠️ ' + msg.message;
         } else if (msg.type === 'ERROR') {
-          const joinBtn = document.getElementById('joinRoomBtn');
-          joinBtn.disabled = false;
-          joinBtn.textContent = '🚀 Join Room';
           showToast(msg.message);
         }
       });
-
-      socket.addEventListener('error', () => {
-        const joinBtn = document.getElementById('joinRoomBtn');
-        joinBtn.disabled = false;
-        joinBtn.textContent = '🚀 Join Room';
-        showToast('Could not reach game server.');
-      });
     }
 
-    document.getElementById('createRoomBtn').addEventListener('click', () => {
-      mode = 'online';
-      myPlayer = 1;
-      p1Name = p1NameInput.value.trim() || 'סבא';
-      roomCodeDisplay.textContent = '----';
-      waitingGameBadge.textContent = `Starting Game: ${GAME_NAMES[selectedLobbyGame]}`;
-      hostStatusText.textContent = 'Connecting to game server...';
-      showScreen(waitingScreen);
-
-      connectWebSocket(() => {
-        socket.send(JSON.stringify({ type: 'CREATE', name: p1Name, gameType: selectedLobbyGame, lang: 'en' }));
-      });
-    });
-
-    document.getElementById('joinRoomBtn').addEventListener('click', () => {
-      const code = roomCodeInput.value.trim().toUpperCase();
-      if (code.length !== 4) {
-        showToast('Please enter the 4-letter room code.');
+    // Override Math & Switcher & Create/Join handlers when running on the live WebSocket server
+    const origHandleMathAnswer = handleMathAnswer;
+    handleMathAnswer = function(chosenVal) {
+      if (!onlineMode) return origHandleMathAnswer(chosenVal);
+      if (!state || state.gameOver || state.currentTurn !== myPlayerNum) {
+        showToast("Wait for the other player's turn!");
         return;
       }
-      mode = 'online';
-      myPlayer = 2;
-      p2Name = kidNameInput.value.trim() || 'Grandchild';
-      roomCode = code;
+      sendOnlineMove({ action: 'ANSWER', value: chosenVal });
+    };
 
-      const joinBtn = document.getElementById('joinRoomBtn');
-      joinBtn.disabled = true;
-      joinBtn.textContent = '⏳ Connecting...';
-
-      connectWebSocket(() => {
-        socket.send(JSON.stringify({ type: 'JOIN', roomCode: code, name: p2Name }));
+    const origRenderMathGame = renderMathGame;
+    renderMathGame = function() {
+      origRenderMathGame();
+      if (!onlineMode) return;
+      gameBoardContainer.querySelectorAll('.math-op-btn').forEach(btn => {
+        btn.onclick = () => sendOnlineMove({ action: 'SET_OP', opMode: btn.dataset.op });
       });
-    });
+      gameBoardContainer.querySelectorAll('.math-lvl-btn').forEach(btn => {
+        btn.onclick = () => sendOnlineMove({ action: 'SET_LEVEL', level: btn.dataset.lvl });
+      });
+    };
 
-    document.getElementById('localPlayBtn').addEventListener('click', () => {
-      closeSocket();
-      clearTimeout(localMemoryTimer);
-      showCustomWordForm = false;
-      selectedChecker = null;
-      mode = 'local';
-      myPlayer = 1;
+    document.getElementById('createRoomBtn').addEventListener('click', (e) => {
+      e.stopImmediatePropagation();
+      onlineMode = true;
+      myPlayerNum = 1;
       p1Name = p1NameInput.value.trim() || 'סבא';
-      p2Name = kidNameInput.value.trim() || 'Grandchild';
-      currentGame = selectedLobbyGame;
-      state = createLocalState(currentGame, 1, { lang: 'en' });
-      showScreen(gameScreen);
-      renderAll();
+      waitingBox.classList.remove('hidden');
+      roomCodeDisplay.textContent = '----';
+      waitStatusText.textContent = 'Connecting to server...';
+      connectOnlineSocket(() => {
+        wsClient.send(JSON.stringify({ type: 'CREATE', name: p1Name, gameType: selectedLobbyGame }));
+      });
+    }, true);
+
+    document.getElementById('joinRoomBtn').addEventListener('click', () => {
+      const code = (joinCodeInput.value || '').trim().toUpperCase();
+      if (code.length !== 4) {
+        showToast('Enter the 4-letter room code.');
+        return;
+      }
+      onlineMode = true;
+      myPlayerNum = 2;
+      p2Name = (joinNameInput.value || '').trim() || 'Grandchild';
+      activeRoomCode = code;
+      connectOnlineSocket(() => {
+        wsClient.send(JSON.stringify({ type: 'JOIN', roomCode: code, name: p2Name }));
+      });
     });
 
     document.getElementById('copyCodeBtn').addEventListener('click', () => {
-      copyTextSafe(roomCode, 'Room code ' + roomCode + ' copied!');
-    });
-
-    document.getElementById('copyLinkBtn').addEventListener('click', () => {
-      const url = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
-      copyTextSafe(url, 'Invite link copied!');
-    });
-
-    document.getElementById('cancelWaitBtn').addEventListener('click', () => {
-      closeSocket();
-      showScreen(lobbyScreen);
-    });
-
-    document.getElementById('newRoundBtn').addEventListener('click', () => {
-      showCustomWordForm = false;
-      selectedChecker = null;
-      if (mode === 'online') {
-        if (socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'RESET' }));
-        }
-      } else {
-        clearTimeout(localMemoryTimer);
-        const nextStarter = (state && state.roundStarter === 1) ? 2 : 1;
-        const keepLang = (state && state.lang) ? state.lang : 'en';
-        const nextRoundIdx = currentGame === 'spotdiff' ? (((state && state.roundIndex) || 0) + 1) : 0;
-        state = createLocalState(currentGame, nextStarter, { lang: keepLang, roundIndex: nextRoundIdx });
-        renderAll();
+      if (activeRoomCode && navigator.clipboard) {
+        navigator.clipboard.writeText(activeRoomCode).then(() => showToast('Code copied: ' + activeRoomCode));
       }
     });
 
-    document.getElementById('leaveGameBtn').addEventListener('click', () => {
-      closeSocket();
-      clearTimeout(localMemoryTimer);
-      showCustomWordForm = false;
-      selectedChecker = null;
-      const joinBtn = document.getElementById('joinRoomBtn');
-      joinBtn.disabled = false;
-      joinBtn.textContent = '🚀 Join Room';
-      showScreen(lobbyScreen);
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      if (activeRoomCode && navigator.clipboard) {
+        const link = `${window.location.origin}${window.location.pathname}?room=${activeRoomCode}`;
+        navigator.clipboard.writeText(link).then(() => showToast('Invite link copied!'));
+      }
     });
+
+    document.getElementById('cancelWaitBtn').addEventListener('click', () => {
+      closeWsClient();
+      onlineMode = false;
+      waitingBox.classList.add('hidden');
+    });
+
+    document.querySelectorAll('#inGameSwitcher .switch-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (!onlineMode) return;
+        e.stopImmediatePropagation();
+        if (wsClient && wsClient.readyState === WebSocket.OPEN) {
+          wsClient.send(JSON.stringify({ type: 'SWITCH_GAME', gameType: btn.dataset.game }));
+        }
+      }, true);
+    });
+
+    document.getElementById('newRoundBtn').addEventListener('click', (e) => {
+      if (!onlineMode) return;
+      e.stopImmediatePropagation();
+      if (wsClient && wsClient.readyState === WebSocket.OPEN) {
+        wsClient.send(JSON.stringify({ type: 'RESET' }));
+      }
+    }, true);
+
+    document.getElementById('leaveGameBtn').addEventListener('click', (e) => {
+      if (!onlineMode) return;
+      e.stopImmediatePropagation();
+      closeWsClient();
+      onlineMode = false;
+      waitingBox.classList.add('hidden');
+      gameScreen.classList.add('hidden');
+      lobbyScreen.classList.remove('hidden');
+    }, true);
 
     document.querySelectorAll('.emoji-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const emoji = btn.dataset.emoji;
-        spawnFloatingEmoji(emoji);
-        if (mode === 'online' && socket && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: 'EMOJI', emoji }));
+        if (onlineMode && wsClient && wsClient.readyState === WebSocket.OPEN) {
+          wsClient.send(JSON.stringify({ type: 'EMOJI', emoji: btn.dataset.emoji }));
         }
       });
     });
 
-    const params = new URLSearchParams(window.location.search);
-    const urlRoom = params.get('room');
-    if (urlRoom) {
-      roomCodeInput.value = urlRoom.toUpperCase().slice(0, 4);
+    const urlRoomParam = new URLSearchParams(window.location.search).get('room');
+    if (urlRoomParam && joinCodeInput) {
+      joinCodeInput.value = urlRoomParam.toUpperCase().slice(0, 4);
     }
+
   </script>
 </body>
 </html>
