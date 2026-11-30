@@ -1,13 +1,13 @@
-Saba & Grandchild Online Checkers (Render Package)
-==================================================
+סבא & אני — 9-in-1 Multi-Game Online Arcade (245 Hebrew Words in Word Guess & Wordrace!)
+====================================================================================================
 
-Files included:
-1. index.html   - High-contrast checkers board matching your offline ring styling (#dc2626 red with white ring, #eab308 yellow with dark ring), clear selection outline, valid-move dots, and live room sync.
-2. server.js    - Node.js + WebSocket server with auto-reconnect and keep-alive pings so neither phone nor laptop ever stalls.
-3. package.json - Standard Render dependencies ("ws").
+What's updated in this package:
+- Word Guess (עברית): 245 kid-friendly Hebrew words with Emoji clues and Hebrew hints.
+- Wordrace (עברית): 245 kid-friendly Hebrew words with Emoji clues and Hebrew hints.
+- Updated in both `server.js` (online rooms) and `public/index.html` (same-device play).
 
-How to deploy on Render:
-1. Upload index.html, server.js, and package.json to your GitHub repository (or overwrite the existing files).
-2. In Render, make sure Build Command is: npm install
-   and Start Command is: npm start
-3. Open your Render URL on both devices (e.g., https://your-app.onrender.com/?room=SABA) — both devices will stay synced in real time.
+How to update your existing Render site (saba-connect4):
+1. Unzip `saba-game-arcade-9in1-200he.zip` on your computer.
+2. Go to your `saba-connect4` repository on GitHub (`github.com/drewrozenblit/saba-connect4`).
+3. Click "Add file" -> "Upload files", drag `server.js`, `package.json`, and the `public` folder into GitHub, and click "Commit changes".
+4. Render will automatically redeploy your site (`https://saba-connect4.onrender.com`) in ~1 minute!
